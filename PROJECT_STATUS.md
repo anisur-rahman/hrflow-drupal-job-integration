@@ -1,24 +1,55 @@
-# Project status (work in progress)
+# Project status
 
-## Done and verified locally (DDEV, Drupal 11.4.14, PHP 8.3)
-- Drupal 11 codebase, DDEV (APFS volume), mock FastAPI service, Redis, SolrCloud.
-- Fixtures for 10 fictional providers (121 records) + synthetic generator (1k–100k).
-- Mock API: pagination styles, API key/OAuth/Basic auth, 401/403/429/500/503, invalid JSON, ETags (16 pytest tests pass).
-- Modules: hrflow_job_core, hrflow_job_import, hrflow_job_search (+ hrflow_job_search_api), hrflow_job_api,
-  hrflow_job_saved, hrflow_job_alert, hrflow_job_reporting, hrflow_job_dashboard, hrflow_site, hrflow_migrate_demo.
-- Import pipeline: 116 jobs from 10 providers, idempotent re-import, updates, reconciliation with grace period,
-  outage/empty/partial-snapshot safety, quarantine, retries/dead-letter, duplicate flagging.
-- Views (20 displays), Search API (DB + Solr verified), facets, USWDS theme with 15 SDC components, JSON API + OpenAPI.
-- Tests: PHPUnit 75 tests / 473 assertions pass (unit, kernel, functional); Playwright 91 pass (desktop+mobile, axe-core).
-- Benchmarks: 10k import 143 s (~70 rec/s, 1 worker, 62 MB peak); 100k streaming validation peak 31.5 MB.
-  100k concurrent-worker run was in progress (docs/benchmarks/).
-- Config exported to config/sync (452 files, no secrets).
+Last updated: 2026-12-03. Environment: macOS (Apple Silicon), DDEV 1.25.1, Drupal 11.4.14,
+PHP 8.3.30, MySQL 8.0, Drush 13.8, Redis 8, Solr 9 (SolrCloud), Node 22/25, Python 3.13.
 
-## Known issues / not done yet
-- PHPStan level 5: 177 findings. Important: `private readonly` promoted properties in forms/plugins conflict with
-  DependencySerializationTrait on PHP 8.3; `\PDO::FETCH_*` and `check_markup()` deprecations. Not yet fixed.
-- phpcs: 0 errors, 14 warnings (line length / t() concatenation).
-- Not yet created: IMPLEMENTATION_PLAN.md, AGENTS.md, docs/*.md set, README rewrite, GitHub Actions workflows,
-  production Dockerfile, Helm chart, Terraform, ECS alternative, multisite setup, setup/backup/deploy scripts,
-  fresh `site:install --existing-config` verification.
-- SFTP provider remote mode is untested (local inbox mode tested).
+## Phase status
+| # | Phase | Status | Verification |
+| --- | --- | --- | --- |
+| 1 | Inspect starter, fix issues | Done | Starter kept as first commit; superseded by new modules |
+| 2 | Drupal 11 + DDEV | Done | `scripts/setup.sh` fresh install from `config/sync` in ~75 s |
+| 3 | Content model | Done | 38 fields, 11 vocabularies, roles, configuration exported |
+| 4 | Mock API | Done | 16 pytest tests; reachable at `http://mockapi:8000` |
+| 5 | Provider adapters | Done | 10 adapters import from the mock API |
+| 6 | Pipeline + duplicates | Done | Kernel tests incl. a real insert race; 0 duplicates at 100k |
+| 7 | Sync/retries/expiry/reconciliation | Done | Outage, empty, partial, invalid, 401, 429 scenarios close nothing |
+| 8 | Views + REST | Done | 20 displays, custom plugins, `/api/v1` + OpenAPI (validated) |
+| 9 | USWDS theme + pages | Done | 25 pages; axe-core clean on desktop + mobile |
+| 10 | Administration | Done | Access matrix functional test |
+| 11 | Search API/Solr/Facets | Done | Database and Solr backends both tested |
+| 12 | Saved jobs + alerts | Done | Functional + Playwright; mail via Mailpit / test collector |
+| 13 | Security + accessibility | Done | URL policy, redaction, sanitizer tests; dependency audits clean |
+| 14 | Testing + performance | Done | See results below |
+| 15 | Multisite | Done | Federal 47 jobs / Commercial 69 jobs, isolated |
+| 16 | Docker/CI/Helm/Terraform | Done (not deployed) | Images build; Helm lints; Terraform validates |
+| 17 | Docs + verification | Done | 23 docs, README, real screenshots |
+
+## Test results (local)
+- PHPUnit: 75 tests, 473 assertions — OK (62 unit, 9 kernel, 4 functional).
+- Playwright: 91 passed, 3 skipped by design (desktop + Pixel 7), including axe-core on 17 pages.
+- Mock API pytest: 16 passed.
+- phpcs: 0 errors, 14 warnings. PHPStan level 5: no errors (45 baselined type-inference notes).
+- ESLint clean; OpenAPI valid; Helm lint pass; Terraform validate pass.
+- composer audit, npm audit, pip-audit: no known vulnerabilities (after upgrading FastAPI/Starlette).
+- Docker: `app` and `web` images build; Drush runs in `app`; nginx config passes as non-root.
+
+## Benchmarks (measured)
+10,000 jobs: 143 s on one worker (~70 rec/s, 62 MB peak). 100,000 jobs: 801 s with 4 concurrent
+workers, 0 failures, 0 duplicates. Streaming 100,000 records: 31.5 MB peak. Cached listing pages
+7–25 ms, uncached 22–90 ms (116 jobs). Details in `docs/performance.md`.
+
+## Bugs found by tests and fixed
+Drupal 11 `setPublished()` signature (closed jobs stayed published); Merge query losing key columns
+(saved jobs failed, duplicates stored as 0/0); lazily created `queue` table crashed the queue page;
+missing route provider; `ControllerBase::getRequest()` calls; serialization-unsafe readonly
+properties; AJAX filter chips pointing at `/views/ajax`; colour contrast, target size, mobile
+overflow and hidden mobile pagination; missing Views config schema; vulnerable Starlette version.
+
+## Known issues and limitations
+- Adapters use simulated contracts; enabling a real provider requires a verified mapping and credentials.
+- SFTP remote mode (phpseclib + host-key check) is implemented but untested against a real SFTP server.
+- Helm, Terraform and the deploy workflow have not been applied to AWS (no account/approval).
+- GitHub Actions results on GitHub: see the Actions tab (first run triggered by this push).
+- Listing response times with 100,000 jobs were not measured.
+- Manual screen-reader testing (docs/accessibility.md) has not been performed.
+- The project must live on APFS/ext4: DDEV cannot build containers on exFAT volumes.
