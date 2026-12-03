@@ -30,7 +30,11 @@
   gap: units(2);
   justify-content: flex-end;
   padding-top: units(1);
-  a { color: color("gray-10"); font-size: size("sans", "3xs"); }
+  a { color: color("blue-60v"); font-size: size("sans", "2xs"); }
+  // Light links only on the dark desktop header; the mobile drawer is white.
+  @include at-media("desktop") {
+    a { color: color("gray-10"); font-size: size("sans", "3xs"); }
+  }
 }
 
 .usa-breadcrumb { padding-bottom: units(1); }

@@ -26,7 +26,7 @@ PHP 8.3.30, MySQL 8.0, Drush 13.8, Redis 8, Solr 9 (SolrCloud), Node 22/25, Pyth
 
 ## Test results (local)
 - PHPUnit: 75 tests, 473 assertions — OK (62 unit, 9 kernel, 4 functional).
-- Playwright: 91 passed, 3 skipped by design (desktop + Pixel 7), including axe-core on 17 pages.
+- Playwright: 75 passed, 9 skipped by design (desktop + Pixel 7), including axe-core on 17 pages; 58 screenshots captured separately.
 - Mock API pytest: 16 passed.
 - phpcs: 0 errors, 14 warnings. PHPStan level 5: no errors (45 baselined type-inference notes).
 - ESLint clean; OpenAPI valid; Helm lint pass; Terraform validate pass.

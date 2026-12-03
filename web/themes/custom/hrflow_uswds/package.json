@@ -9,7 +9,7 @@
   "scripts": {
     "build:css": "sass --quiet-deps --no-source-map --style=compressed --load-path=node_modules/@uswds/uswds/packages src/scss/styles.scss dist/css/styles.css",
     "build:assets": "node scripts/copy-assets.mjs",
-    "build": "npm run build:assets && npm run build:css",
+    "build": "npm run build:css && npm run build:assets",
     "watch": "sass --watch --load-path=node_modules/@uswds/uswds/packages src/scss/styles.scss dist/css/styles.css",
     "lint:js": "eslint js"
   },

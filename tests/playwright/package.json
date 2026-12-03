@@ -5,7 +5,7 @@
   "scripts": {
     "test": "playwright test",
     "test:a11y": "playwright test tests/accessibility.spec.ts",
-    "screenshots": "playwright test tests/screenshots.spec.ts --project=chromium-desktop --project=chromium-mobile"
+    "screenshots": "SCREENSHOTS=1 playwright test tests/screenshots.spec.ts --project=chromium-desktop --project=chromium-mobile"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",

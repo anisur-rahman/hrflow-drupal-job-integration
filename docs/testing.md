@@ -7,10 +7,11 @@
 | PHPUnit kernel | `*/tests/src/Kernel` | `--testsuite kernel` | 9 passed |
 | PHPUnit functional | `*/tests/src/Functional` | `--testsuite functional` | 4 passed |
 | PHPUnit total | | `ddev exec vendor/bin/phpunit -c phpunit.xml.dist` | 75 tests, 473 assertions, OK |
-| Playwright (desktop + mobile) | `tests/playwright` | `npx playwright test --project=chromium-desktop --project=chromium-mobile` | 91 passed, 3 skipped (admin screenshots need a login URL; mobile-only test on desktop) |
+| Playwright (desktop + mobile) | `tests/playwright` | `npx playwright test --project=chromium-desktop --project=chromium-mobile` | 75 passed, 9 skipped (screenshot capture is opt-in; one mobile-only test) |
 | Coding standards | `phpcs.xml.dist` | `ddev exec vendor/bin/phpcs` | 0 errors, 14 warnings |
 | Static analysis | `phpstan.neon.dist` | `ddev exec vendor/bin/phpstan analyse` | level 5, no errors (45 type-inference notes baselined) |
 | ESLint | theme | `npm run lint:js` | clean |
+| Screenshots | `tests/playwright/tests/screenshots.spec.ts` | `SCREENSHOTS=1 ADMIN_LOGIN_URL="$(ddev drush uli --no-browser)" npx playwright test tests/screenshots.spec.ts` | 58 screenshots in `docs/screenshots/` |
 
 ## Coverage by requirement
 | Scenario | Test |
