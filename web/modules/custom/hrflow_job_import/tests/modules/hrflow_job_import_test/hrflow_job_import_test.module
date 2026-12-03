@@ -22,7 +22,10 @@ function hrflow_job_import_test_node_presave(NodeInterface $node): void {
     $info = Database::getConnectionInfo('default')['default'];
     Database::addConnectionInfo('race', 'default', $info);
     Database::getConnection('default', 'race')->insert('hrflow_job_identity')->fields([
-      'provider_id' => 'usajobs_federal', 'external_id' => $externalId, 'source' => 'usajobs', 'status' => 'active',
+      'provider_id' => 'usajobs_federal',
+      'external_id' => $externalId,
+      'source' => 'usajobs',
+      'status' => 'active',
     ])->execute();
     Database::closeConnection('default', 'race');
   }

@@ -8,6 +8,7 @@ use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 
 /**
  * Lazy builder for the per-user "Save job" button.
@@ -16,6 +17,8 @@ use Drupal\Core\Url;
  * each user sees their own saved state.
  */
 final class SaveButtonBuilder implements TrustedCallbackInterface {
+
+  use StringTranslationTrait;
 
   public function __construct(
     private readonly SavedJobRepository $repository,
@@ -37,7 +40,7 @@ final class SaveButtonBuilder implements TrustedCallbackInterface {
     if ($this->currentUser->isAnonymous()) {
       return [
         '#type' => 'link',
-        '#title' => t('Sign in to save this job'),
+        '#title' => $this->t('Sign in to save this job'),
         '#url' => Url::fromRoute('user.login', [], ['query' => ['destination' => Url::fromRoute('entity.node.canonical', ['node' => $nid])->toString()]]),
         '#attributes' => ['class' => ['usa-button', 'usa-button--outline', 'hrflow-save-job']],
         '#cache' => ['contexts' => ['user.roles:anonymous']],
@@ -47,7 +50,7 @@ final class SaveButtonBuilder implements TrustedCallbackInterface {
     $url = Url::fromRoute('hrflow_job_saved.toggle', ['node' => $nid], ['query' => ['destination' => Url::fromRoute('entity.node.canonical', ['node' => $nid])->toString()]]);
     return [
       '#type' => 'link',
-      '#title' => $saved ? t('Saved – remove from saved jobs') : t('Save job'),
+      '#title' => $saved ? $this->t('Saved – remove from saved jobs') : $this->t('Save job'),
       '#url' => $url,
       '#attributes' => [
         'class' => array_filter(['usa-button', $saved ? 'usa-button--secondary' : 'usa-button--outline', 'hrflow-save-job']),

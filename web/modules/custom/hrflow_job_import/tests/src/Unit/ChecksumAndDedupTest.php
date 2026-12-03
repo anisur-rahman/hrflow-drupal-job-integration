@@ -13,6 +13,7 @@ use Drupal\hrflow_job_import\Service\JobDeduplicator;
 use Drupal\Tests\UnitTestCase;
 
 /**
+ * Tests for HRFlow import services.
  */
 #[Group('hrflow')]
 final class ChecksumAndDedupTest extends UnitTestCase {
@@ -22,15 +23,32 @@ final class ChecksumAndDedupTest extends UnitTestCase {
    */
   private function job(): array {
     return [
-      'provider_id' => 'usajobs_federal', 'source' => 'usajobs', 'external_id' => 'USA-1', 'requisition_number' => NULL,
-      'title' => 'Senior Drupal Developer', 'organization' => 'Agency', 'department' => 'IT', 'categories' => ['drupal', 'information_technology'],
-      'description' => '<p>Hi</p>', 'responsibilities' => '', 'required_qualifications' => '', 'preferred_qualifications' => '',
-      'skills' => ['PHP', 'Drupal'], 'education' => NULL, 'experience_level' => 'Senior',
+      'provider_id' => 'usajobs_federal',
+      'source' => 'usajobs',
+      'external_id' => 'USA-1',
+      'requisition_number' => NULL,
+      'title' => 'Senior Drupal Developer',
+      'organization' => 'Agency',
+      'department' => 'IT',
+      'categories' => ['drupal', 'information_technology'],
+      'description' => '<p>Hi</p>',
+      'responsibilities' => '',
+      'required_qualifications' => '',
+      'preferred_qualifications' => '',
+      'skills' => ['PHP', 'Drupal'],
+      'education' => NULL,
+      'experience_level' => 'Senior',
       'locations' => [['city' => 'Arlington', 'state' => 'VA', 'country' => 'us', 'postal_code' => '']],
       'salary' => ['min' => 100.0, 'max' => 200.0, 'currency' => 'USD', 'period' => 'year', 'annual_min_usd' => 100.0, 'annual_max_usd' => 200.0],
-      'employment_type' => 'Full Time', 'work_arrangement' => 'Hybrid', 'security_clearance' => NULL,
-      'posted_date' => '2026-12-01', 'closing_at' => '2027-01-01T04:59:59', 'source_updated_at' => '2026-12-01T13:00:00',
-      'apply_url' => 'https://example.com/1', 'status' => 'open', 'featured' => FALSE,
+      'employment_type' => 'Full Time',
+      'work_arrangement' => 'Hybrid',
+      'security_clearance' => NULL,
+      'posted_date' => '2026-12-01',
+      'closing_at' => '2027-01-01T04:59:59',
+      'source_updated_at' => '2026-12-01T13:00:00',
+      'apply_url' => 'https://example.com/1',
+      'status' => 'open',
+      'featured' => FALSE,
     ];
   }
 

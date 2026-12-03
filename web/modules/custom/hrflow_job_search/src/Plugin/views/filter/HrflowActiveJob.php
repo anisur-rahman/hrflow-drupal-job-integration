@@ -23,12 +23,21 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[ViewsFilter('hrflow_active_job')]
 final class HrflowActiveJob extends FilterPluginBase {
 
+  // Property name is defined by the Views base class.
+  // phpcs:disable Drupal.NamingConventions.ValidVariableName.LowerCamelName
   /**
    * {@inheritdoc}
    */
   public $no_operator = TRUE;
+  // phpcs:enable
 
+  /**
+   * Database.
+   */
   private Connection $database;
+  /**
+   * Time.
+   */
   private TimeInterface $time;
 
   /**

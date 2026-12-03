@@ -101,11 +101,25 @@ final class HistoryController extends ControllerBase {
     }
     $rows = [];
     $labels = [
-      'provider_id' => $this->t('Provider'), 'trigger_type' => $this->t('Trigger'), 'mode' => $this->t('Mode'), 'status' => $this->t('Status'),
-      'pages' => $this->t('Pages'), 'fetched' => $this->t('Records fetched'), 'queued' => $this->t('Queued'), 'processed' => $this->t('Processed'),
-      'created' => $this->t('Created'), 'updated' => $this->t('Updated'), 'unchanged' => $this->t('Unchanged'), 'quarantined' => $this->t('Quarantined (invalid)'),
-      'failed' => $this->t('Failed'), 'duplicates' => $this->t('Duplicates'), 'retried' => $this->t('Retries scheduled'), 'closed' => $this->t('Closed by reconciliation'),
-      'expired' => $this->t('Expired'), 'http_status' => $this->t('Last HTTP status'), 'response_time_ms' => $this->t('Average response time (ms)'),
+      'provider_id' => $this->t('Provider'),
+      'trigger_type' => $this->t('Trigger'),
+      'mode' => $this->t('Mode'),
+      'status' => $this->t('Status'),
+      'pages' => $this->t('Pages'),
+      'fetched' => $this->t('Records fetched'),
+      'queued' => $this->t('Queued'),
+      'processed' => $this->t('Processed'),
+      'created' => $this->t('Created'),
+      'updated' => $this->t('Updated'),
+      'unchanged' => $this->t('Unchanged'),
+      'quarantined' => $this->t('Quarantined (invalid)'),
+      'failed' => $this->t('Failed'),
+      'duplicates' => $this->t('Duplicates'),
+      'retried' => $this->t('Retries scheduled'),
+      'closed' => $this->t('Closed by reconciliation'),
+      'expired' => $this->t('Expired'),
+      'http_status' => $this->t('Last HTTP status'),
+      'response_time_ms' => $this->t('Average response time (ms)'),
     ];
     foreach ($labels as $key => $label) {
       $rows[] = [$label, $key === 'status' ? $this->statusLabel($run[$key]) : $run[$key]];
@@ -145,14 +159,18 @@ final class HistoryController extends ControllerBase {
     $payload = json_decode((string) $row['payload'], TRUE);
     return [
       '#title' => $this->t('Quarantined record @id', ['@id' => $id]),
-      'meta' => ['#type' => 'table', '#header' => [$this->t('Field'), $this->t('Value')], '#rows' => [
+      'meta' => [
+        '#type' => 'table',
+        '#header' => [$this->t('Field'), $this->t('Value')],
+        '#rows' => [
         [$this->t('Provider'), $row['provider_id']],
         [$this->t('External ID'), $row['external_id'] ?: '—'],
         [$this->t('Type'), $row['type']],
         [$this->t('Status'), $row['status']],
         [$this->t('Run'), ['data' => ['#type' => 'link', '#title' => '#' . $row['run_id'], '#url' => Url::fromRoute('hrflow_job_import.history_run', ['run_id' => $row['run_id']])]]],
         [$this->t('Created'), $this->dateFormatter->format((int) $row['created'], 'long')],
-      ]],
+        ],
+      ],
       'reason' => ['#type' => 'details', '#title' => $this->t('Reasons'), '#open' => TRUE, 'text' => ['#type' => 'html_tag', '#tag' => 'pre', '#value' => htmlspecialchars((string) $row['reason'])]],
       'payload' => ['#type' => 'details', '#title' => $this->t('Redacted payload'), '#open' => TRUE, 'text' => ['#type' => 'html_tag', '#tag' => 'pre', '#value' => htmlspecialchars((string) json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE))]],
       'back' => ['#type' => 'link', '#title' => $this->t('Back to errors'), '#url' => Url::fromRoute('hrflow_job_import.errors')],

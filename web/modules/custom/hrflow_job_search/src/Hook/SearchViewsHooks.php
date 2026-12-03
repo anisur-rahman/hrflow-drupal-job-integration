@@ -7,6 +7,7 @@ namespace Drupal\hrflow_job_search\Hook;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Render\Markup;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\hrflow_job_search\JobPostingSchema;
 use Drupal\node\NodeInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -18,6 +19,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
  * Views data for HRFlow pseudo-fields and filters.
  */
 final class SearchViewsHooks {
+
+  use StringTranslationTrait;
 
   /**
    * Contextual displays and the vocabulary their argument refers to.
@@ -51,7 +54,8 @@ final class SearchViewsHooks {
         '#tag' => 'script',
         '#attributes' => ['type' => 'application/ld+json'],
         '#value' => Markup::create(json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)),
-      ], 'hrflow_job_posting'];
+      ], 'hrflow_job_posting',
+      ];
     }
   }
 
@@ -84,38 +88,38 @@ final class SearchViewsHooks {
   #[Hook('views_data_alter')]
   public function viewsDataAlter(array &$data): void {
     $data['node_field_data']['hrflow_keyword'] = [
-      'title' => t('Job keywords (HRFlow)'),
-      'help' => t('Searches title, description, organization, skills and categories, with synonym expansion.'),
+      'title' => $this->t('Job keywords (HRFlow)'),
+      'help' => $this->t('Searches title, description, organization, skills and categories, with synonym expansion.'),
       'filter' => ['id' => 'hrflow_keyword', 'field' => 'nid'],
     ];
     $data['node_field_data']['hrflow_salary_range'] = [
-      'title' => t('Salary range, normalized (HRFlow)'),
-      'help' => t('Compares annual USD-equivalent salaries so hourly and annual pay in different currencies can be filtered together.'),
+      'title' => $this->t('Salary range, normalized (HRFlow)'),
+      'help' => $this->t('Compares annual USD-equivalent salaries so hourly and annual pay in different currencies can be filtered together.'),
       'filter' => ['id' => 'hrflow_salary_range', 'field' => 'nid'],
     ];
     $data['node_field_data']['hrflow_active_job'] = [
-      'title' => t('Active job (HRFlow)'),
-      'help' => t('Published lifecycle status and closing date not yet passed.'),
+      'title' => $this->t('Active job (HRFlow)'),
+      'help' => $this->t('Published lifecycle status and closing date not yet passed.'),
       'filter' => ['id' => 'hrflow_active_job', 'field' => 'nid'],
     ];
     $data['node_field_data']['hrflow_term_key'] = [
-      'title' => t('Canonical taxonomy key (HRFlow)'),
-      'help' => t('Filters a taxonomy reference field by canonical term keys (stable across environments, unlike term IDs).'),
+      'title' => $this->t('Canonical taxonomy key (HRFlow)'),
+      'help' => $this->t('Filters a taxonomy reference field by canonical term keys (stable across environments, unlike term IDs).'),
       'filter' => ['id' => 'hrflow_term_key', 'field' => 'nid'],
     ];
     $data['node_field_data']['hrflow_posted_within'] = [
-      'title' => t('Posted within (HRFlow)'),
-      'help' => t('Jobs posted in the last N days.'),
+      'title' => $this->t('Posted within (HRFlow)'),
+      'help' => $this->t('Jobs posted in the last N days.'),
       'filter' => ['id' => 'hrflow_posted_within', 'field' => 'nid'],
     ];
     $data['node_field_data']['hrflow_salary'] = [
-      'title' => t('Salary range, formatted (HRFlow)'),
-      'help' => t('Published salary with currency and period.'),
+      'title' => $this->t('Salary range, formatted (HRFlow)'),
+      'help' => $this->t('Published salary with currency and period.'),
       'field' => ['id' => 'hrflow_salary', 'field' => 'nid', 'click sortable' => FALSE],
     ];
     $data['views']['hrflow_active_filters'] = [
-      'title' => t('Active filter summary (HRFlow)'),
-      'help' => t('Lists applied exposed filters with links to remove each one.'),
+      'title' => $this->t('Active filter summary (HRFlow)'),
+      'help' => $this->t('Lists applied exposed filters with links to remove each one.'),
       'area' => ['id' => 'hrflow_active_filters'],
     ];
   }

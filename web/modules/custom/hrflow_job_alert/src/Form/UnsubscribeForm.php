@@ -44,9 +44,11 @@ final class UnsubscribeForm extends FormBase {
     }
     $form_state->set('alert_id', (int) $alert['id']);
     $form['#cache']['max-age'] = 0;
-    $form['message'] = ['#markup' => '<p>' . ($alert['status'] === 'unsubscribed'
+    $form['message'] = [
+      '#markup' => '<p>' . ($alert['status'] === 'unsubscribed'
       ? $this->t('You are already unsubscribed from %label.', ['%label' => $alert['label']])
-      : $this->t('Stop receiving emails for the job alert %label?', ['%label' => $alert['label']])) . '</p>'];
+      : $this->t('Stop receiving emails for the job alert %label?', ['%label' => $alert['label']])) . '</p>',
+    ];
     $form['actions'] = ['#type' => 'actions', '#access' => $alert['status'] !== 'unsubscribed'];
     $form['actions']['submit'] = ['#type' => 'submit', '#value' => $this->t('Unsubscribe')];
     return $form;

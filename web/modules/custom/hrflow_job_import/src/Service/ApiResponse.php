@@ -10,6 +10,8 @@ namespace Drupal\hrflow_job_import\Service;
 final class ApiResponse {
 
   /**
+   * Constructs the response value object.
+   *
    * @param int $status
    *   HTTP status.
    * @param array<string, string> $headers

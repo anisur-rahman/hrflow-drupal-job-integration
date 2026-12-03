@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_site;
 
+use Drupal\Component\Uuid\UuidInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\layout_builder\Plugin\SectionStorage\OverridesSectionStorage;
@@ -12,8 +13,10 @@ use Drupal\layout_builder\SectionComponent;
 use Drupal\node\NodeInterface;
 
 /**
- * Creates fictional demonstration content: pages, homepage layout, menus,
- * editorially featured jobs and local demo accounts.
+ * Creates fictional demonstration content.
+ *
+ * Pages, homepage layout, menus, editorially featured jobs and local demo
+ * accounts.
  *
  * Idempotent: existing pages (matched by alias) are left untouched.
  */
@@ -23,6 +26,7 @@ final class DemoContent {
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly ConfigFactoryInterface $configFactory,
     private readonly StructureInstaller $structure,
+    private readonly UuidInterface $uuid,
   ) {}
 
   /**
@@ -157,8 +161,9 @@ final class DemoContent {
     $storage = $this->entityTypeManager->getStorage('node');
     $existing = $storage->loadByProperties(['type' => 'landing_page', 'title' => 'Home']);
     $node = $existing ? reset($existing) : $storage->create(['type' => 'landing_page', 'title' => 'Home', 'uid' => 1, 'status' => 1, 'path' => ['alias' => '/home', 'pathauto' => 0]]);
-    $block = static fn(string $plugin, array $config = []) => new SectionComponent(\Drupal::service('uuid')->generate(), 'content', $config + ['id' => $plugin, 'label' => '', 'label_display' => '0', 'provider' => 'hrflow_site']);
-    $views = static fn(string $display, string $label) => new SectionComponent(\Drupal::service('uuid')->generate(), 'content', ['id' => "views_block:hrflow_job_listings-$display", 'label' => $label, 'label_display' => 'visible', 'provider' => 'views', 'views_label' => '', 'items_per_page' => 'none']);
+    $uuid = $this->uuid;
+    $block = static fn(string $plugin, array $config = []) => new SectionComponent($uuid->generate(), 'content', $config + ['id' => $plugin, 'label' => '', 'label_display' => '0', 'provider' => 'hrflow_site']);
+    $views = static fn(string $display, string $label) => new SectionComponent($uuid->generate(), 'content', ['id' => "views_block:hrflow_job_listings-$display", 'label' => $label, 'label_display' => 'visible', 'provider' => 'views', 'views_label' => '', 'items_per_page' => 'none']);
     $sections = [];
     $sections[] = new Section('layout_onecol', ['label' => 'Hero'], [$block('hrflow_hero_search')]);
     $sections[] = new Section('layout_onecol', ['label' => 'Categories'], [$block('hrflow_category_links', ['label' => 'Browse by category', 'label_display' => 'visible'])]);

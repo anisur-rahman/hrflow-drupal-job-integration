@@ -20,11 +20,17 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[ViewsFilter('hrflow_term_key')]
 final class HrflowTermKey extends FilterPluginBase {
 
+  // Property name is defined by the Views base class.
+  // phpcs:disable Drupal.NamingConventions.ValidVariableName.LowerCamelName
   /**
    * {@inheritdoc}
    */
   public $no_operator = TRUE;
+  // phpcs:enable
 
+  /**
+   * Database.
+   */
   private Connection $database;
 
   /**

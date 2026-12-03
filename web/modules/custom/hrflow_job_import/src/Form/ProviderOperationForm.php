@@ -139,7 +139,12 @@ final class ProviderOperationForm extends FormBase {
     if ($run['dry_run']) {
       $c = $run['classification'] ?? [];
       $this->messenger()->addStatus($this->t('Dry run: @fetched fetched, @new new, @updated changed, @unchanged unchanged, @invalid invalid, @dup duplicates in feed. Nothing was saved.', [
-        '@fetched' => $run['fetched'], '@new' => $c['new'] ?? 0, '@updated' => $c['updated'] ?? 0, '@unchanged' => $c['unchanged'] ?? 0, '@invalid' => $run['quarantined'], '@dup' => $run['duplicates'],
+        '@fetched' => $run['fetched'],
+        '@new' => $c['new'] ?? 0,
+        '@updated' => $c['updated'] ?? 0,
+        '@unchanged' => $c['unchanged'] ?? 0,
+        '@invalid' => $run['quarantined'],
+        '@dup' => $run['duplicates'],
       ]));
       return;
     }
@@ -189,7 +194,14 @@ final class ProviderOperationForm extends FormBase {
     $run = \Drupal::service('hrflow_job_import.run_repository')->load((int) ($results['run'] ?? 0));
     if ($run) {
       \Drupal::messenger()->addStatus(t('Run @run is @status: @created created, @updated updated, @unchanged unchanged, @failed failed, @closed closed, @expired expired.', [
-        '@run' => $run['run_id'], '@status' => $run['status'], '@created' => $run['created'], '@updated' => $run['updated'], '@unchanged' => $run['unchanged'], '@failed' => $run['failed'], '@closed' => $run['closed'], '@expired' => $run['expired'],
+        '@run' => $run['run_id'],
+        '@status' => $run['status'],
+        '@created' => $run['created'],
+        '@updated' => $run['updated'],
+        '@unchanged' => $run['unchanged'],
+        '@failed' => $run['failed'],
+        '@closed' => $run['closed'],
+        '@expired' => $run['expired'],
       ]));
     }
   }

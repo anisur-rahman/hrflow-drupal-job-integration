@@ -12,10 +12,12 @@ use Drupal\Component\EventDispatcher\Event;
 final class JobsDeactivatedEvent extends Event {
 
   /**
+   * Constructs the event.
+   *
    * @param int[] $nids
    *   Node IDs.
    * @param string $reason
-   *   closed, expired or reconciled.
+   *   One of closed, expired or reconciled.
    */
   public function __construct(
     public readonly array $nids,

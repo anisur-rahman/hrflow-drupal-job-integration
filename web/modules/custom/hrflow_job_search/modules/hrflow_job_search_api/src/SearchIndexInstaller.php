@@ -8,6 +8,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\search_api\IndexInterface;
 use Drupal\search_api\Utility\FieldsHelperInterface;
+use Drupal\search_api\Utility\PluginHelperInterface;
 
 /**
  * Creates Search API servers, the job index and the faceted search View.
@@ -51,6 +52,7 @@ final class SearchIndexInstaller {
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly FieldsHelperInterface $fieldsHelper,
     private readonly ModuleExtensionList $moduleList,
+    private readonly PluginHelperInterface $pluginHelper,
   ) {}
 
   /**
@@ -77,16 +79,42 @@ final class SearchIndexInstaller {
         'backend_config' => [
           'connector' => 'solr_cloud_basic_auth',
           'connector_config' => [
-            'scheme' => 'http', 'host' => 'solr', 'port' => 8983, 'path' => '/', 'core' => 'hrflow',
-            'collection' => 'hrflow', 'username' => 'solr', 'password' => '', 'timeout' => 10,
-            'index_timeout' => 15, 'optimize_timeout' => 15, 'finalize_timeout' => 30, 'commit_within' => 1000,
-            'solr_version' => '', 'http_method' => 'AUTO', 'skip_schema_check' => FALSE, 'solr_install_dir' => '',
-            'jmx' => FALSE, 'jts' => FALSE, 'checkpoints_collection' => '', 'stats_cache' => 'org.apache.solr.search.stats.LRUStatsCache',
-            'distrib' => TRUE, 'context' => 'solr', 'jmx_port' => 0,
+            'scheme' => 'http',
+            'host' => 'solr',
+            'port' => 8983,
+            'path' => '/',
+            'core' => 'hrflow',
+            'collection' => 'hrflow',
+            'username' => 'solr',
+            'password' => '',
+            'timeout' => 10,
+            'index_timeout' => 15,
+            'optimize_timeout' => 15,
+            'finalize_timeout' => 30,
+            'commit_within' => 1000,
+            'solr_version' => '',
+            'http_method' => 'AUTO',
+            'skip_schema_check' => FALSE,
+            'solr_install_dir' => '',
+            'jmx' => FALSE,
+            'jts' => FALSE,
+            'checkpoints_collection' => '',
+            'stats_cache' => 'org.apache.solr.search.stats.LRUStatsCache',
+            'distrib' => TRUE,
+            'context' => 'solr',
+            'jmx_port' => 0,
           ],
-          'retrieve_data' => FALSE, 'highlight_data' => FALSE, 'site_hash' => TRUE, 'server_prefix' => '',
-          'domain' => 'generic', 'environment' => 'default', 'optimize' => FALSE, 'fallback_multiple' => FALSE,
-          'rows' => 10, 'index_single_documents_fallback_count' => 10, 'index_empty_text_fields' => FALSE,
+          'retrieve_data' => FALSE,
+          'highlight_data' => FALSE,
+          'site_hash' => TRUE,
+          'server_prefix' => '',
+          'domain' => 'generic',
+          'environment' => 'default',
+          'optimize' => FALSE,
+          'fallback_multiple' => FALSE,
+          'rows' => 10,
+          'index_single_documents_fallback_count' => 10,
+          'index_empty_text_fields' => FALSE,
           'suppress_missing_languages' => FALSE,
         ],
       ])->save();
@@ -140,7 +168,7 @@ final class SearchIndexInstaller {
       'rendered_item' => [],
     ];
     foreach ($processors as $id => $settings) {
-      $processor = \Drupal::service('search_api.plugin_helper')->createProcessorPlugin($index, $id, $settings);
+      $processor = $this->pluginHelper->createProcessorPlugin($index, $id, $settings);
       $index->addProcessor($processor);
     }
     $index->save();
@@ -157,11 +185,31 @@ final class SearchIndexInstaller {
     }
     $base = 'search_api_index_hrflow_jobs';
     $facet = static fn(string $field, string $label, string $identifier) => [
-      'id' => "facets_$field", 'table' => $base, 'field' => "facets_$field", 'relationship' => 'none', 'group_type' => 'group',
-      'admin_label' => '', 'plugin_id' => 'facets_filter', 'operator' => 'or', 'value' => [], 'group' => 1, 'exposed' => TRUE,
+      'id' => "facets_$field",
+      'table' => $base,
+      'field' => "facets_$field",
+      'relationship' => 'none',
+      'group_type' => 'group',
+      'admin_label' => '',
+      'plugin_id' => 'facets_filter',
+      'operator' => 'or',
+      'value' => [],
+      'group' => 1,
+      'exposed' => TRUE,
       'expose' => ['operator_id' => '', 'label' => $label, 'description' => '', 'use_operator' => FALSE, 'operator' => "facets_{$field}_op", 'operator_limit_selection' => FALSE, 'operator_list' => [], 'identifier' => $identifier, 'required' => FALSE, 'remember' => FALSE, 'multiple' => TRUE, 'remember_roles' => ['authenticated' => 'authenticated'], 'reduce' => FALSE],
-      'is_grouped' => FALSE, 'reduce_duplicates' => FALSE, 'hierarchy' => FALSE, 'label_display' => 'visible',
-      'facet' => ['show_numbers' => TRUE, 'min_count' => 1, 'hard_limit' => 20, 'query_operator' => 'or', 'missing' => FALSE, 'missing_label' => 'others', 'show_only_one_result' => FALSE, 'depends_on_exposed_filter' => '',
+      'is_grouped' => FALSE,
+      'reduce_duplicates' => FALSE,
+      'hierarchy' => FALSE,
+      'label_display' => 'visible',
+      'facet' => [
+        'show_numbers' => TRUE,
+        'min_count' => 1,
+        'hard_limit' => 20,
+        'query_operator' => 'or',
+        'missing' => FALSE,
+        'missing_label' => 'others',
+        'show_only_one_result' => FALSE,
+        'depends_on_exposed_filter' => '',
         'processor_configs' => [
           'count_widget_order' => ['weights' => ['sort' => 30], 'settings' => ['sort' => 'DESC']],
           'display_value_widget_order' => ['weights' => ['sort' => 40], 'settings' => ['sort' => 'ASC']],
@@ -169,15 +217,36 @@ final class SearchIndexInstaller {
       ],
     ];
     $sort = static fn(string $id, string $field, string $order, string $label, string $identifier) => [
-      'id' => $id, 'table' => $base, 'field' => $field, 'relationship' => 'none', 'group_type' => 'group', 'admin_label' => '',
-      'plugin_id' => 'search_api', 'order' => $order, 'exposed' => TRUE, 'expose' => ['label' => $label, 'field_identifier' => $identifier],
+      'id' => $id,
+      'table' => $base,
+      'field' => $field,
+      'relationship' => 'none',
+      'group_type' => 'group',
+      'admin_label' => '',
+      'plugin_id' => 'search_api',
+      'order' => $order,
+      'exposed' => TRUE,
+      'expose' => ['label' => $label, 'field_identifier' => $identifier],
     ];
     $filters = [
       'search_api_fulltext' => [
-        'id' => 'search_api_fulltext', 'table' => $base, 'field' => 'search_api_fulltext', 'relationship' => 'none', 'group_type' => 'group',
-        'admin_label' => '', 'plugin_id' => 'search_api_fulltext', 'operator' => 'and', 'value' => '', 'group' => 1, 'exposed' => TRUE,
+        'id' => 'search_api_fulltext',
+        'table' => $base,
+        'field' => 'search_api_fulltext',
+        'relationship' => 'none',
+        'group_type' => 'group',
+        'admin_label' => '',
+        'plugin_id' => 'search_api_fulltext',
+        'operator' => 'and',
+        'value' => '',
+        'group' => 1,
+        'exposed' => TRUE,
         'expose' => ['operator_id' => 'search_api_fulltext_op', 'label' => 'Search jobs', 'description' => 'Title, description, skills, organization and location. Results are ranked by relevance.', 'use_operator' => FALSE, 'operator' => 'search_api_fulltext_op', 'operator_limit_selection' => FALSE, 'operator_list' => [], 'identifier' => 'keys', 'required' => FALSE, 'remember' => FALSE, 'multiple' => FALSE, 'remember_roles' => ['authenticated' => 'authenticated'], 'placeholder' => 'Try “drupal remote” or “machine learning”', 'expose_fields' => FALSE, 'searched_fields_id' => 'search_api_fulltext_searched_fields'],
-        'is_grouped' => FALSE, 'group_info' => [], 'parse_mode' => 'terms', 'min_length' => 2, 'fields' => [],
+        'is_grouped' => FALSE,
+        'group_info' => [],
+        'parse_mode' => 'terms',
+        'min_length' => 2,
+        'fields' => [],
       ],
       'facets_category' => $facet('category', 'Job category', 'category'),
       'facets_work_arrangement' => $facet('work_arrangement', 'Work arrangement', 'arrangement'),
@@ -205,22 +274,35 @@ final class SearchIndexInstaller {
       'base_field' => 'search_api_id',
       'display' => [
         'default' => [
-          'id' => 'default', 'display_title' => 'Default', 'display_plugin' => 'default', 'position' => 0,
+          'id' => 'default',
+          'display_title' => 'Default',
+          'display_plugin' => 'default',
+          'position' => 0,
           'display_options' => [
             'title' => 'Search jobs',
             'access' => ['type' => 'perm', 'options' => ['perm' => 'access content']],
             'cache' => ['type' => 'search_api_tag', 'options' => []],
             'query' => ['type' => 'search_api_query', 'options' => ['bypass_access' => FALSE, 'skip_access' => FALSE, 'preserve_facet_query_args' => FALSE]],
-            'exposed_form' => ['type' => 'bef', 'options' => [
-              'submit_button' => 'Search', 'reset_button' => TRUE, 'reset_button_label' => 'Reset filters', 'exposed_sorts_label' => 'Sort by',
-              'expose_sort_order' => FALSE, 'sort_asc_label' => 'Asc', 'sort_desc_label' => 'Desc', 'text_input_required' => '', 'text_input_required_format' => 'basic_html',
-              'bef' => [
-                'general' => ['autosubmit' => FALSE, 'autosubmit_exclude_textfield' => TRUE, 'autosubmit_textfield_delay' => 500, 'autosubmit_textfield_minimum_length' => 3, 'autosubmit_hide' => FALSE, 'input_required' => FALSE, 'allow_secondary' => TRUE, 'secondary_label' => 'More filters', 'secondary_open' => FALSE, 'reset_button_always_show' => FALSE],
-                'sort' => ['plugin_id' => 'default', 'advanced' => ['combine' => FALSE, 'combine_rewrite' => '', 'reset' => FALSE, 'reset_label' => '', 'collapsible' => FALSE, 'collapsible_label' => 'Sort options', 'is_secondary' => FALSE]],
-                'pager' => ['plugin_id' => 'default', 'advanced' => ['is_secondary' => FALSE]],
-                'filter' => $befFilters,
+            'exposed_form' => [
+              'type' => 'bef',
+              'options' => [
+                'submit_button' => 'Search',
+                'reset_button' => TRUE,
+                'reset_button_label' => 'Reset filters',
+                'exposed_sorts_label' => 'Sort by',
+                'expose_sort_order' => FALSE,
+                'sort_asc_label' => 'Asc',
+                'sort_desc_label' => 'Desc',
+                'text_input_required' => '',
+                'text_input_required_format' => 'basic_html',
+                'bef' => [
+                  'general' => ['autosubmit' => FALSE, 'autosubmit_exclude_textfield' => TRUE, 'autosubmit_textfield_delay' => 500, 'autosubmit_textfield_minimum_length' => 3, 'autosubmit_hide' => FALSE, 'input_required' => FALSE, 'allow_secondary' => TRUE, 'secondary_label' => 'More filters', 'secondary_open' => FALSE, 'reset_button_always_show' => FALSE],
+                  'sort' => ['plugin_id' => 'default', 'advanced' => ['combine' => FALSE, 'combine_rewrite' => '', 'reset' => FALSE, 'reset_label' => '', 'collapsible' => FALSE, 'collapsible_label' => 'Sort options', 'is_secondary' => FALSE]],
+                  'pager' => ['plugin_id' => 'default', 'advanced' => ['is_secondary' => FALSE]],
+                  'filter' => $befFilters,
+                ],
               ],
-            ]],
+            ],
             'pager' => ['type' => 'full', 'options' => ['items_per_page' => 10, 'offset' => 0, 'quantity' => 9, 'pagination_heading_level' => 'h2', 'id' => 0, 'total_pages' => NULL, 'tags' => ['first' => '« First', 'previous' => '‹ Previous', 'next' => 'Next ›', 'last' => 'Last »'], 'expose' => ['items_per_page' => FALSE, 'items_per_page_label' => 'Items per page', 'items_per_page_options' => '10, 20', 'items_per_page_options_all' => FALSE, 'items_per_page_options_all_label' => '- All -', 'offset' => FALSE, 'offset_label' => 'Offset']]],
             'style' => ['type' => 'default', 'options' => ['grouping' => [], 'row_class' => 'hrflow-results__item', 'default_row_class' => FALSE, 'uses_fields' => FALSE]],
             'row' => ['type' => 'search_api', 'options' => ['view_modes' => ['entity:node' => ['job_listing' => 'teaser']]]],
@@ -243,7 +325,10 @@ final class SearchIndexInstaller {
           ],
         ],
         'page_search' => [
-          'id' => 'page_search', 'display_title' => 'Search page', 'display_plugin' => 'page', 'position' => 1,
+          'id' => 'page_search',
+          'display_title' => 'Search page',
+          'display_plugin' => 'page',
+          'position' => 1,
           'display_options' => ['path' => 'careers/search', 'display_extenders' => [], 'display_description' => 'Faceted, relevance-ranked job search.'],
         ],
       ],

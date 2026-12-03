@@ -19,6 +19,9 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[ViewsArea('hrflow_active_filters')]
 final class HrflowActiveFilters extends AreaPluginBase {
 
+  /**
+   * Entity type manager.
+   */
   private EntityTypeManagerInterface $entityTypeManager;
 
   /**

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Service;
 
+use Drupal\Core\Database\Query\Merge;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\hrflow_job_core\Taxonomy\CanonicalTermRegistry;
@@ -86,7 +87,7 @@ final class JobDeduplicator {
       $flagged += (int) $this->database->merge('hrflow_job_duplicate')
         ->keys(['nid' => $a, 'duplicate_nid' => $b, 'reason' => $reason])
         ->insertFields(['nid' => $a, 'duplicate_nid' => $b, 'reason' => $reason, 'score' => $score, 'status' => 'pending', 'created' => $this->time->getCurrentTime(), 'resolved' => 0, 'resolved_by' => 0])
-        ->execute() === \Drupal\Core\Database\Query\Merge::STATUS_INSERT;
+        ->execute() === Merge::STATUS_INSERT;
     }
     return $flagged;
   }

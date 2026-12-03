@@ -10,6 +10,8 @@ namespace Drupal\hrflow_job_import\Exception;
 final class RecordValidationException extends \InvalidArgumentException {
 
   /**
+   * Constructs the exception.
+   *
    * @param string[] $errors
    *   Validation errors.
    */

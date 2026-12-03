@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Form;
 
+use Drupal\Core\Site\Settings;
 use Drupal\Core\Entity\EntityForm;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\hrflow_job_import\Provider\JobProviderManager;
@@ -239,7 +240,7 @@ final class JobProviderConfigForm extends EntityForm {
     if ($location !== '' && !preg_match('#^(private://|s3://)#', $location)) {
       $form_state->setErrorByName('file_location', $this->t('File locations must be private:// paths or s3:// buckets.'));
     }
-    $insecureHosts = \Drupal\Core\Site\Settings::get('hrflow_allow_insecure_http_hosts', []);
+    $insecureHosts = Settings::get('hrflow_allow_insecure_http_hosts', []);
     $host = (string) parse_url($base, PHP_URL_HOST);
     if ($form_state->getValue('status') && $base !== '' && !in_array($host, $insecureHosts, TRUE) && !$form_state->getValue('contract_verified')) {
       $form_state->setErrorByName('contract_verified', $this->t('Confirm that the live provider API contract was verified before enabling a non-local provider.'));

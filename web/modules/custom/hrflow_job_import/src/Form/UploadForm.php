@@ -78,7 +78,7 @@ final class UploadForm extends FormBase {
     }
     $max = (int) $this->settings->get('hrflow_job_import.settings')->get('max_upload_bytes');
     $form['#attributes']['enctype'] = 'multipart/form-data';
-    $form['intro'] = ['#markup' => '<p>' . $this->t('Upload a file in a provider\'s format. Uploaded files are stored privately. Manual uploads never close jobs that are absent from the file.') . '</p>'];
+    $form['intro'] = ['#markup' => '<p>' . $this->t("Upload a file in a provider's format. Uploaded files are stored privately. Manual uploads never close jobs that are absent from the file.") . '</p>'];
     $form['provider'] = [
       '#type' => 'select',
       '#title' => $this->t('File format / provider'),

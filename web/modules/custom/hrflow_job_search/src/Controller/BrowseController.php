@@ -81,6 +81,7 @@ final class BrowseController extends ControllerBase {
         '#theme' => 'hrflow_browse_cards',
         '#items' => $items,
         '#type' => $type,
+        '#heading' => $heading,
         '#empty' => $this->t('There are no open positions right now.'),
       ],
     ];

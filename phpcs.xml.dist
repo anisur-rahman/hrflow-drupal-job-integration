@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="hrflow">
+  <description>Drupal coding standards for HRFlow custom code.</description>
+  <file>web/modules/custom</file>
+  <file>web/themes/custom/hrflow_uswds</file>
+  <arg name="extensions" value="php,module,inc,install,test,profile,theme,info,yml"/>
+  <arg value="sp"/>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/dist/*</exclude-pattern>
+  <exclude-pattern>*.css</exclude-pattern>
+  <exclude-pattern>*.js</exclude-pattern>
+  <rule ref="Drupal">
+    <!-- Short single-line arrays above 80 columns are allowed for readability
+         of option lists and render arrays; long lines are still reported. -->
+    <exclude name="Drupal.Arrays.Array.LongLineDeclaration"/>
+  </rule>
+  <rule ref="DrupalPractice"/>
+</ruleset>

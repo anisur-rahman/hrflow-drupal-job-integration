@@ -64,7 +64,7 @@ final class JobFieldMapper {
   }
 
   /**
-   * "City, ST, Country" display string.
+   * Builds a "City, ST, Country" display string.
    */
   public function formatLocation(array $location): string {
     $country = strtoupper($location['country'] ?? '');

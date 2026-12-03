@@ -27,6 +27,9 @@ use Drupal\hrflow_job_import\Service\ApiResponse;
 )]
 final class TaleoProvider extends AbstractHttpJobProvider {
 
+  /**
+   * File pointer.
+   */
   protected string $filePointer = '/requisitionList/requisition';
 
   /**

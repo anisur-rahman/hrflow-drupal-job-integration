@@ -17,6 +17,9 @@ use JsonSchema\Validator;
  */
 final class JobValidator {
 
+  /**
+   * Schema.
+   */
   private ?object $schema = NULL;
 
   public function __construct(

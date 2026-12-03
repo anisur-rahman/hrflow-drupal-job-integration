@@ -37,6 +37,9 @@ final class S3JsonProvider extends AbstractJobProvider {
 
   private const ETAG_STATE = 'hrflow_job_import.s3_etags';
 
+  /**
+   * File pointer.
+   */
   protected string $filePointer = '/Records';
 
   /**

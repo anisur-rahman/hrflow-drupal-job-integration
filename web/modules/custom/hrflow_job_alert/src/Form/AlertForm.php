@@ -56,7 +56,7 @@ final class AlertForm extends FormBase {
     $form['category'] = ['#type' => 'select', '#title' => $this->t('Job category'), '#options' => $this->terms('job_categories')];
     $form['state'] = ['#type' => 'select', '#title' => $this->t('State'), '#options' => $this->terms('states')];
     $form['work_arrangement'] = ['#type' => 'select', '#title' => $this->t('Work arrangement'), '#options' => $this->terms('work_arrangements')];
-    $form['salary_min'] = ['#type' => 'select', '#title' => $this->t('Minimum annual salary (USD equivalent)'), '#options' => ['' => $this->t('Any'), '60000' => '$60,000', '80000' => '$80,000', '100000' => '$100,000', '120000' => '$120,000', '150000' => '$150,000']];
+    $form['salary_min'] = ['#type' => 'select', '#title' => $this->t('Minimum annual salary (USD equivalent)'), '#options' => ['' => $this->t('Any')] + array_map(fn($amount) => $this->t('$@amount', ['@amount' => number_format($amount)]), [60000 => 60000, 80000 => 80000, 100000 => 100000, 120000 => 120000, 150000 => 150000])];
     $form['frequency'] = ['#type' => 'radios', '#title' => $this->t('How often'), '#options' => ['daily' => $this->t('Daily'), 'weekly' => $this->t('Weekly')], '#default_value' => 'daily', '#required' => TRUE];
     $form['actions'] = ['#type' => 'actions', 'submit' => ['#type' => 'submit', '#value' => $this->t('Create job alert')]];
     return $form;

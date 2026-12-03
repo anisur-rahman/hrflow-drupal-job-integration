@@ -23,11 +23,17 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[ViewsFilter('hrflow_salary_range')]
 final class HrflowSalaryRange extends FilterPluginBase {
 
+  // Property name is defined by the Views base class.
+  // phpcs:disable Drupal.NamingConventions.ValidVariableName.LowerCamelName
   /**
    * {@inheritdoc}
    */
   public $no_operator = TRUE;
+  // phpcs:enable
 
+  /**
+   * Database.
+   */
   private Connection $database;
 
   public const STEPS = [40000, 60000, 80000, 100000, 120000, 140000, 160000, 180000, 200000];

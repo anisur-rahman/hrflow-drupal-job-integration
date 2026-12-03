@@ -55,10 +55,12 @@ final class AlertController extends ControllerBase {
         implode(', ', $criteria) ?: $this->t('All new jobs'),
         $alert['frequency'] === 'weekly' ? $this->t('Weekly') : $this->t('Daily'),
         ucfirst($alert['status']),
-        ['data' => [
-          'toggle' => $link('hrflow_job_alert.toggle', $alert['status'] === 'active' ? (string) $this->t('Pause') : (string) $this->t('Resume'))['data'],
-          'delete' => $link('hrflow_job_alert.delete', (string) $this->t('Delete'))['data'],
-        ]],
+        [
+          'data' => [
+            'toggle' => $link('hrflow_job_alert.toggle', $alert['status'] === 'active' ? (string) $this->t('Pause') : (string) $this->t('Resume'))['data'],
+            'delete' => $link('hrflow_job_alert.delete', (string) $this->t('Delete'))['data'],
+          ],
+        ],
       ];
     }
     return [

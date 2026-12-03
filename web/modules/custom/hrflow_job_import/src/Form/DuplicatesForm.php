@@ -70,17 +70,19 @@ final class DuplicatesForm extends FormBase {
       if (!$node) {
         return ['data' => ['#markup' => $this->t('Deleted (@nid)', ['@nid' => $nid])]];
       }
-      return ['data' => [
-        '#type' => 'inline_template',
-        '#template' => '<a href="{{ url }}">{{ title }}</a><br><small>{{ provider }} · {{ ext }} · {{ status }}</small>',
-        '#context' => [
-          'url' => $node->toUrl()->toString(),
-          'title' => $node->label(),
-          'provider' => $node->get('field_provider_id')->value,
-          'ext' => $node->get('field_external_id')->value,
-          'status' => $node->get('field_job_status')->value,
+      return [
+        'data' => [
+          '#type' => 'inline_template',
+          '#template' => '<a href="{{ url }}">{{ title }}</a><br><small>{{ provider }} · {{ ext }} · {{ status }}</small>',
+          '#context' => [
+            'url' => $node->toUrl()->toString(),
+            'title' => $node->label(),
+            'provider' => $node->get('field_provider_id')->value,
+            'ext' => $node->get('field_external_id')->value,
+            'status' => $node->get('field_job_status')->value,
+          ],
         ],
-      ]];
+      ];
     };
     $options = [];
     foreach ($rows as $row) {

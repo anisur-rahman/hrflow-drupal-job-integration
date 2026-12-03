@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_alert\Hook;
 
+use Drupal\Core\Url;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\hrflow_job_alert\AlertRepository;
@@ -47,7 +48,7 @@ final class AlertHooks {
     foreach ($params['jobs'] as $job) {
       $message['body'][] = sprintf("- %s%s\n  %s", $job['title'], $job['organization'] ? ' – ' . $job['organization'] : '', $job['url']);
     }
-    $message['body'][] = (string) $this->t('Manage your alerts: @url', ['@url' => \Drupal\Core\Url::fromRoute('hrflow_job_alert.page', [], ['absolute' => TRUE])->toString()]);
+    $message['body'][] = (string) $this->t('Manage your alerts: @url', ['@url' => Url::fromRoute('hrflow_job_alert.page', [], ['absolute' => TRUE])->toString()]);
     $message['body'][] = (string) $this->t('Unsubscribe from this alert: @url', ['@url' => $params['unsubscribe']]);
     $message['headers']['List-Unsubscribe'] = '<' . $params['unsubscribe'] . '>';
   }

@@ -10,11 +10,14 @@ use Drupal\hrflow_job_saved\SavedJobRepository;
 use Drupal\node\NodeInterface;
 use Drupal\user\UserInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 
 /**
  * Hooks for saved jobs.
  */
 final class SavedJobHooks {
+
+  use StringTranslationTrait;
 
   public function __construct(
     #[Autowire(service: 'hrflow_job_saved.repository')]
@@ -27,8 +30,8 @@ final class SavedJobHooks {
   #[Hook('entity_extra_field_info')]
   public function extraFieldInfo(): array {
     $extra['node']['job_listing']['display']['hrflow_save_job'] = [
-      'label' => t('Save job button'),
-      'description' => t('Per-user save/remove button (lazy built).'),
+      'label' => $this->t('Save job button'),
+      'description' => $this->t('Per-user save/remove button (lazy built).'),
       'weight' => 100,
       'visible' => TRUE,
     ];

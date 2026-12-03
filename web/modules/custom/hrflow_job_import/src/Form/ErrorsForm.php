@@ -113,11 +113,13 @@ final class ErrorsForm extends FormBase {
    * Filter submit: redirect with query parameters.
    */
   public function filter(array &$form, FormStateInterface $form_state): void {
-    $form_state->setRedirect('hrflow_job_import.errors', [], ['query' => array_filter([
-      'status' => $form_state->getValue('status'),
-      'type' => $form_state->getValue('type'),
-      'provider' => $form_state->getValue('provider'),
-    ])]);
+    $form_state->setRedirect('hrflow_job_import.errors', [], [
+      'query' => array_filter([
+        'status' => $form_state->getValue('status'),
+        'type' => $form_state->getValue('type'),
+        'provider' => $form_state->getValue('provider'),
+      ]),
+    ]);
   }
 
   /**

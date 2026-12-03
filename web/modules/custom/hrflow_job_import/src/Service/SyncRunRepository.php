@@ -56,6 +56,8 @@ final class SyncRunRepository {
   /**
    * Atomically increments counters (safe with concurrent workers).
    *
+   * @param int $runId
+   *   Run ID.
    * @param array<string, int> $increments
    *   Counter => amount.
    */

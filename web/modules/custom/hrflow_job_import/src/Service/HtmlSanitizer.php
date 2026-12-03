@@ -25,6 +25,8 @@ final class HtmlSanitizer {
    *   Untrusted HTML.
    * @param bool $entityEncoded
    *   TRUE when the provider HTML-escapes its HTML (Greenhouse style).
+   * @param int $maxLength
+   *   Maximum length of the sanitized HTML.
    */
   public function sanitize(?string $html, bool $entityEncoded = FALSE, int $maxLength = 60000): string {
     if ($html === NULL || trim($html) === '') {

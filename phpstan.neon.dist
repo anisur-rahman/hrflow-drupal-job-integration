@@ -1,0 +1,11 @@
+# phpstan-drupal and deprecation rules are loaded by phpstan/extension-installer.
+parameters:
+  level: 5
+  paths:
+    - web/modules/custom
+    - web/themes/custom/hrflow_uswds/hrflow_uswds.theme
+  excludePaths:
+    - web/modules/custom/*/tests/*
+  treatPhpDocTypesAsCertain: false
+  drupal:
+    drupal_root: web

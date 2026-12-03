@@ -76,12 +76,33 @@ use Drupal\hrflow_job_import\JobProviderConfigListBuilder;
 )]
 final class JobProviderConfig extends ConfigEntityBase implements JobProviderConfigInterface {
 
+  /**
+   * Id.
+   */
   protected string $id;
+  /**
+   * Label.
+   */
   protected string $label;
+  /**
+   * Plugin.
+   */
   protected string $plugin = 'usajobs';
+  /**
+   * Description.
+   */
   protected string $description = '';
+  /**
+   * Base url.
+   */
   protected string $base_url = '';
+  /**
+   * Endpoint.
+   */
   protected string $endpoint = '';
+  /**
+   * File location.
+   */
   protected string $file_location = '';
 
   /**
@@ -90,7 +111,13 @@ final class JobProviderConfig extends ConfigEntityBase implements JobProviderCon
    * @var array<string, string>
    */
   protected array $auth = ['method' => 'none'];
+  /**
+   * Timeout.
+   */
   protected int $timeout = 30;
+  /**
+   * Rate limit.
+   */
   protected int $rate_limit = 60;
 
   /**
@@ -99,10 +126,25 @@ final class JobProviderConfig extends ConfigEntityBase implements JobProviderCon
    * @var array{page_size?: int, max_pages?: int}
    */
   protected array $pagination = ['page_size' => 0, 'max_pages' => 100];
+  /**
+   * Sync interval.
+   */
   protected int $sync_interval = 15;
+  /**
+   * Import mode.
+   */
   protected string $import_mode = 'full';
+  /**
+   * Timezone.
+   */
   protected string $timezone = 'UTC';
+  /**
+   * Grace period hours.
+   */
   protected int $grace_period_hours = 24;
+  /**
+   * Contract verified.
+   */
   protected bool $contract_verified = FALSE;
 
   /**
@@ -118,6 +160,9 @@ final class JobProviderConfig extends ConfigEntityBase implements JobProviderCon
    * @var array<string, string>
    */
   protected array $field_mapping = [];
+  /**
+   * Weight.
+   */
   protected int $weight = 0;
 
   /**

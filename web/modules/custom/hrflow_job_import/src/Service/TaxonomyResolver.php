@@ -68,8 +68,12 @@ final class TaxonomyResolver {
   /**
    * Resolves several values (unique, order preserved).
    *
+   * @param string $vid
+   *   Vocabulary ID.
    * @param string[] $values
    *   Values.
+   * @param bool $create
+   *   Create unknown terms.
    *
    * @return int[]
    *   Term IDs.

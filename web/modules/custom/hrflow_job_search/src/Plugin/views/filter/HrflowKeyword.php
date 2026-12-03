@@ -22,17 +22,26 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 #[ViewsFilter('hrflow_keyword')]
 final class HrflowKeyword extends FilterPluginBase {
 
+  // Property name is defined by the Views base class.
+  // phpcs:disable Drupal.NamingConventions.ValidVariableName.LowerCamelName
   /**
    * {@inheritdoc}
    */
   public $no_operator = TRUE;
+  // phpcs:enable
 
   /**
    * {@inheritdoc}
    */
   protected $alwaysMultiple = TRUE;
 
+  /**
+   * Database.
+   */
   private Connection $database;
+  /**
+   * Config factory.
+   */
   private ConfigFactoryInterface $configFactory;
 
   /**

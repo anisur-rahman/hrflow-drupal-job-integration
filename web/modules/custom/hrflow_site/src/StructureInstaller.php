@@ -10,8 +10,6 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\layout_builder\Entity\LayoutBuilderEntityViewDisplay;
-use Drupal\node\Entity\NodeType;
-use Drupal\user\Entity\Role;
 use Drupal\user\PermissionHandlerInterface;
 
 /**
@@ -51,8 +49,8 @@ final class StructureInstaller {
       'page' => ['Basic page', 'Static content such as About, FAQ, Accessibility and Privacy pages, built from Paragraphs.'],
       'landing_page' => ['Landing page', 'Layout Builder pages such as the homepage.'],
     ] as $type => [$name, $description]) {
-      if (!NodeType::load($type)) {
-        NodeType::create(['type' => $type, 'name' => $name, 'description' => $description, 'new_revision' => TRUE, 'display_submitted' => FALSE, 'preview_mode' => 0])->save();
+      if (!$this->entityTypeManager->getStorage('node_type')->load($type)) {
+        $this->entityTypeManager->getStorage('node_type')->create(['type' => $type, 'name' => $name, 'description' => $description, 'new_revision' => TRUE, 'display_submitted' => FALSE, 'preview_mode' => 0])->save();
       }
     }
     $this->field('node', 'page', 'field_summary', 'string_long', 'Summary', [], 1, ['type' => 'string_textarea'], ['type' => 'basic_string', 'label' => 'hidden']);
@@ -153,7 +151,7 @@ final class StructureInstaller {
       'integration_administrator' => ['access site reports'],
     ];
     foreach ($grants as $role => $permissions) {
-      if (Role::load($role)) {
+      if ($this->entityTypeManager->getStorage('user_role')->load($role)) {
         $available = array_keys($this->permissionHandler->getPermissions());
         user_role_grant_permissions($role, array_values(array_intersect($permissions, $available)));
       }

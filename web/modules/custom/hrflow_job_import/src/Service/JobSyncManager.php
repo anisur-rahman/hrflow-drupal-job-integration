@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Service;
 
+use Drupal\Core\Config\ImmutableConfig;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Database\Connection;
@@ -269,8 +270,12 @@ final class JobSyncManager {
   /**
    * Called by the queue worker after an item reached a final state.
    *
+   * @param int $runId
+   *   Run ID.
    * @param string $result
-   *   created, updated, unchanged, failed or quarantined.
+   *   One of created, updated, unchanged, failed or quarantined.
+   * @param int $duplicates
+   *   Potential duplicates flagged for the item.
    */
   public function recordProcessed(int $runId, string $result, int $duplicates = 0): void {
     $increments = ['processed' => 1, 'duplicates' => $duplicates];
@@ -401,8 +406,14 @@ final class JobSyncManager {
   /**
    * Marks existing identities as seen in this run (bulk, bounded).
    *
+   * @param string $providerId
+   *   Provider ID.
+   * @param int $runId
+   *   Run ID.
    * @param string[] $externalIds
    *   External IDs.
+   * @param bool $dryRun
+   *   Skip writes for dry runs.
    */
   private function markSeen(string $providerId, int $runId, array $externalIds, bool $dryRun): void {
     if ($dryRun || !$runId || !$externalIds) {
@@ -427,7 +438,7 @@ final class JobSyncManager {
   /**
    * Import settings.
    */
-  private function settings(): \Drupal\Core\Config\ImmutableConfig {
+  private function settings(): ImmutableConfig {
     return $this->configFactory->get('hrflow_job_import.settings');
   }
 

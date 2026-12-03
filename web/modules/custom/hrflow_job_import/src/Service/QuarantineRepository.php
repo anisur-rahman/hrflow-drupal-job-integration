@@ -22,8 +22,20 @@ final class QuarantineRepository {
   /**
    * Adds an entry. Payloads are redacted and size-limited.
    *
+   * @param int $runId
+   *   Synchronization run ID.
+   * @param string $providerId
+   *   Provider ID.
+   * @param string $externalId
+   *   External job ID, if known.
+   * @param string $type
+   *   One of invalid, dead_letter or fetch_error.
    * @param string[] $reasons
    *   Reasons.
+   * @param mixed $payload
+   *   Record or context to keep for review (redacted before storage).
+   * @param int $attempts
+   *   Attempts made so far.
    */
   public function add(int $runId, string $providerId, string $externalId, string $type, array $reasons, mixed $payload, int $attempts = 0): int {
     $now = $this->time->getCurrentTime();
@@ -54,6 +66,8 @@ final class QuarantineRepository {
    *
    * @param int[] $ids
    *   Entry IDs.
+   * @param string $status
+   *   New status.
    */
   public function setStatus(array $ids, string $status): void {
     if ($ids) {

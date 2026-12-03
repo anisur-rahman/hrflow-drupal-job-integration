@@ -6,7 +6,9 @@ namespace Drupal\Tests\hrflow_job_import\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+
 /**
+ * Tests for HRFlow import services.
  */
 #[Group('hrflow')]
 final class SalaryNormalizerTest extends NormalizationTestBase {

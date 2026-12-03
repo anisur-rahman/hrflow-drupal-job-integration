@@ -8,7 +8,7 @@ use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 
 /**
- * "Browse by category" links with active job counts.
+ * Browse-by-category links with active job counts.
  */
 #[Block(id: 'hrflow_category_links', admin_label: new TranslatableMarkup('HRFlow category links'), category: new TranslatableMarkup('HRFlow'))]
 final class CategoryLinksBlock extends HrflowBlockBase {

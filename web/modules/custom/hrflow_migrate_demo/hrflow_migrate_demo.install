@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 
 /**
@@ -15,7 +16,7 @@ use Drupal\Core\File\FileSystemInterface;
 function hrflow_migrate_demo_install(bool $is_syncing): void {
   $directory = 'private://hrflow/feeds-demo';
   \Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY);
-  \Drupal::service('file_system')->copy(__DIR__ . '/data/usajobs-sample.json', $directory . '/usajobs-sample.json', \Drupal\Core\File\FileExists::Replace);
+  \Drupal::service('file_system')->copy(__DIR__ . '/data/usajobs-sample.json', $directory . '/usajobs-sample.json', FileExists::Replace);
   if ($is_syncing) {
     return;
   }

@@ -36,6 +36,9 @@ use phpseclib3\Net\SFTP;
 )]
 final class SftpJsonProvider extends AbstractJobProvider {
 
+  /**
+   * File pointer.
+   */
   protected string $filePointer = '/positions';
 
   /**

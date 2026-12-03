@@ -33,7 +33,7 @@ final class SalaryNormalizer {
    * Normalizes a salary.
    *
    * @param array|string|null $salary
-   *   ['min', 'max', 'currency', 'period', 'text'] or free text.
+   *   Array with min, max, currency, period and text keys, or free text.
    * @param string $defaultCurrency
    *   Currency assumed when the provider omits it.
    *

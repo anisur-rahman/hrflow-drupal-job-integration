@@ -31,7 +31,13 @@ final class PortalFunctionalTest extends BrowserTestBase {
    */
   protected $defaultTheme = 'stark';
 
+  /**
+   * Open job.
+   */
   private NodeInterface $openJob;
+  /**
+   * Closed job.
+   */
   private NodeInterface $closedJob;
 
   /**

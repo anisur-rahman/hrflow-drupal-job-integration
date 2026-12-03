@@ -59,12 +59,14 @@ final class SavedJobsController extends ControllerBase {
         $node->get('field_organization')->entity?->label() ?? '',
         $active ? $this->t('Accepting applications') : $this->t('No longer accepting applications'),
         $this->dateFormatter->format((int) $created, 'custom', 'M j, Y'),
-        ['data' => [
-          '#type' => 'link',
-          '#title' => $this->t('Remove <span class="usa-sr-only">@title</span>', ['@title' => $node->label()]),
-          '#url' => Url::fromRoute('hrflow_job_saved.toggle', ['node' => $nid], ['query' => ['destination' => '/careers/saved-jobs']]),
-          '#attributes' => ['class' => ['usa-button', 'usa-button--outline', 'usa-button--small']],
-        ]],
+        [
+          'data' => [
+            '#type' => 'link',
+            '#title' => $this->t('Remove <span class="usa-sr-only">@title</span>', ['@title' => $node->label()]),
+            '#url' => Url::fromRoute('hrflow_job_saved.toggle', ['node' => $nid], ['query' => ['destination' => '/careers/saved-jobs']]),
+            '#attributes' => ['class' => ['usa-button', 'usa-button--outline', 'usa-button--small']],
+          ],
+        ],
       ];
     }
     return [

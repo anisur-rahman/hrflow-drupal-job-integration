@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Form;
 
+use Drupal\Core\Site\Settings;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 
@@ -55,7 +56,7 @@ final class SettingsForm extends ConfigFormBase {
     $form['http']['allowlist'] = [
       '#type' => 'item',
       '#title' => $this->t('Approved provider hosts'),
-      '#markup' => '<code>' . htmlspecialchars(implode(', ', \Drupal\Core\Site\Settings::get('hrflow_allowed_provider_hosts', []))) . '</code>',
+      '#markup' => '<code>' . htmlspecialchars(implode(', ', Settings::get('hrflow_allowed_provider_hosts', []))) . '</code>',
       '#description' => $this->t('Controlled by operations through HRFLOW_ALLOWED_PROVIDER_HOSTS; it cannot be widened from this form.'),
     ];
 

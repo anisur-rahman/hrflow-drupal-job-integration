@@ -7,6 +7,9 @@
 
 declare(strict_types=1);
 
+use Drupal\user\Entity\Role;
+use Drupal\Core\File\FileSystemInterface;
+
 /**
  * Implements hook_schema().
  */
@@ -160,7 +163,7 @@ function hrflow_job_import_install(bool $is_syncing): void {
   // Private inbox/archive directories for file based providers and uploads.
   $file_system = \Drupal::service('file_system');
   foreach (['private://hrflow/inbox', 'private://hrflow/archive', 'private://hrflow/uploads', 'private://hrflow/tmp'] as $directory) {
-    $file_system->prepareDirectory($directory, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY | \Drupal\Core\File\FileSystemInterface::MODIFY_PERMISSIONS);
+    $file_system->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
   }
   if ($is_syncing) {
     return;
@@ -172,7 +175,7 @@ function hrflow_job_import_install(bool $is_syncing): void {
     'auditor' => ['view hrflow job sync history', 'view hrflow job errors', 'view hrflow job internals', 'access administration pages', 'view the administration theme'],
   ];
   foreach ($grants as $role => $permissions) {
-    if (\Drupal\user\Entity\Role::load($role)) {
+    if (Role::load($role)) {
       user_role_grant_permissions($role, $permissions);
     }
   }

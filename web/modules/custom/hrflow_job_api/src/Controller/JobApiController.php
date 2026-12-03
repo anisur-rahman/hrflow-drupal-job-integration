@@ -132,14 +132,16 @@ final class JobApiController extends ControllerBase {
   public function stats(): JsonResponse {
     $total = (int) $this->activeQuery()->count()->execute();
     $by = fn(string $field) => $this->termCounts($field);
-    return $this->respond(['data' => [
-      'active_jobs' => $total,
-      'by_source' => $by('field_job_source'),
-      'by_work_arrangement' => $by('field_work_arrangement'),
-      'by_employment_type' => $by('field_employment_type'),
-      'by_category' => $by('field_job_category'),
-      'generated' => gmdate('c', $this->time->getRequestTime()),
-    ]]);
+    return $this->respond([
+      'data' => [
+        'active_jobs' => $total,
+        'by_source' => $by('field_job_source'),
+        'by_work_arrangement' => $by('field_work_arrangement'),
+        'by_employment_type' => $by('field_employment_type'),
+        'by_category' => $by('field_job_category'),
+        'generated' => gmdate('c', $this->time->getRequestTime()),
+      ],
+    ]);
   }
 
   /**
@@ -173,7 +175,7 @@ final class JobApiController extends ControllerBase {
   }
 
   /**
-   * /api/docs: human-readable API documentation.
+   * Human-readable API documentation at /api/docs.
    */
   public function docs(): array {
     $spec = $this->spec();
@@ -196,7 +198,8 @@ final class JobApiController extends ControllerBase {
         '#header' => [$this->t('Method'), $this->t('Path'), $this->t('Description'), $this->t('Query parameters')],
         '#rows' => $rows,
       ],
-      'examples' => ['#markup' => '<h2>' . $this->t('Examples') . '</h2><pre tabindex="0" aria-label="Example requests"><code>curl "' . $base . 'api/v1/jobs?keyword=drupal&amp;remote=1&amp;salary_min=120000&amp;sort=salary"
+      'examples' => [
+        '#markup' => '<h2>' . $this->t('Examples') . '</h2><pre tabindex="0" aria-label="Example requests"><code>curl "' . $base . 'api/v1/jobs?keyword=drupal&amp;remote=1&amp;salary_min=120000&amp;sort=salary"
 curl "' . $base . 'api/v1/jobs/42"
 curl "' . $base . 'api/v1/jobs/stats"</code></pre>
 <h2>' . $this->t('Response format') . '</h2><pre tabindex="0" aria-label="Example response"><code>{
@@ -204,7 +207,8 @@ curl "' . $base . 'api/v1/jobs/stats"</code></pre>
   "meta": { "total": 106, "page": 1, "per_page": 20, "total_pages": 6, "sort": "newest" },
   "links": { "self": "…", "next": "…" }
 }</code></pre>
-<p>' . $this->t('Errors use <code>{"error": {"status": 400, "code": "invalid_parameter", "message": "…"}}</code>. The machine-readable specification is at <a href=":spec">/api/v1/openapi.json</a>. A Views REST export is also available at <a href=":export">/api/v1/jobs/export?_format=json</a> and an RSS feed at <a href=":rss">/careers/jobs/rss</a>.', [':spec' => '/api/v1/openapi.json', ':export' => '/api/v1/jobs/export?_format=json', ':rss' => '/careers/jobs/rss']) . '</p>'],
+<p>' . $this->t('Errors use <code>{"error": {"status": 400, "code": "invalid_parameter", "message": "…"}}</code>. The machine-readable specification is at <a href=":spec">/api/v1/openapi.json</a>. A Views REST export is also available at <a href=":export">/api/v1/jobs/export?_format=json</a> and an RSS feed at <a href=":rss">/careers/jobs/rss</a>.', [':spec' => '/api/v1/openapi.json', ':export' => '/api/v1/jobs/export?_format=json', ':rss' => '/careers/jobs/rss']) . '</p>',
+      ],
       '#cache' => ['max-age' => 3600],
     ];
   }

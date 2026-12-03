@@ -172,9 +172,17 @@ function hrflow_uswds_preprocess_pager(array &$variables): void {
 function hrflow_uswds_preprocess_input(array &$variables): void {
   $type = $variables['element']['#type'] ?? '';
   $map = [
-    'textfield' => 'usa-input', 'search' => 'usa-input', 'email' => 'usa-input', 'number' => 'usa-input',
-    'password' => 'usa-input', 'tel' => 'usa-input', 'url' => 'usa-input', 'date' => 'usa-input',
-    'checkbox' => 'usa-checkbox__input', 'radio' => 'usa-radio__input', 'file' => 'usa-file-input',
+    'textfield' => 'usa-input',
+    'search' => 'usa-input',
+    'email' => 'usa-input',
+    'number' => 'usa-input',
+    'password' => 'usa-input',
+    'tel' => 'usa-input',
+    'url' => 'usa-input',
+    'date' => 'usa-input',
+    'checkbox' => 'usa-checkbox__input',
+    'radio' => 'usa-radio__input',
+    'file' => 'usa-file-input',
   ];
   if (isset($map[$type])) {
     $variables['attributes']['class'][] = $map[$type];

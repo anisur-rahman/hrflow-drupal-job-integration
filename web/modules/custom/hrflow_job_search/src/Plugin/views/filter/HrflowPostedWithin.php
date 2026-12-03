@@ -12,17 +12,26 @@ use Drupal\views\Plugin\views\filter\FilterPluginBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * "Posted in the last N days" or "Closing in the next N days".
+ * Filters jobs posted in the last N days or closing in the next N days.
  */
 #[ViewsFilter('hrflow_posted_within')]
 final class HrflowPostedWithin extends FilterPluginBase {
 
+  // Property name is defined by the Views base class.
+  // phpcs:disable Drupal.NamingConventions.ValidVariableName.LowerCamelName
   /**
    * {@inheritdoc}
    */
   public $no_operator = TRUE;
+  // phpcs:enable
 
+  /**
+   * Database.
+   */
   private Connection $database;
+  /**
+   * Time.
+   */
   private TimeInterface $time;
 
   /**

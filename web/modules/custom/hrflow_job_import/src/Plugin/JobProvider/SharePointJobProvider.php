@@ -28,6 +28,9 @@ use Drupal\hrflow_job_import\Service\ApiResponse;
 )]
 final class SharePointJobProvider extends AbstractHttpJobProvider {
 
+  /**
+   * File pointer.
+   */
   protected string $filePointer = '/value';
 
   /**

@@ -23,7 +23,7 @@ final class JobProvider extends Plugin {
    * @param \Drupal\Core\StringTranslation\TranslatableMarkup|null $description
    *   Description, including the contract the adapter was written against.
    * @param string $transport
-   *   http, sftp, s3 or file.
+   *   Transport: http, sftp, s3 or file.
    * @param string[] $auth_methods
    *   Supported authentication methods.
    * @param bool $supports_incremental
@@ -31,7 +31,7 @@ final class JobProvider extends Plugin {
    * @param string $source
    *   Canonical job source key (job_sources vocabulary).
    * @param string $file_format
-   *   json or csv, used for manual uploads.
+   *   Upload file format: json or csv.
    * @param class-string|null $deriver
    *   Deriver class.
    */

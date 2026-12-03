@@ -1,0 +1,23 @@
+Queueing 100000 records...
+{
+    "count": 100000,
+    "mode": "queue",
+    "php": "8.3.30",
+    "date": "2026-12-03T06:32:07+00:00",
+    "file_mb": 59.4,
+    "phases": [
+        {
+            "phase": "stream_and_queue",
+            "seconds": 44.27,
+            "peak_mb": 29.5,
+            "result": {
+                "fetched": 100000,
+                "queued": 100000,
+                "quarantined": 0,
+                "duplicates": 0
+            },
+            "records_per_second": 2259
+        }
+    ],
+    "run_id": 134
+}

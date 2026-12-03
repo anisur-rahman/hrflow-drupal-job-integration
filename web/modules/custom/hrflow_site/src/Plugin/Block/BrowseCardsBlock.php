@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_site\Plugin\Block;
 
+use Drupal\Core\Url;
 use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
@@ -58,7 +59,7 @@ final class BrowseCardsBlock extends HrflowBlockBase {
       'more' => [
         '#type' => 'link',
         '#title' => $organization ? $this->t('All organizations') : $this->t('All departments'),
-        '#url' => \Drupal\Core\Url::fromUserInput($organization ? '/careers/organizations' : '/careers/departments'),
+        '#url' => Url::fromUserInput($organization ? '/careers/organizations' : '/careers/departments'),
         '#prefix' => '<p class="hrflow-more">',
         '#suffix' => '</p>',
       ],

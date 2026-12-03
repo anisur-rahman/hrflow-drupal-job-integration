@@ -27,6 +27,9 @@ use Drupal\hrflow_job_import\Service\ApiResponse;
 )]
 final class GreenhouseProvider extends AbstractHttpJobProvider {
 
+  /**
+   * File pointer.
+   */
   protected string $filePointer = '/jobs';
 
   /**

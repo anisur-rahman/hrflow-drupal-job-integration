@@ -149,7 +149,7 @@ final class JobApiClient {
     $validatorKey = hash('sha256', $url . '?' . http_build_query($query));
     $refreshed = FALSE;
 
-    for ($attempt = 1; ; $attempt++) {
+    for ($attempt = 1;; $attempt++) {
       $headers = [
         'Accept' => $accept,
         'User-Agent' => 'HRFlowCareerConnect/1.0 (+https://github.com/anisur-rahman/hrflow-drupal-job-integration)',

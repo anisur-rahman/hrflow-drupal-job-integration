@@ -24,12 +24,15 @@ hrflow_job_alert.delete:
     _csrf_token: 'TRUE'
     id: '\d+'
 
+# Public by design: the 64-character random token in the URL authorizes
+# unsubscribing, and the form requires a POST confirmation.
 hrflow_job_alert.unsubscribe:
   path: '/careers/job-alerts/unsubscribe/{id}/{token}'
   defaults:
     _form: '\Drupal\hrflow_job_alert\Form\UnsubscribeForm'
     _title: 'Unsubscribe from job alert'
   requirements:
+    # Public by design: the random token authorizes the request.
     _access: 'TRUE'
     id: '\d+'
     token: '[A-Za-z0-9_-]{20,64}'

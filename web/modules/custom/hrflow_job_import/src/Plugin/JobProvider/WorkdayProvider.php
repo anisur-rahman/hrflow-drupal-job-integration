@@ -13,7 +13,7 @@ use Drupal\hrflow_job_import\Service\ApiResponse;
 /**
  * Workday-style job postings (HRFlow fixture contract).
  *
- * externalPath is relative and resolved against the feed's careerSiteUrl;
+ * ExternalPath is relative and resolved against the feed's careerSiteUrl;
  * deadlines use m/d/Y. Real Workday tenants expose tenant-specific,
  * authorized APIs or RaaS reports; map them only after verifying the contract.
  */
@@ -27,6 +27,9 @@ use Drupal\hrflow_job_import\Service\ApiResponse;
 )]
 final class WorkdayProvider extends AbstractHttpJobProvider {
 
+  /**
+   * File pointer.
+   */
   protected string $filePointer = '/jobPostings';
 
   /**

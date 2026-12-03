@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Batch;
 
+use Drupal\hrflow_job_import\Provider\JobProviderInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\DependencyInjection\DependencySerializationTrait;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -158,7 +159,7 @@ final class FileImportBatch {
   /**
    * Adapter for a provider.
    */
-  public function adapter(string $providerId): \Drupal\hrflow_job_import\Provider\JobProviderInterface {
+  public function adapter(string $providerId): JobProviderInterface {
     return $this->providerManager->createForProvider($this->syncManager->loadProvider($providerId));
   }
 

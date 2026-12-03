@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\hrflow_job_import\Kernel;
 
+use Drupal\Core\Database\IntegrityConstraintViolationException;
 use Drupal\Core\Database\Database;
 use Drupal\hrflow_job_import\Exception\TransientImportException;
 use Drupal\KernelTests\KernelTestBase;
@@ -29,6 +30,9 @@ final class ImportPipelineTest extends KernelTestBase {
     'hrflow_job_core', 'hrflow_job_import', 'hrflow_job_import_test',
   ];
 
+  /**
+   * Http.
+   */
   private MockHandler $http;
 
   /**
@@ -269,11 +273,30 @@ final class ImportPipelineTest extends KernelTestBase {
   public function testCrossProviderDuplicateFlagged(): void {
     $importer = $this->container->get('hrflow_job_import.importer');
     $base = [
-      'source' => 'greenhouse', 'requisition_number' => NULL, 'title' => 'Python Full Stack Developer', 'organization' => 'Enterprise Technology Group',
-      'department' => NULL, 'categories' => [], 'description' => '', 'responsibilities' => '', 'required_qualifications' => '', 'preferred_qualifications' => '',
-      'skills' => [], 'education' => NULL, 'experience_level' => NULL, 'locations' => [], 'salary' => NULL, 'employment_type' => NULL,
-      'work_arrangement' => NULL, 'security_clearance' => NULL, 'posted_date' => NULL, 'closing_at' => NULL, 'source_updated_at' => NULL,
-      'status' => 'open', 'featured' => FALSE, 'timezone' => 'UTC',
+      'source' => 'greenhouse',
+      'requisition_number' => NULL,
+      'title' => 'Python Full Stack Developer',
+      'organization' => 'Enterprise Technology Group',
+      'department' => NULL,
+      'categories' => [],
+      'description' => '',
+      'responsibilities' => '',
+      'required_qualifications' => '',
+      'preferred_qualifications' => '',
+      'skills' => [],
+      'education' => NULL,
+      'experience_level' => NULL,
+      'locations' => [],
+      'salary' => NULL,
+      'employment_type' => NULL,
+      'work_arrangement' => NULL,
+      'security_clearance' => NULL,
+      'posted_date' => NULL,
+      'closing_at' => NULL,
+      'source_updated_at' => NULL,
+      'status' => 'open',
+      'featured' => FALSE,
+      'timezone' => 'UTC',
     ];
     $a = $importer->import(['provider_id' => 'greenhouse_enterprise', 'external_id' => '4030001', 'apply_url' => 'https://boards.greenhouse.example.com/enterprisetech/jobs/4030001?gh_src=agency'] + $base, 1);
     $b = $importer->import(['provider_id' => 'sftp_talentbridge', 'source' => 'sftp_agency', 'external_id' => 'TB-7700', 'apply_url' => 'https://boards.greenhouse.example.com/enterprisetech/jobs/4030001'] + $base, 2);
@@ -292,7 +315,7 @@ final class ImportPipelineTest extends KernelTestBase {
   public function testIdentityUniqueConstraint(): void {
     $insert = fn() => Database::getConnection()->insert('hrflow_job_identity')->fields(['provider_id' => 'p', 'external_id' => 'X-1', 'source' => 's', 'status' => 'active'])->execute();
     $insert();
-    $this->expectException(\Drupal\Core\Database\IntegrityConstraintViolationException::class);
+    $this->expectException(IntegrityConstraintViolationException::class);
     $insert();
   }
 

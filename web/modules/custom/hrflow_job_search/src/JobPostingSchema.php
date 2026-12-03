@@ -17,8 +17,12 @@ use Drupal\node\NodeInterface;
 final class JobPostingSchema {
 
   private const EMPLOYMENT = [
-    'full_time' => 'FULL_TIME', 'part_time' => 'PART_TIME', 'contract' => 'CONTRACTOR', 'contract_to_hire' => 'CONTRACTOR',
-    'temporary' => 'TEMPORARY', 'internship' => 'INTERN',
+    'full_time' => 'FULL_TIME',
+    'part_time' => 'PART_TIME',
+    'contract' => 'CONTRACTOR',
+    'contract_to_hire' => 'CONTRACTOR',
+    'temporary' => 'TEMPORARY',
+    'internship' => 'INTERN',
   ];
   private const UNIT = ['hour' => 'HOUR', 'day' => 'DAY', 'week' => 'WEEK', 'month' => 'MONTH', 'year' => 'YEAR'];
 
@@ -55,13 +59,16 @@ final class JobPostingSchema {
     $locations = [];
     $country = strtoupper((string) $key($node, 'field_country')) ?: NULL;
     if ($city = $node->get('field_city')->value) {
-      $locations[] = ['@type' => 'Place', 'address' => array_filter([
-        '@type' => 'PostalAddress',
-        'addressLocality' => $city,
-        'addressRegion' => $label($node, 'field_state'),
-        'postalCode' => $node->get('field_zip_code')->value,
-        'addressCountry' => $country,
-      ])];
+      $locations[] = [
+        '@type' => 'Place',
+        'address' => array_filter([
+          '@type' => 'PostalAddress',
+          'addressLocality' => $city,
+          'addressRegion' => $label($node, 'field_state'),
+          'postalCode' => $node->get('field_zip_code')->value,
+          'addressCountry' => $country,
+        ]),
+      ];
     }
     if ($locations) {
       $schema['jobLocation'] = $locations;
@@ -71,12 +78,16 @@ final class JobPostingSchema {
       $schema['applicantLocationRequirements'] = ['@type' => 'Country', 'name' => $country ?? 'US'];
     }
     if (!$node->get('field_salary_min')->isEmpty() || !$node->get('field_salary_max')->isEmpty()) {
-      $schema['baseSalary'] = ['@type' => 'MonetaryAmount', 'currency' => $node->get('field_currency')->value ?: 'USD', 'value' => array_filter([
-        '@type' => 'QuantitativeValue',
-        'minValue' => $node->get('field_salary_min')->value !== NULL ? (float) $node->get('field_salary_min')->value : NULL,
-        'maxValue' => $node->get('field_salary_max')->value !== NULL ? (float) $node->get('field_salary_max')->value : NULL,
-        'unitText' => self::UNIT[$node->get('field_salary_period')->value] ?? 'YEAR',
-      ], static fn($v) => $v !== NULL)];
+      $schema['baseSalary'] = [
+        '@type' => 'MonetaryAmount',
+        'currency' => $node->get('field_currency')->value ?: 'USD',
+        'value' => array_filter([
+          '@type' => 'QuantitativeValue',
+          'minValue' => $node->get('field_salary_min')->value !== NULL ? (float) $node->get('field_salary_min')->value : NULL,
+          'maxValue' => $node->get('field_salary_max')->value !== NULL ? (float) $node->get('field_salary_max')->value : NULL,
+          'unitText' => self::UNIT[$node->get('field_salary_period')->value] ?? 'YEAR',
+        ], static fn($v) => $v !== NULL),
+      ];
     }
     if ($skills = array_map(static fn($t) => $t->label(), $node->get('field_skills')->referencedEntities())) {
       $schema['skills'] = implode(', ', $skills);

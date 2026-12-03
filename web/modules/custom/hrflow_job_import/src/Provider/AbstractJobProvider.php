@@ -16,11 +16,15 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Shared adapter plumbing: injected services, field-mapping overrides and
- * path helpers.
+ * Shared adapter plumbing.
+ *
+ * Injected services, field-mapping overrides and path helpers.
  */
 abstract class AbstractJobProvider extends PluginBase implements JobProviderInterface, ContainerFactoryPluginInterface {
 
+  /**
+   * Provider.
+   */
   protected ?JobProviderConfigInterface $provider = NULL;
 
   /**

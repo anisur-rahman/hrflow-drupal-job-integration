@@ -75,9 +75,7 @@ final class CsvJobProvider extends AbstractJobProvider {
     $context = new FetchContext('full', NULL, TRUE, 1);
     try {
       $count = 0;
-      foreach ($this->fetch($context) as $row) {
-        $count++;
-      }
+      $count = iterator_count($this->fetch($context));
       return new ConnectionTestResult(TRUE, sprintf('CSV export readable; %d row(s).', $count), $context->httpStatus, $context->averageResponseTime(), $count);
     }
     catch (ProviderException $e) {

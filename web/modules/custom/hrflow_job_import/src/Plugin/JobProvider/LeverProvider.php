@@ -26,6 +26,9 @@ use Drupal\hrflow_job_import\Service\ApiResponse;
 )]
 final class LeverProvider extends AbstractHttpJobProvider {
 
+  /**
+   * File pointer.
+   */
   protected string $filePointer = '/data';
 
   /**

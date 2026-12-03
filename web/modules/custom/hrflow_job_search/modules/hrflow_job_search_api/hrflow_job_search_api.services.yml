@@ -1,4 +1,4 @@
 services:
   hrflow_job_search_api.installer:
     class: Drupal\hrflow_job_search_api\SearchIndexInstaller
-    arguments: ['@entity_type.manager', '@search_api.fields_helper', '@extension.list.module']
+    arguments: ['@entity_type.manager', '@search_api.fields_helper', '@extension.list.module', '@search_api.plugin_helper']
