@@ -1,0 +1,7 @@
+name: 'HRFlow Job Dashboard'
+type: module
+description: 'Administration dashboard with database-derived metrics, accessible charts and provider health.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow_job_reporting:hrflow_job_reporting

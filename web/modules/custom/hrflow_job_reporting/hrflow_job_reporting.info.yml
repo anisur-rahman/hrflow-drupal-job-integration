@@ -1,0 +1,7 @@
+name: 'HRFlow Job Reporting'
+type: module
+description: 'Database-derived integration metrics, synchronization reports, CSV export and daily report emails.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow_job_import:hrflow_job_import

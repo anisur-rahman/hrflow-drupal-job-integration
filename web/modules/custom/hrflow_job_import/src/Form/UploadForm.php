@@ -8,6 +8,7 @@ use Drupal\Component\Utility\Html;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\hrflow_job_import\Batch\FileImportBatch;
@@ -26,6 +27,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class UploadForm extends FormBase {
 
+  /**
+   * Entity type manager.
+   */
+  protected EntityTypeManagerInterface $entityTypeManager;
+
   public function __construct(
     private readonly JobSyncManager $syncManager,
     private readonly JobProviderManager $providerManager,
@@ -41,7 +47,7 @@ final class UploadForm extends FormBase {
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container): static {
-    return new static(
+    $instance = new static(
       $container->get('hrflow_job_import.sync_manager'),
       $container->get('plugin.manager.hrflow_job_provider'),
       $container->get('hrflow_job_import.normalizer'),
@@ -51,6 +57,8 @@ final class UploadForm extends FormBase {
       $container->get('config.factory'),
       $container->get('hrflow_job_import.audit'),
     );
+    $instance->entityTypeManager = $container->get('entity_type.manager');
+    return $instance;
   }
 
   /**
@@ -65,7 +73,7 @@ final class UploadForm extends FormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $providers = [];
-    foreach ($this->entityTypeManager()->getStorage('hrflow_job_provider')->loadMultiple() as $id => $provider) {
+    foreach ($this->entityTypeManager->getStorage('hrflow_job_provider')->loadMultiple() as $id => $provider) {
       $providers[$id] = $provider->label();
     }
     $max = (int) $this->settings->get('hrflow_job_import.settings')->get('max_upload_bytes');

@@ -1,0 +1,19 @@
+.hrflow-dashboard__meta { color: #555; }
+.hrflow-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+.hrflow-kpi { border: 1px solid #c6c6c6; border-left: 6px solid #005ea2; padding: 0.75rem 1rem; background: #fff; }
+.hrflow-kpi--alert { border-left-color: #b50909; }
+.hrflow-kpi__label { display: block; font-size: 0.85rem; color: #454545; }
+.hrflow-kpi__value { display: block; font-size: 1.6rem; font-weight: 700; color: #1b1b1b; }
+.hrflow-provider-table { width: 100%; margin-bottom: 2rem; }
+.hrflow-health { font-weight: 700; padding: 0 0.4rem; border-radius: 3px; }
+.hrflow-health--healthy { background: #ecf3ec; color: #19311e; }
+.hrflow-health--degraded { background: #faf3d1; color: #5c4809; }
+.hrflow-health--down { background: #f4e3db; color: #6f3331; }
+.hrflow-health--unknown { background: #f0f0f0; color: #3d3d3d; }
+.hrflow-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr)); gap: 2rem; }
+.hrflow-chart { margin: 0; border: 1px solid #dfe1e2; padding: 1rem; background: #fff; }
+.hrflow-chart__title { font-weight: 700; margin-bottom: 0.5rem; }
+.hrflow-chart__svg { width: 100%; height: auto; }
+.hrflow-chart__bar { fill: #005ea2; }
+.hrflow-chart__label, .hrflow-chart__value { font: 13px sans-serif; fill: #1b1b1b; }
+.hrflow-chart__data table { width: 100%; }

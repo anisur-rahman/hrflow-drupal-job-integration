@@ -1,0 +1,4 @@
+services:
+  hrflow_job_reporting.builder:
+    class: Drupal\hrflow_job_reporting\ReportBuilder
+    arguments: ['@database', '@datetime.time', '@hrflow_job_import.provider_health', '@hrflow_job_import.sync_manager', '@hrflow_job_import.scheduler', '@hrflow_job_import.retry_manager', '@entity_type.manager']

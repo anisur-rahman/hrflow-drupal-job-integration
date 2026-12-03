@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for the HRFlow dashboard.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function hrflow_job_dashboard_theme(): array {
+  return [
+    'hrflow_dashboard' => [
+      'variables' => ['kpis' => [], 'charts' => [], 'providers' => [], 'filters' => NULL, 'meta' => []],
+    ],
+    'hrflow_bar_chart' => [
+      'variables' => ['id' => NULL, 'title' => NULL, 'description' => NULL, 'bars' => [], 'max' => 1, 'unit' => ''],
+    ],
+  ];
+}

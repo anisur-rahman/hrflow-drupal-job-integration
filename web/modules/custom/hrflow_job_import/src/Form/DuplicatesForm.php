@@ -6,6 +6,7 @@ namespace Drupal\hrflow_job_import\Form;
 
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Database\Connection;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Pager\PagerManagerInterface;
@@ -22,6 +23,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class DuplicatesForm extends FormBase {
 
+  /**
+   * Entity type manager.
+   */
+  protected EntityTypeManagerInterface $entityTypeManager;
+
   public function __construct(
     private readonly Connection $database,
     private readonly PagerManagerInterface $pagerManager,
@@ -33,7 +39,9 @@ final class DuplicatesForm extends FormBase {
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container): static {
-    return new static($container->get('database'), $container->get('pager.manager'), $container->get('datetime.time'), $container->get('hrflow_job_import.audit'));
+    $instance = new static($container->get('database'), $container->get('pager.manager'), $container->get('datetime.time'), $container->get('hrflow_job_import.audit'));
+    $instance->entityTypeManager = $container->get('entity_type.manager');
+    return $instance;
   }
 
   /**
@@ -56,7 +64,7 @@ final class DuplicatesForm extends FormBase {
     $page = $this->pagerManager->createPager($total, 50)->getCurrentPage();
     $rows = $query->range($page * 50, 50)->execute()->fetchAll(\PDO::FETCH_ASSOC);
     $nids = array_unique(array_merge(array_column($rows, 'nid'), array_column($rows, 'duplicate_nid')));
-    $nodes = $nids ? $this->entityTypeManager()->getStorage('node')->loadMultiple($nids) : [];
+    $nodes = $nids ? $this->entityTypeManager->getStorage('node')->loadMultiple($nids) : [];
     $describe = function (int $nid) use ($nodes): array {
       $node = $nodes[$nid] ?? NULL;
       if (!$node) {
@@ -111,7 +119,7 @@ final class DuplicatesForm extends FormBase {
       return;
     }
     $action = $form_state->getTriggeringElement()['#name'];
-    $storage = $this->entityTypeManager()->getStorage('node');
+    $storage = $this->entityTypeManager->getStorage('node');
     foreach ($this->database->select('hrflow_job_duplicate', 'd')->fields('d')->condition('id', $ids, 'IN')->execute()->fetchAll(\PDO::FETCH_ASSOC) as $row) {
       if ($action === 'confirm' && ($node = $storage->load($row['duplicate_nid']))) {
         /** @var \Drupal\node\NodeInterface $node */

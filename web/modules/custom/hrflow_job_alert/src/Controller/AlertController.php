@@ -9,6 +9,7 @@ use Drupal\Core\Url;
 use Drupal\hrflow_job_alert\AlertRepository;
 use Drupal\hrflow_job_alert\Form\AlertForm;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
@@ -29,7 +30,7 @@ final class AlertController extends ControllerBase {
   /**
    * Lists alerts and shows the create form.
    */
-  public function page(): array {
+  public function page(Request $request): array {
     $account = $this->currentUser();
     if ($account->isAnonymous() || !$account->hasPermission('manage own hrflow job alerts')) {
       return [
@@ -72,7 +73,7 @@ final class AlertController extends ControllerBase {
         '#rows' => $rows,
         '#empty' => $this->t('You have no job alerts yet.'),
       ],
-      'create' => ['#type' => 'details', '#title' => $this->t('Create a job alert'), '#open' => !$rows || $this->getRequest()->query->has('keywords'), 'form' => $this->formBuilder()->getForm(AlertForm::class)],
+      'create' => ['#type' => 'details', '#title' => $this->t('Create a job alert'), '#open' => !$rows || $request->query->has('keywords'), 'form' => $this->formBuilder()->getForm(AlertForm::class)],
       '#cache' => ['contexts' => ['user', 'url.query_args'], 'max-age' => 0],
     ];
   }

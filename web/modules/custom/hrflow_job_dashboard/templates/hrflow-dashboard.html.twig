@@ -1,0 +1,38 @@
+<div class="hrflow-dashboard">
+  <p class="hrflow-dashboard__meta">{{ 'Live metrics from the database, generated @time.'|t({'@time': meta.generated}) }}</p>
+  {{ filters }}
+  <h2>{{ 'Key metrics'|t }}</h2>
+  <ul class="hrflow-kpis">
+    {% for kpi in kpis %}
+      <li class="hrflow-kpi{{ kpi.alert ? ' hrflow-kpi--alert' }}">
+        <span class="hrflow-kpi__label">{{ kpi.label }}</span>
+        <span class="hrflow-kpi__value">{% if kpi.url %}<a href="{{ kpi.url }}">{{ kpi.value }}</a>{% else %}{{ kpi.value }}{% endif %}</span>
+      </li>
+    {% endfor %}
+  </ul>
+  <h2>{{ 'Provider health'|t }}</h2>
+  <table class="hrflow-provider-table">
+    <caption class="visually-hidden">{{ 'Provider health and synchronization status'|t }}</caption>
+    <thead><tr>
+      <th scope="col">{{ 'Provider'|t }}</th><th scope="col">{{ 'Status'|t }}</th><th scope="col">{{ 'Active jobs'|t }}</th>
+      <th scope="col">{{ 'Last success'|t }}</th><th scope="col">{{ 'Runs (failed)'|t }}</th><th scope="col">{{ 'Avg. response'|t }}</th><th scope="col">{{ 'Actions'|t }}</th>
+    </tr></thead>
+    <tbody>
+      {% for p in providers %}
+        <tr>
+          <th scope="row">{{ p.label }}{% if not p.enabled %} <em>({{ 'disabled'|t }})</em>{% endif %}</th>
+          <td><span class="hrflow-health hrflow-health--{{ p.health }}">{{ p.health|capitalize }}</span>{% if p.last_error %}<br><small>{{ p.last_error }}</small>{% endif %}</td>
+          <td>{{ p.active_jobs }}</td>
+          <td>{{ p.last_success_label }}</td>
+          <td>{{ p.runs }} ({{ p.failed_runs }})</td>
+          <td>{{ p.avg_response_ms }} ms</td>
+          <td><a href="{{ p.sync_url }}">{{ 'Sync'|t }}</a> · <a href="{{ p.history_url }}">{{ 'History'|t }}</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h2>{{ 'Charts'|t }}</h2>
+  <div class="hrflow-charts">
+    {% for chart in charts %}{{ chart }}{% endfor %}
+  </div>
+</div>

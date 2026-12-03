@@ -7,6 +7,7 @@ namespace Drupal\hrflow_job_import\Entity;
 use Drupal\Core\Config\Entity\ConfigEntityBase;
 use Drupal\Core\Entity\Attribute\ConfigEntityType;
 use Drupal\Core\Entity\EntityDeleteForm;
+use Drupal\Core\Entity\Routing\AdminHtmlRouteProvider;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\hrflow_job_import\Form\JobProviderConfigForm;
 use Drupal\hrflow_job_import\JobProviderConfigListBuilder;
@@ -33,6 +34,9 @@ use Drupal\hrflow_job_import\JobProviderConfigListBuilder;
       'add' => JobProviderConfigForm::class,
       'edit' => JobProviderConfigForm::class,
       'delete' => EntityDeleteForm::class,
+    ],
+    'route_provider' => [
+      'html' => AdminHtmlRouteProvider::class,
     ],
   ],
   links: [

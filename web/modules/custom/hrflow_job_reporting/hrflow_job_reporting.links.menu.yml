@@ -1,0 +1,6 @@
+hrflow_job_reporting.reports:
+  title: 'Reports'
+  description: 'Synchronization reports and CSV export.'
+  route_name: hrflow_job_reporting.reports
+  parent: hrflow_job_import.jobs_overview
+  weight: 7

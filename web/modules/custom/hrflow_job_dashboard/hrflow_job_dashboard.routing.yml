@@ -1,0 +1,7 @@
+hrflow_job_dashboard.dashboard:
+  path: '/admin/hrflow/jobs/dashboard'
+  defaults:
+    _controller: '\Drupal\hrflow_job_dashboard\Controller\DashboardController::dashboard'
+    _title: 'Job integration dashboard'
+  requirements:
+    _permission: 'view hrflow job dashboard'

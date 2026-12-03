@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Accessible horizontal bar chart: an SVG with role="img", a title and a
+ * description, followed by the same data as a table for screen readers and
+ * keyboard users (WCAG 1.1.1 / 1.3.1).
+ */
+#}
+{% set row_h = 28 %}
+{% set label_w = 220 %}
+{% set chart_w = 460 %}
+{% set height = bars|length * row_h + 10 %}
+<figure class="hrflow-chart" aria-labelledby="chart-{{ id }}-title">
+  <figcaption id="chart-{{ id }}-title" class="hrflow-chart__title">{{ title }}</figcaption>
+  {% if bars %}
+    <svg class="hrflow-chart__svg" viewBox="0 0 {{ label_w + chart_w + 70 }} {{ height }}" role="img" aria-labelledby="chart-{{ id }}-svgtitle chart-{{ id }}-desc" preserveAspectRatio="xMinYMin meet">
+      <title id="chart-{{ id }}-svgtitle">{{ title }}</title>
+      <desc id="chart-{{ id }}-desc">{{ description }}{% for bar in bars %} {{ bar.label }}: {{ bar.value }}{{ unit }}.{% endfor %}</desc>
+      {% for bar in bars %}
+        {% set y = loop.index0 * row_h + 4 %}
+        {% set w = max > 0 ? (bar.value / max * chart_w)|round : 0 %}
+        <text x="{{ label_w - 8 }}" y="{{ y + 16 }}" text-anchor="end" class="hrflow-chart__label">{{ bar.label|length > 30 ? bar.label|slice(0, 29) ~ '…' : bar.label }}</text>
+        <rect x="{{ label_w }}" y="{{ y }}" width="{{ w }}" height="{{ row_h - 8 }}" class="hrflow-chart__bar"></rect>
+        <text x="{{ label_w + w + 6 }}" y="{{ y + 16 }}" class="hrflow-chart__value">{{ bar.value }}{{ unit }}</text>
+      {% endfor %}
+    </svg>
+    <details class="hrflow-chart__data">
+      <summary>{{ 'Show data table'|t }}</summary>
+      <table>
+        <caption class="visually-hidden">{{ title }}</caption>
+        <thead><tr><th scope="col">{{ 'Item'|t }}</th><th scope="col">{{ 'Value'|t }}</th></tr></thead>
+        <tbody>{% for bar in bars %}<tr><th scope="row">{{ bar.label }}</th><td>{{ bar.value }}{{ unit }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </details>
+  {% else %}
+    <p>{{ 'No data for the selected range.'|t }}</p>
+  {% endif %}
+</figure>

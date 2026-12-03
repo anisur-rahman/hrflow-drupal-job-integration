@@ -1,0 +1,14 @@
+hrflow_job_reporting.reports:
+  path: '/admin/hrflow/jobs/reports'
+  defaults:
+    _controller: '\Drupal\hrflow_job_reporting\Controller\ReportController::page'
+    _title: 'Synchronization reports'
+  requirements:
+    _permission: 'view hrflow job reports'
+
+hrflow_job_reporting.export:
+  path: '/admin/hrflow/jobs/reports/export.csv'
+  defaults:
+    _controller: '\Drupal\hrflow_job_reporting\Controller\ReportController::export'
+  requirements:
+    _permission: 'view hrflow job reports'

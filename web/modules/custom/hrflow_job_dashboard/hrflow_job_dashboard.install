@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for HRFlow Job Dashboard.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_job_dashboard_install(bool $is_syncing): void {
+  if (!$is_syncing) {
+    foreach (['integration_administrator', 'integration_operator', 'hr_manager', 'auditor'] as $role) {
+      user_role_grant_permissions($role, ['view hrflow job dashboard']);
+    }
+  }
+}

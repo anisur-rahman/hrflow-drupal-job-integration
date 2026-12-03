@@ -1,0 +1,6 @@
+hrflow_job_dashboard.dashboard:
+  title: 'Dashboard'
+  description: 'Integration metrics, provider health and queue status.'
+  route_name: hrflow_job_dashboard.dashboard
+  parent: hrflow_job_import.jobs_overview
+  weight: -10

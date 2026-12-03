@@ -12,6 +12,7 @@ use Drupal\Core\Url;
 use Drupal\hrflow_job_import\Service\QuarantineRepository;
 use Drupal\hrflow_job_import\Service\SyncRunRepository;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -45,8 +46,8 @@ final class HistoryController extends ControllerBase {
   /**
    * Paged run history with a provider filter.
    */
-  public function list(): array {
-    $provider = $this->getRequest()->query->get('provider') ?: NULL;
+  public function list(Request $request): array {
+    $provider = $request->query->get('provider') ?: NULL;
     if ($provider !== NULL && !preg_match('/^[a-z0-9_]+$/', $provider)) {
       $provider = NULL;
     }
