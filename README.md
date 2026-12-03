@@ -2,7 +2,7 @@
 
 # HRFlow Career Connect
 
-**One career portal for jobs from many recruitment systems — built with Drupal 11.**
+**HRFlow Career Connect is a Drupal 11 career portal that pulls job listings from ten recruitment systems, cleans them, removes duplicates and keeps them current, so job seekers can search every opening in one fast, accessible place.**
 
 ![Drupal](https://img.shields.io/badge/Drupal-11.4-0678BE?logo=drupal&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
