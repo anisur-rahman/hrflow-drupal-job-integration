@@ -65,3 +65,18 @@
 .hrflow-category-grid a.hrflow-organization-card .hrflow-job-card__logo { width: units(5); height: units(5); font-size: size("sans", "2xs"); }
 .hrflow-category-grid .hrflow-organization-card > span:last-child { display: block; }
 .hrflow-hero-search .usa-input { height: units(5); }
+
+// Accessibility fixes found by axe-core.
+.hrflow-category-grid a.hrflow-organization-card .hrflow-job-card__logo { color: color("white"); }
+.hrflow-filters .usa-hint, .hrflow-salary-note, .usa-hint { color: color("gray-70"); }
+#block-hrflow-uswds-local-tasks ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: units(1);
+  padding: 0;
+  margin: units(2) 0;
+  a { display: inline-block; min-height: units(5); padding: units(1) units(2); border: 1px solid color("gray-30"); border-radius: radius("md"); text-decoration: none; }
+  a.is-active { background: color("gray-90"); color: color("white"); border-color: color("gray-90"); }
+}
+.hrflow-api-docs pre:focus { outline: units(0.5) solid color("blue-40v"); }

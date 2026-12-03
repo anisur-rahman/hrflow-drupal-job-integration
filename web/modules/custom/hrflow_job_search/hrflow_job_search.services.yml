@@ -1,0 +1,4 @@
+services:
+  hrflow_job_search.job_posting_schema:
+    class: Drupal\hrflow_job_search\JobPostingSchema
+    arguments: ['@datetime.time']

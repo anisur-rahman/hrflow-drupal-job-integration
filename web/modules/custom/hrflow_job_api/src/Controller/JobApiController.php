@@ -196,10 +196,10 @@ final class JobApiController extends ControllerBase {
         '#header' => [$this->t('Method'), $this->t('Path'), $this->t('Description'), $this->t('Query parameters')],
         '#rows' => $rows,
       ],
-      'examples' => ['#markup' => '<h2>' . $this->t('Examples') . '</h2><pre><code>curl "' . $base . 'api/v1/jobs?keyword=drupal&amp;remote=1&amp;salary_min=120000&amp;sort=salary"
+      'examples' => ['#markup' => '<h2>' . $this->t('Examples') . '</h2><pre tabindex="0" aria-label="Example requests"><code>curl "' . $base . 'api/v1/jobs?keyword=drupal&amp;remote=1&amp;salary_min=120000&amp;sort=salary"
 curl "' . $base . 'api/v1/jobs/42"
 curl "' . $base . 'api/v1/jobs/stats"</code></pre>
-<h2>' . $this->t('Response format') . '</h2><pre><code>{
+<h2>' . $this->t('Response format') . '</h2><pre tabindex="0" aria-label="Example response"><code>{
   "data": [ { "id": 42, "title": "Senior Drupal Developer", "organization": "…", "salary": { "min": 130000, "max": 175000, "currency": "USD", "period": "year" }, "apply_url": "https://…" } ],
   "meta": { "total": 106, "page": 1, "per_page": 20, "total_pages": 6, "sort": "newest" },
   "links": { "self": "…", "next": "…" }

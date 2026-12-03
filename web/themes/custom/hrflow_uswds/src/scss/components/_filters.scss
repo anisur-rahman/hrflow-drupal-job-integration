@@ -1,5 +1,8 @@
 @use "uswds-core" as *;
 
+.hrflow-search-layout > * { min-width: 0; }
+.hrflow-filters summary { display: block; padding: units(1) 0; min-height: units(5); }
+.usa-pagination__list { flex-wrap: wrap; }
 .hrflow-search-layout {
   display: grid;
   gap: units(4);
@@ -84,3 +87,8 @@
   appearance: none;
   border-radius: 0;
 }
+.bef-exposed-form summary, .views-exposed-form summary { display: block; padding: units(1) 0; min-height: units(5); cursor: pointer; }
+// Keep Previous/Next visible (with text) at every breakpoint.
+.usa-pagination .usa-pagination__arrow { display: list-item; }
+.usa-pagination .usa-pagination__link-text { display: inline; }
+.usa-pagination .usa-pagination__link { display: inline-flex; align-items: center; min-height: units(5); padding: 0 units(1); }

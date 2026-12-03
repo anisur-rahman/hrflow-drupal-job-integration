@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_search\Hook;
 
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Render\Markup;
+use Drupal\hrflow_job_search\JobPostingSchema;
+use Drupal\node\NodeInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\views\ViewExecutable;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -26,7 +31,29 @@ final class SearchViewsHooks {
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly RequestStack $requestStack,
+    #[Autowire(service: 'hrflow_job_search.job_posting_schema')]
+    private readonly JobPostingSchema $jobPostingSchema,
   ) {}
+
+  /**
+   * Adds JobPosting structured data to active job detail pages.
+   */
+  #[Hook('node_view')]
+  public function nodeView(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, string $view_mode): void {
+    if ($node->bundle() !== 'job_listing' || $view_mode !== 'full') {
+      return;
+    }
+    // Closing dates are compared with "now": cap caching accordingly.
+    $build['#cache']['max-age'] = 3600;
+    if ($schema = $this->jobPostingSchema->build($node)) {
+      $build['#attached']['html_head'][] = [[
+        '#type' => 'html_tag',
+        '#tag' => 'script',
+        '#attributes' => ['type' => 'application/ld+json'],
+        '#value' => Markup::create(json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP)),
+      ], 'hrflow_job_posting'];
+    }
+  }
 
   /**
    * Uses the real term name (with its capitalization) in contextual titles.

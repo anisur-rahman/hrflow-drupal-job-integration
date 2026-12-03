@@ -36,6 +36,14 @@ final class HrflowActiveFilters extends AreaPluginBase {
   public function render($empty = FALSE): array {
     $input = $this->view->getExposedInput();
     $chips = [];
+    // During AJAX requests the current route is /views/ajax, so links are
+    // built from the display's own path.
+    $base = $this->view->hasUrl() ? $this->view->getUrl() : Url::fromRoute('<current>');
+    $link = static function (array $query) use ($base): string {
+      $url = clone $base;
+      $query = array_filter($query, static fn($v) => $v !== '' && $v !== [] && $v !== NULL && $v !== 'All');
+      return $url->setOption('query', $query)->toString();
+    };
     $baseQuery = array_diff_key($input, ['page' => TRUE, '_wrapper_format' => TRUE, 'ajax_form' => TRUE, '_drupal_ajax' => TRUE]);
     foreach ($this->view->display_handler->getHandlers('filter') as $handler) {
       if (!$handler->isExposed()) {
@@ -58,7 +66,7 @@ final class HrflowActiveFilters extends AreaPluginBase {
         $chips[] = [
           'label' => $label,
           'value' => $text,
-          'url' => Url::fromRoute('<current>', [], ['query' => array_filter($query, static fn($v) => $v !== '' && $v !== [] && $v !== NULL)])->toString(),
+          'url' => $link($query),
         ];
       }
     }
@@ -68,7 +76,7 @@ final class HrflowActiveFilters extends AreaPluginBase {
     return [
       '#theme' => 'hrflow_active_filters',
       '#chips' => $chips,
-      '#clear_url' => Url::fromRoute('<current>')->toString(),
+      '#clear_url' => $link([]),
       '#cache' => ['contexts' => ['url.query_args']],
     ];
   }
