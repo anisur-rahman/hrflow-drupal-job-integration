@@ -21,3 +21,8 @@ Queueing 100000 records...
     ],
     "run_id": 134
 }
+Drained with 4 workers in 801 s
+111000	111000
+
+100000	0	0	0	0	100000	100000
+
