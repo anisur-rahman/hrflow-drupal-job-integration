@@ -1,0 +1,13 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Job search form
+status: stable
+description: Quick keyword + location search that submits to the job listing View (GET, bookmarkable).
+props:
+  type: object
+  properties:
+    action: { type: ['string', 'null'], title: Form action }
+    keywords: { type: ['string', 'null'], title: Current keywords }
+    locations:
+      type: array
+      title: Location options
+      items: { type: object, properties: { value: { type: ['string', 'null'] }, label: { type: ['string', 'null'] } } }

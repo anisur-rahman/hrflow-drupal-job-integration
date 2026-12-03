@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for HRFlow Site.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_site_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  /** @var \Drupal\hrflow_site\StructureInstaller $structure */
+  $structure = \Drupal::service('hrflow_site.structure');
+  $structure->install();
+}

@@ -1,0 +1,13 @@
+name: 'HRFlow Job Search'
+type: module
+description: 'Job listing Views (pages, blocks, REST export, RSS), custom Views plugins, Search API/Solr index and autocomplete.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow_job_core:hrflow_job_core
+  - drupal:views
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:rest
+  - drupal:serialization
+  - better_exposed_filters:better_exposed_filters

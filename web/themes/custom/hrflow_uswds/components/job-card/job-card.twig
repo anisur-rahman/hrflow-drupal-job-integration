@@ -1,0 +1,22 @@
+{% set h = 'h' ~ (heading_level|default(2)) %}
+<article class="hrflow-job-card{{ featured ? ' hrflow-job-card--featured' }}">
+  <div class="hrflow-job-card__header">
+    <span class="hrflow-job-card__logo" aria-hidden="true">{{ initials }}</span>
+    <div>
+      {% if featured %}<span class="hrflow-tag hrflow-tag--featured">{{ 'Featured'|t }}</span>{% endif %}
+      <{{ h }} class="hrflow-job-card__title"><a href="{{ url }}">{{ title }}</a></{{ h }}>
+      {% if organization %}<p class="hrflow-job-card__org">{{ organization }}</p>{% endif %}
+    </div>
+  </div>
+  <ul class="hrflow-job-card__meta">
+    {% if location %}<li><span class="usa-sr-only">{{ 'Location:'|t }}</span>{{ location }}</li>{% endif %}
+    {% if arrangement %}<li><span class="hrflow-tag{{ arrangement|lower == 'remote' ? ' hrflow-tag--remote' }}">{{ arrangement }}</span></li>{% endif %}
+    {% if employment %}<li>{{ employment }}</li>{% endif %}
+    {% if clearance and clearance != 'None' %}<li><span class="usa-sr-only">{{ 'Clearance:'|t }}</span>{{ clearance }}</li>{% endif %}
+  </ul>
+  {{ include('hrflow_uswds:salary-range', { text: salary }, with_context = false) }}
+  <div class="hrflow-job-card__footer">
+    <span>{% if posted %}{{ 'Posted @date'|t({'@date': posted}) }}{% endif %}{% if closing %} · {{ 'Closes @date'|t({'@date': closing}) }}{% endif %}</span>
+    {% if source %}<span>{{ 'Source: @source'|t({'@source': source}) }}</span>{% endif %}
+  </div>
+</article>

@@ -1,0 +1,37 @@
+<?php
+
+/**
+ * @file
+ * Schema for saved jobs.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function hrflow_job_saved_schema(): array {
+  return [
+    'hrflow_saved_job' => [
+      'description' => 'Jobs saved by users. Holds only user and node IDs (no applicant data).',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'uid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'nid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'created' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => ['uid_nid' => ['uid', 'nid']],
+      'indexes' => ['nid' => ['nid']],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_job_saved_install(bool $is_syncing): void {
+  if (!$is_syncing) {
+    user_role_grant_permissions('authenticated', ['save hrflow jobs']);
+  }
+}

@@ -1,0 +1,9 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Salary range
+status: stable
+description: Published salary with currency and period, or a "not specified" note.
+props:
+  type: object
+  properties:
+    text: { type: ['string', 'null'] }
+    emphasis: { type: ['boolean', 'null'] }

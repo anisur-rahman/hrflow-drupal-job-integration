@@ -1,0 +1,19 @@
+@use "uswds-core" as *;
+
+.hrflow-footer {
+  background: color("black");
+  color: color("gray-10");
+  margin-top: units(6);
+  border-top: units(0.5) solid color("blue-60v");
+  a { color: color("white"); }
+  &__primary { padding: units(5) 0 units(3); }
+  &__grid {
+    display: grid;
+    gap: units(4);
+    grid-template-columns: 1fr;
+    @include at-media("tablet") { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  }
+  h2 { font-size: size("sans", "sm"); color: color("white"); margin-top: 0; }
+  ul { list-style: none; padding: 0; margin: 0; li { margin-bottom: units(1); } }
+  &__secondary { border-top: 1px solid color("gray-70"); padding: units(2) 0; font-size: size("sans", "3xs"); }
+}

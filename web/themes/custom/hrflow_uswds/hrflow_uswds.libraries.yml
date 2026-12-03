@@ -1,0 +1,31 @@
+global:
+  version: VERSION
+  css:
+    theme:
+      dist/css/styles.css: { minified: true }
+  js:
+    dist/js/uswds-init.min.js: { attributes: { defer: false }, header: true, minified: true }
+    dist/js/uswds.min.js: { minified: true }
+    js/hrflow.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+job-search:
+  version: VERSION
+  js:
+    js/job-search.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupal.announce
+    - core/drupal.debounce
+
+share:
+  version: VERSION
+  js:
+    js/share.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupal.announce

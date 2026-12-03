@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - hrflow_uswds
+id: hrflow_uswds_help
+theme: hrflow_uswds
+region: content_top
+weight: 3
+provider: null
+plugin: 'help_block'
+settings:
+  id: 'help_block'
+  label: 'Help'
+  label_display: '0'
+  provider: help
+visibility: {  }

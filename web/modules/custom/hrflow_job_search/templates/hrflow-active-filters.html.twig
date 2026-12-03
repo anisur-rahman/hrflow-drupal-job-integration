@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Active filter summary. Each chip is a link that removes that filter.
+ */
+#}
+<div class="hrflow-active-filters" role="region" aria-label="{{ 'Active filters'|t }}">
+  <h2 class="hrflow-active-filters__heading">{{ 'Active filters'|t }}</h2>
+  <ul class="hrflow-active-filters__list">
+    {% for chip in chips %}
+      <li class="hrflow-active-filters__item">
+        <a class="usa-tag hrflow-chip" href="{{ chip.url }}">
+          <span>{{ chip.label }}: {{ chip.value }}</span>
+          <span class="usa-sr-only">{{ '(remove filter)'|t }}</span>
+          <span aria-hidden="true">&times;</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  <a class="hrflow-active-filters__clear" href="{{ clear_url }}">{{ 'Clear all filters'|t }}</a>
+</div>

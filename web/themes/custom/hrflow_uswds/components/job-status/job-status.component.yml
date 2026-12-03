@@ -1,0 +1,8 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Job status
+status: stable
+description: Lifecycle status indicator for a job.
+props:
+  type: object
+  properties:
+    status: { type: string, enum: [imported, validated, published, updated, closed, expired, archived, failed, quarantined] }

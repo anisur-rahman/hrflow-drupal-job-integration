@@ -1,0 +1,5 @@
+{% set initials = label|split(' ')|slice(0, 2)|map(w => w|first|upper)|join('') %}
+<a href="{{ url }}" class="hrflow-organization-card">
+  <span class="hrflow-job-card__logo" aria-hidden="true">{{ initials }}</span>
+  {{ label }}<span>{{ count }} {{ count == 1 ? 'open position'|t : 'open positions'|t }}</span>
+</a>

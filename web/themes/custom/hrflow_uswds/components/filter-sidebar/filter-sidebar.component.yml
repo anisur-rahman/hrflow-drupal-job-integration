@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Filter sidebar
+status: stable
+description: Container for exposed Views filters with an accessible heading.
+props:
+  type: object
+  properties:
+    heading: { type: ['string', 'null'] }
+slots:
+  form:
+    title: Filter form

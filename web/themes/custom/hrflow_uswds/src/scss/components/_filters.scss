@@ -1,0 +1,86 @@
+@use "uswds-core" as *;
+
+.hrflow-search-layout {
+  display: grid;
+  gap: units(4);
+  grid-template-columns: 1fr;
+  @include at-media("desktop") { grid-template-columns: 20rem 1fr; }
+}
+
+.hrflow-filters {
+  border: 1px solid color("gray-10");
+  border-radius: radius("md");
+  padding: units(2);
+  align-self: start;
+  background: color("gray-1");
+  h2 { margin-top: 0; font-size: size("sans", "md"); }
+  .form-item, .js-form-item, fieldset { margin-bottom: units(2); }
+  label, legend { font-weight: font-weight("bold"); font-size: size("sans", "2xs"); }
+  .usa-input, .usa-select, input[type="search"], input[type="text"], select {
+    width: 100%;
+    max-width: none;
+  }
+  select[multiple] { min-height: units(10); }
+  .form-actions { display: flex; gap: units(1); flex-wrap: wrap; }
+  details { border-top: 1px solid color("gray-10"); padding-top: units(1); }
+  summary { cursor: pointer; font-weight: font-weight("bold"); margin-bottom: units(1); }
+  .form-checkboxes .form-item { margin: units(0.5) 0; }
+  .hrflow-salary-note { font-size: size("sans", "3xs"); margin-top: 0; }
+  .description { font-size: size("sans", "3xs"); color: color("gray-60"); }
+}
+
+.hrflow-results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: units(1);
+  margin-bottom: units(2);
+  .hrflow-result-count { margin: 0; font-weight: font-weight("bold"); }
+}
+
+.hrflow-active-filters {
+  margin-bottom: units(2);
+  &__heading { @include sr-only; }
+  &__list { list-style: none; display: flex; flex-wrap: wrap; gap: units(1); padding: 0; margin: 0 0 units(1); }
+  .hrflow-chip {
+    background: color("blue-5");
+    color: color("blue-80v");
+    text-transform: none;
+    font-size: size("sans", "2xs");
+    padding: units(0.5) units(1.5);
+    text-decoration: none;
+    display: inline-flex;
+    gap: units(1);
+    border-radius: radius("pill");
+    &:hover { background: color("blue-10"); }
+  }
+  &__clear { font-size: size("sans", "2xs"); }
+}
+
+.pager, .usa-pagination { margin-top: units(4); }
+
+.hrflow-suggestions {
+  position: absolute;
+  z-index: 50;
+  background: color("white");
+  border: 1px solid color("gray-50");
+  max-width: 30rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  &__item {
+    padding: units(1) units(1.5);
+    cursor: pointer;
+    &[aria-selected="true"], &:hover { background: color("blue-60v"); color: color("white"); }
+  }
+}
+.hrflow-hero-search > div, .hrflow-filters .form-item-keywords { position: relative; }
+
+.hrflow-filters input[type="search"] {
+  border: 1px solid color("gray-60");
+  height: units(5);
+  padding: units(1);
+  appearance: none;
+  border-radius: 0;
+}

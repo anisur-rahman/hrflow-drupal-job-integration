@@ -1,0 +1,277 @@
+<?php
+
+/**
+ * @file
+ * HRFlow USWDS theme preprocess functions.
+ *
+ * Preprocess functions turn Drupal data into the flat "props" expected by
+ * the Single Directory Components in ./components, and add USWDS classes to
+ * Form API elements so every form is styled and accessible consistently.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Url;
+use Drupal\hrflow_job_search\SalaryFormatter;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_preprocess_HOOK() for html.
+ */
+function hrflow_uswds_preprocess_html(array &$variables): void {
+  $variables['attributes']['class'][] = 'hrflow';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page.
+ */
+function hrflow_uswds_preprocess_page(array &$variables): void {
+  $site = \Drupal::config('system.site');
+  $variables['site_name'] = $site->get('name');
+  $variables['site_slogan'] = $site->get('slogan');
+  $variables['logo_url'] = \Drupal::service('file_url_generator')->generateString(\Drupal::service('extension.list.theme')->getPath('hrflow_uswds') . '/logo.svg');
+  $variables['year'] = date('Y');
+  $node = \Drupal::routeMatch()->getParameter('node');
+  $variables['full_width'] = $variables['is_front'] || ($node instanceof NodeInterface && $node->bundle() === 'landing_page');
+  $variables['is_job'] = $node instanceof NodeInterface && $node->bundle() === 'job_listing';
+  $variables['account_name'] = \Drupal::currentUser()->isAuthenticated() ? \Drupal::currentUser()->getDisplayName() : NULL;
+}
+
+/**
+ * Builds component props for a job listing node.
+ *
+ * @return array<string, mixed>
+ *   Props shared by the job-card and job details templates.
+ */
+function hrflow_uswds_job_props(NodeInterface $node): array {
+  $label = static function (NodeInterface $node, string $field): string {
+    if (!$node->hasField($field) || $node->get($field)->isEmpty()) {
+      return '';
+    }
+    $entity = $node->get($field)->entity;
+    return $entity ? (string) $entity->label() : '';
+  };
+  $labels = static function (NodeInterface $node, string $field): array {
+    $out = [];
+    foreach ($node->get($field)->referencedEntities() as $entity) {
+      $out[] = (string) $entity->label();
+    }
+    return $out;
+  };
+  $formatter = \Drupal::service('date.formatter');
+  $date = static function (?string $value, bool $utc) use ($formatter): string {
+    if (!$value) {
+      return '';
+    }
+    // Dates are stored in UTC; date-only values are shown as-is, datetimes
+    // (closing times) in the site time zone.
+    $timestamp = strtotime($value . ' UTC');
+    return $timestamp ? $formatter->format($timestamp, 'custom', 'M j, Y', $utc ? NULL : 'UTC') : '';
+  };
+  $organization = $label($node, 'field_organization');
+  $words = preg_split('/\s+/', trim(preg_replace('/[^A-Za-z ]/', '', $organization ?: $node->label()) ?? '')) ?: [];
+  $initials = strtoupper(implode('', array_map(static fn($w) => substr($w, 0, 1), array_slice(array_values(array_filter($words, static fn($w) => strlen($w) > 2 || ctype_upper($w))), 0, 2))));
+  $city = (string) $node->get('field_city')->value;
+  $state = $label($node, 'field_state');
+  $country = $label($node, 'field_country');
+  $primary = implode(', ', array_filter([$city, $state ?: ($country !== 'United States' ? $country : '')]));
+  $locations = [];
+  foreach ($node->get('field_locations') as $item) {
+    $locations[] = (string) $item->value;
+  }
+  $apply = $node->get('field_apply_url')->isEmpty() ? '' : $node->get('field_apply_url')->first()->getUrl()->toString();
+  return [
+    'title' => $node->label(),
+    'url' => $node->toUrl()->toString(),
+    'organization' => $organization,
+    'department' => $label($node, 'field_department'),
+    'initials' => $initials ?: 'HR',
+    'location' => $primary . (count($locations) > 1 ? ' ' . t('+@n more', ['@n' => count($locations) - 1]) : ''),
+    'locations' => $locations ?: array_filter([$primary]),
+    'arrangement' => $label($node, 'field_work_arrangement'),
+    'employment' => $label($node, 'field_employment_type'),
+    'clearance' => $label($node, 'field_security_clearance'),
+    'experience' => $label($node, 'field_experience_level'),
+    'salary' => class_exists(SalaryFormatter::class) ? (string) SalaryFormatter::format($node) : '',
+    'posted' => $date($node->get('field_posted_date')->value, FALSE),
+    'closing' => $date($node->get('field_closing_date')->value, TRUE),
+    'source' => $label($node, 'field_job_source'),
+    'external_id' => (string) $node->get('field_external_id')->value,
+    'featured' => (bool) $node->get('field_featured')->value,
+    'status' => (string) $node->get('field_job_status')->value,
+    'skills' => $labels($node, 'field_skills'),
+    'categories' => $labels($node, 'field_job_category'),
+    'education' => (string) $node->get('field_education')->value,
+    'apply_url' => $apply,
+    'apply_host' => $apply ? (string) parse_url($apply, PHP_URL_HOST) : '',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node.
+ */
+function hrflow_uswds_preprocess_node(array &$variables): void {
+  /** @var \Drupal\node\NodeInterface $node */
+  $node = $variables['node'];
+  if ($node->bundle() !== 'job_listing') {
+    return;
+  }
+  $job = hrflow_uswds_job_props($node);
+  $variables['job'] = $job;
+  if ($variables['view_mode'] !== 'full') {
+    return;
+  }
+  $variables['job_active'] = in_array($job['status'], ['published', 'updated'], TRUE);
+  $variables['facts'] = [
+    ['label' => (string) t('Location'), 'value' => $job['location']],
+    ['label' => (string) t('Work arrangement'), 'value' => $job['arrangement']],
+    ['label' => (string) t('Employment type'), 'value' => $job['employment']],
+    ['label' => (string) t('Salary'), 'value' => $job['salary'] ?: (string) t('Not specified')],
+    ['label' => (string) t('Security clearance'), 'value' => $job['clearance'] ?: (string) t('None specified')],
+    ['label' => (string) t('Experience level'), 'value' => $job['experience']],
+    ['label' => (string) t('Posted'), 'value' => $job['posted']],
+    ['label' => (string) t('Closes'), 'value' => $job['closing'] ?: (string) t('Open until filled')],
+  ];
+  $absolute = $node->toUrl('canonical', ['absolute' => TRUE])->toString();
+  $variables['share'] = [
+    'url' => $absolute,
+    'email' => 'mailto:?subject=' . rawurlencode($node->label()) . '&body=' . rawurlencode($absolute),
+    'linkedin' => 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($absolute),
+  ];
+  $variables['related_jobs'] = [
+    '#type' => 'view',
+    '#name' => 'hrflow_job_listings',
+    '#display_id' => 'block_related',
+    '#arguments' => [],
+  ];
+  $variables['#attached']['library'][] = 'hrflow_uswds/share';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views_view.
+ */
+function hrflow_uswds_preprocess_views_view(array &$variables): void {
+  $view = $variables['view'];
+  if ($view->id() === 'hrflow_job_listings') {
+    $variables['is_listing_page'] = $view->display_handler->getPluginId() === 'page';
+    $variables['#attached']['library'][] = 'hrflow_uswds/job-search';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for pager.
+ */
+function hrflow_uswds_preprocess_pager(array &$variables): void {
+  $variables['current'] = (int) ($variables['current'] ?? 0);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for input.
+ */
+function hrflow_uswds_preprocess_input(array &$variables): void {
+  $type = $variables['element']['#type'] ?? '';
+  $map = [
+    'textfield' => 'usa-input', 'search' => 'usa-input', 'email' => 'usa-input', 'number' => 'usa-input',
+    'password' => 'usa-input', 'tel' => 'usa-input', 'url' => 'usa-input', 'date' => 'usa-input',
+    'checkbox' => 'usa-checkbox__input', 'radio' => 'usa-radio__input', 'file' => 'usa-file-input',
+  ];
+  if (isset($map[$type])) {
+    $variables['attributes']['class'][] = $map[$type];
+  }
+  if (in_array($type, ['submit', 'button'], TRUE)) {
+    $variables['attributes']['class'][] = 'usa-button';
+    $value = (string) ($variables['element']['#value'] ?? '');
+    if (preg_match('/reset|cancel|remove|delete|dismiss/i', $value) || !empty($variables['element']['#button_type']) && $variables['element']['#button_type'] === 'secondary') {
+      $variables['attributes']['class'][] = 'usa-button--outline';
+    }
+  }
+  if (!empty($variables['element']['#errors'])) {
+    $variables['attributes']['class'][] = 'usa-input--error';
+    $variables['attributes']['aria-invalid'] = 'true';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for select.
+ */
+function hrflow_uswds_preprocess_select(array &$variables): void {
+  $variables['attributes']['class'][] = 'usa-select';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for textarea.
+ */
+function hrflow_uswds_preprocess_textarea(array &$variables): void {
+  $variables['attributes']['class'][] = 'usa-textarea';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for form_element.
+ */
+function hrflow_uswds_preprocess_form_element(array &$variables): void {
+  $type = $variables['element']['#type'] ?? '';
+  if ($type === 'checkbox') {
+    $variables['attributes']['class'][] = 'usa-checkbox';
+  }
+  elseif ($type === 'radio') {
+    $variables['attributes']['class'][] = 'usa-radio';
+  }
+  else {
+    $variables['attributes']['class'][] = 'usa-form-group';
+    if (!empty($variables['errors'])) {
+      $variables['attributes']['class'][] = 'usa-form-group--error';
+    }
+  }
+  if (isset($variables['label']) && is_array($variables['label'])) {
+    $variables['label']['#attributes']['class'][] = match ($type) {
+      'checkbox' => 'usa-checkbox__label',
+      'radio' => 'usa-radio__label',
+      default => 'usa-label',
+    };
+  }
+  if (!empty($variables['description']['attributes'])) {
+    $variables['description']['attributes']->addClass('usa-hint');
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for fieldset.
+ */
+function hrflow_uswds_preprocess_fieldset(array &$variables): void {
+  $variables['attributes']['class'][] = 'usa-fieldset';
+  $variables['legend']['attributes']->addClass('usa-legend');
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for status_messages.
+ */
+function hrflow_uswds_preprocess_status_messages(array &$variables): void {
+  $variables['alert_types'] = ['status' => 'success', 'warning' => 'warning', 'error' => 'error', 'info' => 'info'];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for menu.
+ */
+function hrflow_uswds_preprocess_menu(array &$variables): void {
+  $variables['menu_id'] = Html::getUniqueId('hrflow-menu-' . ($variables['menu_name'] ?? 'menu'));
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for form templates.
+ */
+function hrflow_uswds_theme_suggestions_views_exposed_form_alter(array &$suggestions, array $variables): void {
+  $form = $variables['form'];
+  if (($form['#id'] ?? '') && str_contains((string) $form['#id'], 'hrflow-job-listings')) {
+    $suggestions[] = 'views_exposed_form__hrflow_job_listings';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for block.
+ */
+function hrflow_uswds_preprocess_block(array &$variables): void {
+  if (($variables['plugin_id'] ?? '') === 'system_branding_block') {
+    $variables['front_url'] = Url::fromRoute('<front>')->toString();
+  }
+}

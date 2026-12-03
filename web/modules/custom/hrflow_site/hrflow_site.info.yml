@@ -1,0 +1,17 @@
+name: 'HRFlow Site'
+type: module
+description: 'Site building for HRFlow Career Connect: page and landing page types, Paragraphs, Layout Builder homepage, menus, block placements, homepage blocks, role permissions and local demo content.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow_job_core:hrflow_job_core
+  - hrflow_job_search:hrflow_job_search
+  - drupal:block
+  - drupal:contact
+  - drupal:layout_builder
+  - drupal:layout_discovery
+  - drupal:menu_link_content
+  - drupal:path
+  - paragraphs:paragraphs
+  - pathauto:pathauto
+  - metatag:metatag

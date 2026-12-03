@@ -1,0 +1,49 @@
+// HRFlow Career Connect – USWDS theme settings and components.
+@use "uswds-core" with (
+  $theme-image-path: "../img",
+  $theme-font-path: "../fonts",
+  $theme-show-notifications: false,
+  $theme-show-compile-warnings: false,
+  $theme-namespace: ("grid": ("namespace": "grid-", "output": true), "utility": ("namespace": "u-", "output": true)),
+  $theme-color-primary-family: "blue",
+  $theme-color-primary-lighter: "blue-5",
+  $theme-color-primary-light: "blue-20",
+  $theme-color-primary: "blue-60v",
+  $theme-color-primary-vivid: "blue-60v",
+  $theme-color-primary-dark: "blue-70v",
+  $theme-color-primary-darker: "blue-80v",
+  $theme-color-secondary-family: "gray",
+  $theme-color-secondary: "gray-90",
+  $theme-color-secondary-dark: "gray-90",
+  $theme-color-secondary-darker: "black",
+  $theme-color-base-family: "gray",
+  $theme-color-base-lightest: "gray-1",
+  $theme-color-base-lighter: "gray-5",
+  $theme-color-base-light: "gray-10",
+  $theme-color-base: "gray-50",
+  $theme-color-base-dark: "gray-70",
+  $theme-color-base-darker: "gray-80",
+  $theme-color-base-darkest: "gray-90",
+  $theme-color-accent-cool: "blue-30v",
+  $theme-font-type-sans: "public-sans",
+  $theme-font-role-heading: "sans",
+  $theme-header-max-width: "widescreen",
+  $theme-grid-container-max-width: "widescreen",
+  $theme-site-margins-width: 4,
+  $theme-focus-color: "blue-40v",
+  $theme-focus-width: 1,
+  $theme-link-color: "primary",
+  $theme-button-border-radius: "md",
+  $theme-card-border-radius: "md",
+  $theme-utility-breakpoints: ("card": false, "card-lg": false, "mobile": false, "mobile-lg": true, "tablet": true, "tablet-lg": false, "desktop": true, "desktop-lg": false, "widescreen": false)
+);
+@forward "uswds";
+
+@use "components/base";
+@use "components/header";
+@use "components/hero";
+@use "components/job-card";
+@use "components/filters";
+@use "components/job-details";
+@use "components/footer";
+@use "components/pages";

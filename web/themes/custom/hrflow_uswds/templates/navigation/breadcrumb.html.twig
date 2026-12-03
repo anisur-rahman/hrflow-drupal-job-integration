@@ -1,0 +1,15 @@
+{% if breadcrumb %}
+  <nav class="usa-breadcrumb" aria-label="{{ 'Breadcrumbs'|t }}">
+    <ol class="usa-breadcrumb__list">
+      {% for item in breadcrumb %}
+        <li class="usa-breadcrumb__list-item{{ loop.last and not item.url ? ' usa-current' }}"{{ loop.last and not item.url ? ' aria-current="page"' }}>
+          {% if item.url %}
+            <a href="{{ item.url }}" class="usa-breadcrumb__link"><span>{{ item.text }}</span></a>
+          {% else %}
+            <span>{{ item.text }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

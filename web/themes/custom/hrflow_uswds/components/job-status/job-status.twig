@@ -1,0 +1,5 @@
+{% set labels = {
+  published: 'Accepting applications'|t, updated: 'Accepting applications'|t,
+  closed: 'Closed'|t, expired: 'Expired'|t, archived: 'Archived'|t
+} %}
+<span class="hrflow-tag hrflow-tag--{{ status }}">{{ labels[status] ?? status|capitalize }}</span>

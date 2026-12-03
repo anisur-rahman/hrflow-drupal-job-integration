@@ -1,0 +1,10 @@
+synonyms:
+  ml: 'machine learning'
+  ai: 'artificial intelligence'
+  k8s: kubernetes
+  js: javascript
+  sre: 'site reliability'
+  infosec: security
+  dev: developer
+  pm: 'program manager'
+autocomplete_limit: 8

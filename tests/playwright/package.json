@@ -1,0 +1,16 @@
+{
+  "name": "hrflow-e2e",
+  "private": true,
+  "description": "Playwright end-to-end, responsive and axe-core accessibility tests for HRFlow Career Connect.",
+  "scripts": {
+    "test": "playwright test",
+    "test:a11y": "playwright test tests/accessibility.spec.ts",
+    "screenshots": "playwright test tests/screenshots.spec.ts --project=chromium-desktop --project=chromium-mobile"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.52.0",
+    "@types/node": "22.15.21",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,10 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Pagination
+status: stable
+description: USWDS pagination built from Drupal pager items.
+props:
+  type: object
+  properties:
+    items: { type: ['object', 'array', 'null'] }
+    current: { type: ['integer', 'null'] }
+    heading_id: { type: ['string', 'null'] }

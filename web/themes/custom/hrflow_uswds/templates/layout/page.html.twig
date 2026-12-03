@@ -1,0 +1,96 @@
+{#
+/**
+ * @file
+ * HRFlow USWDS page layout: demo notice, header with responsive navigation,
+ * breadcrumb, main content (with optional filter sidebar) and footer.
+ */
+#}
+<section class="hrflow-demo-banner" aria-label="{{ 'Site notice'|t }}">
+  <div class="grid-container">
+    {{ 'Demonstration career portal. All organizations and job listings are fictional; this is not an official government website.'|t }}
+  </div>
+</section>
+
+<div class="usa-overlay"></div>
+<header class="usa-header usa-header--basic hrflow-header" role="banner">
+  <div class="usa-nav-container">
+    <div class="usa-navbar">
+      <div class="usa-logo">
+        <em class="usa-logo__text">
+          <a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" class="hrflow-logo" rel="home">
+            <img src="{{ logo_url }}" alt="" width="40" height="40">
+            <span>
+              <span class="hrflow-logo__name">{{ site_name }}</span>
+              {% if site_slogan %}<span class="hrflow-logo__tagline">{{ site_slogan }}</span>{% endif %}
+            </span>
+          </a>
+        </em>
+      </div>
+      <button type="button" class="usa-menu-btn">{{ 'Menu'|t }}</button>
+    </div>
+    <nav aria-label="{{ 'Primary navigation'|t }}" class="usa-nav">
+      <button type="button" class="usa-nav__close">
+        <img src="{{ base_path ~ directory }}/dist/img/usa-icons/close.svg" role="img" alt="{{ 'Close menu'|t }}">
+      </button>
+      {{ page.primary_menu }}
+      <div class="usa-nav__secondary hrflow-utility">
+        {% if account_name %}
+          <a href="{{ path('hrflow_job_saved.list') }}">{{ 'Saved jobs'|t }}</a>
+          <a href="{{ path('user.logout') }}">{{ 'Sign out'|t }}</a>
+        {% else %}
+          <a href="{{ path('user.login') }}">{{ 'Sign in'|t }}</a>
+        {% endif %}
+        {{ page.header_utility }}
+      </div>
+    </nav>
+  </div>
+</header>
+
+{% if page.hero %}{{ page.hero }}{% endif %}
+
+<main id="main-content" class="hrflow-main" tabindex="-1">
+  <div class="{{ full_width ? 'hrflow-full-width' : 'grid-container' }}">
+    {% if page.breadcrumb and not is_front %}<div class="{{ full_width ? 'grid-container' }}">{{ page.breadcrumb }}</div>{% endif %}
+    {% if page.highlighted %}<div class="{{ full_width ? 'grid-container' }}">{{ page.highlighted }}</div>{% endif %}
+    {% if page.content_top %}<div class="{{ full_width ? 'grid-container' }}">{{ page.content_top }}</div>{% endif %}
+    {% if page.sidebar_first %}
+      <div class="hrflow-search-layout">
+        {{ page.sidebar_first }}
+        <div>{{ page.content }}</div>
+      </div>
+    {% else %}
+      {{ page.content }}
+    {% endif %}
+    {% if page.content_bottom %}<div class="{{ full_width ? 'grid-container' }}">{{ page.content_bottom }}</div>{% endif %}
+  </div>
+</main>
+
+<footer class="hrflow-footer" role="contentinfo">
+  <div class="hrflow-footer__primary">
+    <div class="grid-container hrflow-footer__grid">
+      <div>
+        <h2>{{ site_name }}</h2>
+        <p>{{ 'One place to search opportunities from many recruitment systems. Applications are completed on each employer’s original website.'|t }}</p>
+      </div>
+      <div>
+        <h2>{{ 'Find jobs'|t }}</h2>
+        <ul>
+          <li><a href="{{ path('view.hrflow_job_listings.page_all') }}">{{ 'Search all jobs'|t }}</a></li>
+          <li><a href="{{ path('view.hrflow_job_listings.page_remote') }}">{{ 'Remote jobs'|t }}</a></li>
+          <li><a href="{{ path('view.hrflow_job_listings.page_government') }}">{{ 'Federal jobs'|t }}</a></li>
+          <li><a href="{{ path('hrflow_job_search.browse_departments') }}">{{ 'Departments'|t }}</a></li>
+          <li><a href="{{ path('view.hrflow_job_listings.feed_rss') }}">{{ 'RSS feed'|t }}</a></li>
+        </ul>
+      </div>
+      <div>
+        {{ page.footer_primary }}
+      </div>
+      <div>
+        {{ page.footer_secondary }}
+      </div>
+    </div>
+  </div>
+  <div class="hrflow-footer__secondary">
+    <div class="grid-container">&copy; {{ year }} {{ site_name }} · {{ 'Fictional demonstration data'|t }}</div>
+  </div>
+</footer>

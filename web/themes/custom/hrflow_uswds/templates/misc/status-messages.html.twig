@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Drupal messages as USWDS alerts (errors use role="alert").
+ */
+#}
+<div data-drupal-messages>
+  {% for type, messages in message_list %}
+    {% set alert = alert_types[type] ?? 'info' %}
+    <div class="usa-alert usa-alert--{{ alert }} usa-alert--slim" role="{{ type == 'error' ? 'alert' : 'status' }}" aria-label="{{ status_headings[type] }}">
+      <div class="usa-alert__body">
+        {% if messages|length > 1 %}
+          <ul class="usa-alert__text">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+        {% else %}
+          <p class="usa-alert__text">{{ messages|first }}</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>

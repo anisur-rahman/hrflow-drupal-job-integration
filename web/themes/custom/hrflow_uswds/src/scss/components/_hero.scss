@@ -1,0 +1,31 @@
+@use "uswds-core" as *;
+
+.hrflow-hero {
+  background: color("gray-90");
+  color: color("white");
+  padding: units(6) 0 units(5);
+  border-bottom: units(0.5) solid color("blue-60v");
+  h1 { font-size: size("sans", "3xl"); margin: 0 0 units(1); line-height: line-height("sans", 1); }
+  p { font-size: size("sans", "md"); color: color("gray-10"); max-width: 50rem; }
+  &--compact { padding: units(4) 0 units(3); h1 { font-size: size("sans", "2xl"); } }
+}
+
+.hrflow-hero-search {
+  margin-top: units(3);
+  display: grid;
+  gap: units(1);
+  grid-template-columns: 1fr;
+  @include at-media("tablet") { grid-template-columns: 2fr 1.2fr auto; align-items: end; }
+  label { color: color("white"); margin-top: 0; }
+  .usa-input, .usa-select { max-width: none; margin-top: units(0.5); }
+  .usa-button { margin-top: units(1); height: units(5); }
+}
+
+.hrflow-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: units(4);
+  margin-top: units(3);
+  dt { font-size: size("sans", "3xs"); text-transform: uppercase; letter-spacing: 0.05em; color: color("gray-20"); }
+  dd { margin: 0; font-size: size("sans", "xl"); font-weight: font-weight("bold"); }
+}

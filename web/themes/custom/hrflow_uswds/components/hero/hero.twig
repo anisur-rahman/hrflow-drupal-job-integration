@@ -1,0 +1,8 @@
+{% set tag = 'h' ~ (heading_level|default(1)) %}
+<section class="hrflow-hero{{ compact ? ' hrflow-hero--compact' }}" aria-labelledby="hrflow-hero-heading">
+  <div class="grid-container">
+    <{{ tag }} id="hrflow-hero-heading">{{ heading }}</{{ tag }}>
+    {% if lead %}<p class="usa-intro">{{ lead }}</p>{% endif %}
+    {% block content %}{{ content }}{% endblock %}
+  </div>
+</section>

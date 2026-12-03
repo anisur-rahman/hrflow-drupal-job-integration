@@ -1,0 +1,10 @@
+{#
+/**
+ * @file
+ * Exposed filter form. GET form: every filter state is a bookmarkable URL.
+ */
+#}
+{% if q is not empty %}{{ q }}{% endif %}
+<div class="hrflow-exposed-form" data-hrflow-filters>
+  {{ form }}
+</div>

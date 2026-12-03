@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Department card
+status: stable
+description: Link card for a department with its open position count.
+props:
+  type: object
+  required: [label, url]
+  properties:
+    label: { type: ['string', 'null'] }
+    url: { type: ['string', 'null'] }
+    count: { type: ['integer', 'null'] }

@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Browse cards (departments, organizations, locations) with job counts.
+ */
+#}
+<div class="hrflow-browse hrflow-browse--{{ type }}">
+  {% if heading %}<h2 class="hrflow-browse__heading">{{ heading }}</h2>{% endif %}
+  {% if items %}
+    <ul class="usa-card-group hrflow-browse__grid">
+      {% for item in items %}
+        <li class="usa-card tablet:grid-col-6 desktop:grid-col-4 hrflow-browse__card">
+          <div class="usa-card__container">
+            <div class="usa-card__header"><h3 class="usa-card__heading"><a href="{{ item.url }}">{{ item.label }}</a></h3></div>
+            <div class="usa-card__body"><p>{{ item.count }} {{ item.count == 1 ? 'open position'|t : 'open positions'|t }}</p></div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{{ empty }}</p>
+  {% endif %}
+</div>

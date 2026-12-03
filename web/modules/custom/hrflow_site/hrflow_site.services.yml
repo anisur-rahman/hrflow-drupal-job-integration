@@ -1,0 +1,10 @@
+services:
+  hrflow_site.structure:
+    class: Drupal\hrflow_site\StructureInstaller
+    arguments: ['@entity_type.manager', '@entity_display.repository', '@config.factory', '@user.permissions']
+  hrflow_site.demo_content:
+    class: Drupal\hrflow_site\DemoContent
+    arguments: ['@entity_type.manager', '@config.factory', '@hrflow_site.structure']
+  hrflow_site.stats:
+    class: Drupal\hrflow_site\JobStats
+    arguments: ['@database', '@datetime.time']

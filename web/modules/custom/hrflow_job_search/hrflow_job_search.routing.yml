@@ -1,0 +1,33 @@
+hrflow_job_search.browse_departments:
+  path: '/careers/departments'
+  defaults:
+    _controller: '\Drupal\hrflow_job_search\Controller\BrowseController::browse'
+    _title_callback: '\Drupal\hrflow_job_search\Controller\BrowseController::title'
+    type: department
+  requirements:
+    _permission: 'access content'
+
+hrflow_job_search.browse_organizations:
+  path: '/careers/organizations'
+  defaults:
+    _controller: '\Drupal\hrflow_job_search\Controller\BrowseController::browse'
+    _title_callback: '\Drupal\hrflow_job_search\Controller\BrowseController::title'
+    type: organization
+  requirements:
+    _permission: 'access content'
+
+hrflow_job_search.browse_locations:
+  path: '/careers/locations'
+  defaults:
+    _controller: '\Drupal\hrflow_job_search\Controller\BrowseController::browse'
+    _title_callback: '\Drupal\hrflow_job_search\Controller\BrowseController::title'
+    type: location
+  requirements:
+    _permission: 'access content'
+
+hrflow_job_search.autocomplete:
+  path: '/careers/autocomplete'
+  defaults:
+    _controller: '\Drupal\hrflow_job_search\Controller\BrowseController::autocomplete'
+  requirements:
+    _permission: 'access content'

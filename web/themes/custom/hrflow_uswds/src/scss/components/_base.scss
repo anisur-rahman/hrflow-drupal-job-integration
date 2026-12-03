@@ -1,0 +1,61 @@
+@use "uswds-core" as *;
+
+body {
+  background: color("white");
+  color: color("gray-90");
+}
+
+.hrflow-demo-banner {
+  background: color("black");
+  color: color("white");
+  font-size: size("sans", "3xs");
+  padding: units(1) 0;
+  a { color: color("blue-20"); }
+}
+
+.usa-skipnav:focus { z-index: 1000; }
+
+.hrflow-main {
+  padding-bottom: units(6);
+  &:focus { outline: none; }
+}
+
+.hrflow-page-title {
+  margin-top: units(3);
+  margin-bottom: units(2);
+  font-size: size("sans", "2xl");
+  line-height: line-height("sans", 2);
+}
+
+// Visible focus indicator for every interactive element (WCAG 2.4.7 / 2.4.11).
+a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus, [tabindex]:focus {
+  outline: units(0.5) solid color("blue-40v");
+  outline-offset: units(0.5);
+}
+
+.hrflow-tag {
+  @include u-font("sans", "3xs");
+  display: inline-block;
+  padding: units(0.5) units(1);
+  border-radius: radius("pill");
+  background: color("gray-5");
+  color: color("gray-90");
+  margin: 0 units(0.5) units(0.5) 0;
+  &--remote { background: color("blue-5"); color: color("blue-70v"); }
+  &--featured { background: color("gray-90"); color: color("white"); }
+  &--closed, &--expired { background: color("red-10"); color: color("red-70v"); }
+}
+
+.messages, .usa-alert { margin: units(2) 0; }
+
+.visually-hidden.focusable:focus { position: static !important; }
+
+.layout-container { max-width: none; }
+
+.hrflow-empty {
+  border: 1px solid color("gray-10");
+  border-left: units(1) solid color("blue-60v");
+  padding: units(3);
+  margin: units(3) 0;
+  h2 { margin-top: 0; }
+}

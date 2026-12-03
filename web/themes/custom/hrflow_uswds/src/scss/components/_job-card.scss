@@ -1,0 +1,65 @@
+@use "uswds-core" as *;
+
+.hrflow-results { list-style: none; padding: 0; margin: 0; }
+.hrflow-results__item { margin-bottom: units(2); }
+
+.hrflow-job-card {
+  border: 1px solid color("gray-10");
+  border-radius: radius("md");
+  padding: units(2.5) units(3);
+  background: color("white");
+  position: relative;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  &:hover, &:focus-within { border-color: color("gray-90"); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+  &--featured { border-left: units(1) solid color("blue-60v"); }
+  &__header { display: flex; gap: units(2); align-items: flex-start; }
+  &__logo {
+    flex: 0 0 auto;
+    width: units(6);
+    height: units(6);
+    border-radius: radius("md");
+    background: color("gray-90");
+    color: color("white");
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: font-weight("bold");
+  }
+  &__title { margin: 0; font-size: size("sans", "lg"); line-height: line-height("sans", 2); }
+  &__title a { color: color("gray-90"); text-decoration: none; }
+  &__title a:hover { text-decoration: underline; color: color("blue-60v"); }
+  &__org { margin: units(0.5) 0 0; color: color("gray-70"); }
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: units(0.5) units(3);
+    list-style: none;
+    padding: 0;
+    margin: units(1.5) 0;
+    font-size: size("sans", "2xs");
+    color: color("gray-70");
+    li { display: flex; align-items: center; gap: units(0.5); }
+  }
+  &__salary { font-weight: font-weight("bold"); color: color("gray-90"); }
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: units(1);
+    border-top: 1px solid color("gray-5");
+    padding-top: units(1.5);
+    font-size: size("sans", "3xs");
+    color: color("gray-50");
+  }
+}
+
+.hrflow-featured-grid {
+  display: grid;
+  gap: units(2);
+  grid-template-columns: 1fr;
+  @include at-media("tablet") { grid-template-columns: repeat(2, 1fr); }
+  @include at-media("desktop") { grid-template-columns: repeat(3, 1fr); }
+  .hrflow-results__item { margin: 0; }
+  .hrflow-job-card { height: 100%; }
+}

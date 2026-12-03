@@ -58,7 +58,7 @@ content:
     region: content
   field_organization:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: &id001
       link: false
     third_party_settings: {}
@@ -66,49 +66,49 @@ content:
     region: content
   field_department:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 1
     region: content
   field_job_category:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 2
     region: content
   field_responsibilities:
     type: text_default
-    label: above
+    label: hidden
     settings: &id002 {}
     third_party_settings: {}
     weight: 3
     region: content
   field_required_qualifications:
     type: text_default
-    label: above
+    label: hidden
     settings: *id002
     third_party_settings: {}
     weight: 4
     region: content
   field_preferred_qualifications:
     type: text_default
-    label: above
+    label: hidden
     settings: *id002
     third_party_settings: {}
     weight: 5
     region: content
   field_skills:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 6
     region: content
   field_education:
     type: string
-    label: above
+    label: hidden
     settings: &id003
       link_to_entity: false
     third_party_settings: {}
@@ -116,49 +116,49 @@ content:
     region: content
   field_experience_level:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 8
     region: content
   field_city:
     type: string
-    label: above
+    label: hidden
     settings: *id003
     third_party_settings: {}
     weight: 9
     region: content
   field_state:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 10
     region: content
   field_country:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 11
     region: content
   field_zip_code:
     type: string
-    label: above
+    label: hidden
     settings: *id003
     third_party_settings: {}
     weight: 12
     region: content
   field_locations:
     type: string
-    label: above
+    label: hidden
     settings: *id003
     third_party_settings: {}
     weight: 13
     region: content
   field_salary_min:
     type: number_decimal
-    label: above
+    label: hidden
     settings: &id004
       thousand_separator: ','
       decimal_separator: .
@@ -169,49 +169,49 @@ content:
     region: content
   field_salary_max:
     type: number_decimal
-    label: above
+    label: hidden
     settings: *id004
     third_party_settings: {}
     weight: 15
     region: content
   field_currency:
     type: list_default
-    label: above
+    label: hidden
     settings: &id005 {}
     third_party_settings: {}
     weight: 16
     region: content
   field_salary_period:
     type: list_default
-    label: above
+    label: hidden
     settings: *id005
     third_party_settings: {}
     weight: 17
     region: content
   field_employment_type:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 18
     region: content
   field_work_arrangement:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 19
     region: content
   field_security_clearance:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 20
     region: content
   field_posted_date:
     type: datetime_default
-    label: above
+    label: hidden
     settings: &id006
       timezone_override: ''
       format_type: medium
@@ -220,14 +220,14 @@ content:
     region: content
   field_closing_date:
     type: datetime_default
-    label: above
+    label: hidden
     settings: *id006
     third_party_settings: {}
     weight: 22
     region: content
   field_apply_url:
     type: link
-    label: above
+    label: hidden
     settings:
       trim_length: 80
       url_only: false
@@ -239,7 +239,7 @@ content:
     region: content
   field_employer_logo:
     type: entity_reference_entity_view
-    label: above
+    label: hidden
     settings:
       view_mode: default
       link: false
@@ -248,28 +248,28 @@ content:
     region: content
   field_job_source:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings: *id001
     third_party_settings: {}
     weight: 25
     region: content
   field_external_id:
     type: string
-    label: above
+    label: hidden
     settings: *id003
     third_party_settings: {}
     weight: 26
     region: content
   field_job_status:
     type: list_default
-    label: above
+    label: hidden
     settings: *id005
     third_party_settings: {}
     weight: 27
     region: content
   field_featured:
     type: boolean
-    label: above
+    label: hidden
     settings:
       format: default
       format_custom_false: ''

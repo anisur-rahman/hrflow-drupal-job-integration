@@ -1,0 +1,20 @@
+hrflow_job_saved.list:
+  path: '/careers/saved-jobs'
+  defaults:
+    _controller: '\Drupal\hrflow_job_saved\Controller\SavedJobsController::list'
+    _title: 'Saved jobs'
+  requirements:
+    _permission: 'access content'
+
+hrflow_job_saved.toggle:
+  path: '/careers/saved-jobs/{node}/toggle'
+  defaults:
+    _controller: '\Drupal\hrflow_job_saved\Controller\SavedJobsController::toggle'
+  requirements:
+    _permission: 'save hrflow jobs'
+    _csrf_token: 'TRUE'
+    node: '\d+'
+  options:
+    parameters:
+      node:
+        type: 'entity:node'

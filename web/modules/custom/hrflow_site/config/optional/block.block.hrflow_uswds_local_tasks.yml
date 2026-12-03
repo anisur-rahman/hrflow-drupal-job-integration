@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  theme:
+    - hrflow_uswds
+id: hrflow_uswds_local_tasks
+theme: hrflow_uswds
+region: content_top
+weight: 1
+provider: null
+plugin: 'local_tasks_block'
+settings:
+  id: 'local_tasks_block'
+  label: 'Tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

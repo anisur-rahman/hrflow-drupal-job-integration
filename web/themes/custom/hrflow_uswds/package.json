@@ -1,0 +1,21 @@
+{
+  "name": "hrflow-uswds",
+  "private": true,
+  "description": "HRFlow Career Connect USWDS theme build (Sass -> CSS, USWDS assets).",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:css": "sass --quiet-deps --no-source-map --style=compressed --load-path=node_modules/@uswds/uswds/packages src/scss/styles.scss dist/css/styles.css",
+    "build:assets": "node scripts/copy-assets.mjs",
+    "build": "npm run build:assets && npm run build:css",
+    "watch": "sass --watch --load-path=node_modules/@uswds/uswds/packages src/scss/styles.scss dist/css/styles.css",
+    "lint:js": "eslint js"
+  },
+  "devDependencies": {
+    "@uswds/uswds": "3.13.0",
+    "eslint": "9.27.0",
+    "sass": "1.89.0"
+  }
+}

@@ -1,0 +1,9 @@
+name: 'HRFlow Saved Jobs'
+type: module
+description: 'Lets signed-in job seekers save, view and remove job listings.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow_job_core:hrflow_job_core
+  - drupal:node
+  - drupal:user

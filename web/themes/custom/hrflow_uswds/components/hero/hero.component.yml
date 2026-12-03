@@ -1,0 +1,15 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Hero banner
+status: stable
+description: Full-width page introduction with heading, lead text and optional content (for example a search form).
+props:
+  type: object
+  required: [heading]
+  properties:
+    heading: { type: ['string', 'null'], title: Heading }
+    lead: { type: ['string', 'null'], title: Lead text }
+    compact: { type: ['boolean', 'null'], title: Compact variant }
+    heading_level: { type: integer, title: Heading level, enum: [1, 2] }
+slots:
+  content:
+    title: Content

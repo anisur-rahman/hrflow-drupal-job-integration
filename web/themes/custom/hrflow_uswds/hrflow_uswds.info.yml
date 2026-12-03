@@ -1,0 +1,21 @@
+name: 'HRFlow USWDS'
+type: theme
+description: 'Accessible career portal theme built on the U.S. Web Design System (USWDS 3), Twig and Single Directory Components.'
+package: HRFlow
+core_version_requirement: ^11
+base theme: false
+logo: 'logo.svg'
+libraries:
+  - hrflow_uswds/global
+regions:
+  header_utility: 'Header utility'
+  primary_menu: 'Primary menu'
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  hero: Hero
+  content_top: 'Content top'
+  sidebar_first: 'Sidebar (filters)'
+  content: Content
+  content_bottom: 'Content bottom'
+  footer_primary: 'Footer primary'
+  footer_secondary: 'Footer secondary'

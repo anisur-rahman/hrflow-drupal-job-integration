@@ -1,0 +1,67 @@
+@use "uswds-core" as *;
+
+.hrflow-section { padding: units(5) 0; &--muted { background: color("gray-2"); } }
+.hrflow-section__header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: units(1); h2 { margin: 0; } }
+
+.hrflow-category-grid {
+  display: grid;
+  gap: units(2);
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: units(3) 0 0;
+  a {
+    display: block;
+    border: 1px solid color("gray-10");
+    border-radius: radius("md");
+    padding: units(2);
+    text-decoration: none;
+    color: color("gray-90");
+    font-weight: font-weight("bold");
+    background: color("white");
+    &:hover { border-color: color("blue-60v"); color: color("blue-60v"); }
+    span { display: block; font-weight: font-weight("normal"); color: color("gray-60"); font-size: size("sans", "2xs"); }
+  }
+}
+
+.hrflow-browse__grid { padding: 0; }
+.hrflow-browse__card .usa-card__container { border-radius: radius("md"); }
+
+.hrflow-prose { max-width: 48rem; }
+.hrflow-cta {
+  background: color("gray-90");
+  color: color("white");
+  padding: units(4);
+  border-radius: radius("md");
+  a:not(.usa-button) { color: color("blue-20"); }
+}
+.hrflow-api-docs pre { background: color("gray-90"); color: color("gray-5"); padding: units(2); overflow-x: auto; border-radius: radius("md"); }
+
+.hrflow-saved-jobs table, .hrflow-alerts table { width: 100%; }
+.hrflow-save-job { display: inline-block; }
+
+.hrflow-landing {
+  .layout { max-width: 87.5rem; margin: 0 auto; padding: units(3) units(4); }
+  .layout:first-child { max-width: none; padding: 0; }
+  h2 { margin-top: 0; }
+  .block-views h2, .block-hrflow-category-links h2, .block-hrflow-browse-cards h2 { font-size: size("sans", "xl"); }
+  .layout--twocol-section { gap: units(4); }
+}
+.hrflow-faq { margin-bottom: units(1); .usa-accordion__heading { font-size: size("sans", "md"); } }
+.hrflow-resource { margin-bottom: units(2); }
+.hrflow-paragraph { margin-bottom: units(3); }
+.hrflow-department-card, .hrflow-organization-card {
+  display: flex; flex-direction: column; gap: units(0.5);
+}
+.hrflow-organization-card { flex-direction: row; align-items: center; gap: units(1.5); }
+
+.hrflow-landing .layout--twocol-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  @include at-media("desktop") { grid-template-columns: 2fr 1fr; }
+  > .layout__region { flex: none; width: auto; max-width: none; }
+}
+.hrflow-category-grid a.hrflow-organization-card { display: flex; flex-direction: row; align-items: center; gap: units(1.5); }
+.hrflow-category-grid a.hrflow-organization-card .hrflow-job-card__logo { width: units(5); height: units(5); font-size: size("sans", "2xs"); }
+.hrflow-category-grid .hrflow-organization-card > span:last-child { display: block; }
+.hrflow-hero-search .usa-input { height: units(5); }

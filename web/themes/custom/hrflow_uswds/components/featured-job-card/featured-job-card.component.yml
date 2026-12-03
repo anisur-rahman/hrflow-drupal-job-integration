@@ -1,0 +1,19 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Featured job card
+status: stable
+description: Job card variant for featured jobs on the homepage (third-level heading, featured styling).
+props:
+  type: object
+  required: [title, url]
+  properties:
+    title: { type: ['string', 'null'] }
+    url: { type: ['string', 'null'] }
+    organization: { type: ['string', 'null'] }
+    initials: { type: ['string', 'null'] }
+    location: { type: ['string', 'null'] }
+    arrangement: { type: ['string', 'null'] }
+    salary: { type: ['string', 'null'] }
+    employment: { type: ['string', 'null'] }
+    posted: { type: ['string', 'null'] }
+    closing: { type: ['string', 'null'] }
+    source: { type: ['string', 'null'] }

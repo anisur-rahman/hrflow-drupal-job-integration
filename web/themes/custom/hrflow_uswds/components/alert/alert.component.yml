@@ -1,0 +1,13 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Alert message
+status: stable
+description: USWDS alert for status, warning, error and informational messages.
+props:
+  type: object
+  properties:
+    type: { type: string, enum: [info, success, warning, error] }
+    heading: { type: ['string', 'null'] }
+    slim: { type: ['boolean', 'null'] }
+slots:
+  body:
+    title: Body

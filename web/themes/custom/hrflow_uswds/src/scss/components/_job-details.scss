@@ -1,0 +1,43 @@
+@use "uswds-core" as *;
+
+.hrflow-job {
+  &__layout {
+    display: grid;
+    gap: units(4);
+    grid-template-columns: 1fr;
+    @include at-media("desktop") { grid-template-columns: 1fr 22rem; }
+  }
+  &__header { border-bottom: 1px solid color("gray-10"); padding-bottom: units(2); margin-bottom: units(3); }
+  &__title { font-size: size("sans", "2xl"); margin: units(1) 0; }
+  &__org { font-size: size("sans", "md"); color: color("gray-70"); margin: 0; }
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: units(2);
+    margin: units(3) 0;
+    padding: 0;
+    div { border-left: units(0.5) solid color("blue-60v"); padding-left: units(1.5); }
+    dt { font-size: size("sans", "3xs"); text-transform: uppercase; letter-spacing: 0.04em; color: color("gray-60"); }
+    dd { margin: units(0.5) 0 0; font-weight: font-weight("bold"); }
+  }
+  &__section { margin-bottom: units(4); h2 { font-size: size("sans", "lg"); border-bottom: 1px solid color("gray-10"); padding-bottom: units(1); } }
+  &__aside {
+    align-self: start;
+    @include at-media("desktop") { position: sticky; top: units(2); }
+  }
+  &__apply-card {
+    border: 1px solid color("gray-90");
+    border-radius: radius("md");
+    padding: units(3);
+    .usa-button { width: 100%; margin: 0 0 units(1); }
+    p { font-size: size("sans", "2xs"); color: color("gray-60"); }
+  }
+  &__skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: units(0.5); }
+}
+
+.hrflow-share {
+  margin-top: units(3);
+  ul { list-style: none; padding: 0; display: flex; gap: units(1); flex-wrap: wrap; }
+}
+
+.hrflow-related { margin-top: units(6); border-top: units(0.5) solid color("gray-90"); padding-top: units(3); }

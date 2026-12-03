@@ -1,0 +1,6 @@
+{% set link = paragraph.field_link.0 %}
+<div class="hrflow-cta">
+  <h2>{{ content.field_heading|render|striptags|trim }}</h2>
+  {{ content.field_text }}
+  {% if link %}<a class="usa-button usa-button--inverse" href="{{ link.url }}">{{ link.title }}</a>{% endif %}
+</div>

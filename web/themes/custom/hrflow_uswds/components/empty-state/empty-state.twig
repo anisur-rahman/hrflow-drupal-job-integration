@@ -1,0 +1,5 @@
+<div class="hrflow-empty" role="status">
+  <h2>{{ heading|default('No jobs match your search'|t) }}</h2>
+  <p>{{ body|default('Try removing a filter or searching for a broader keyword.'|t) }}</p>
+  {% if action_url %}<a class="usa-button usa-button--outline" href="{{ action_url }}">{{ action_label }}</a>{% endif %}
+</div>

@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Main menu as USWDS primary navigation with accessible accordion submenus.
+ */
+#}
+{% if items %}
+  <ul class="usa-nav__primary usa-accordion">
+    {% for item in items %}
+      {% set sub_id = menu_id ~ '-' ~ loop.index %}
+      <li class="usa-nav__primary-item">
+        {% if item.below %}
+          <button type="button" class="usa-accordion__button usa-nav__link{{ item.in_active_trail ? ' usa-current' }}" aria-expanded="false" aria-controls="{{ sub_id }}">
+            <span>{{ item.title }}</span>
+          </button>
+          <ul id="{{ sub_id }}" class="usa-nav__submenu" hidden>
+            <li class="usa-nav__submenu-item"><a href="{{ item.url }}">{{ 'All @title'|t({'@title': item.title|lower}) }}</a></li>
+            {% for child in item.below %}
+              <li class="usa-nav__submenu-item"><a href="{{ child.url }}"{{ child.in_active_trail ? ' aria-current="page"' }}>{{ child.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <a href="{{ item.url }}" class="usa-nav__link{{ item.in_active_trail ? ' usa-current' }}"{{ item.in_active_trail ? ' aria-current="page"' }}><span>{{ item.title }}</span></a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

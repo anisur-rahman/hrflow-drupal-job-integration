@@ -1,0 +1,7 @@
+<dl class="hrflow-job__facts">
+  {% for fact in facts %}
+    {% if fact.value %}
+      <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+    {% endif %}
+  {% endfor %}
+</dl>

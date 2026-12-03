@@ -1,0 +1,10 @@
+<div class="hrflow-location">
+  {% if locations is not empty %}
+    <ul class="usa-list usa-list--unstyled">
+      {% for location in locations %}<li>{{ location }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <p>{{ 'Location not specified'|t }}</p>
+  {% endif %}
+  {% if arrangement %}<span class="hrflow-tag{{ arrangement|lower == 'remote' ? ' hrflow-tag--remote' }}">{{ arrangement }}</span>{% endif %}
+</div>

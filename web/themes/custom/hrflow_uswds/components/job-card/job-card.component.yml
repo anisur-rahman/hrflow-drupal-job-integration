@@ -1,0 +1,22 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Job listing card
+status: stable
+description: Summary card for one job in listings.
+props:
+  type: object
+  required: [title, url]
+  properties:
+    title: { type: ['string', 'null'] }
+    url: { type: ['string', 'null'] }
+    organization: { type: ['string', 'null'] }
+    initials: { type: ['string', 'null'] }
+    location: { type: ['string', 'null'] }
+    arrangement: { type: ['string', 'null'] }
+    salary: { type: ['string', 'null'] }
+    employment: { type: ['string', 'null'] }
+    clearance: { type: ['string', 'null'] }
+    posted: { type: ['string', 'null'] }
+    closing: { type: ['string', 'null'] }
+    source: { type: ['string', 'null'] }
+    featured: { type: ['boolean', 'null'] }
+    heading_level: { type: integer, enum: [2, 3, 4] }

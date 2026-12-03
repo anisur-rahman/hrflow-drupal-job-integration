@@ -1,0 +1,7 @@
+services:
+  hrflow_job_saved.repository:
+    class: Drupal\hrflow_job_saved\SavedJobRepository
+    arguments: ['@database', '@datetime.time', '@cache_tags.invalidator']
+  hrflow_job_saved.lazy_builder:
+    class: Drupal\hrflow_job_saved\SaveButtonBuilder
+    arguments: ['@hrflow_job_saved.repository', '@current_user', '@csrf_token']

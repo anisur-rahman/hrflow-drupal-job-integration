@@ -1,0 +1,10 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Job details (key facts)
+status: stable
+description: Definition list of key job facts shown at the top of the job details page.
+props:
+  type: object
+  properties:
+    facts:
+      type: array
+      items: { type: object, properties: { label: { type: ['string', 'null'] }, value: { type: ['string', 'null'] } } }

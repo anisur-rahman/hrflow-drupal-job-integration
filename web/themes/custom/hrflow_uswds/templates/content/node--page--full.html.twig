@@ -1,0 +1,4 @@
+<article{{ attributes.addClass('hrflow-page', 'usa-prose', 'hrflow-prose') }}>
+  {% if node.field_summary.value %}<p class="usa-intro">{{ node.field_summary.value }}</p>{% endif %}
+  {{ content.field_sections }}
+</article>

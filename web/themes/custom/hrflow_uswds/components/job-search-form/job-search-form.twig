@@ -1,0 +1,16 @@
+<form class="hrflow-hero-search" action="{{ action|default('/careers/jobs') }}" method="get" role="search" aria-label="{{ 'Search jobs'|t }}">
+  <div>
+    <label class="usa-label" for="hrflow-hero-keywords">{{ 'Job title, keyword or skill'|t }}</label>
+    <input class="usa-input" id="hrflow-hero-keywords" name="keywords" type="search" value="{{ keywords }}" autocomplete="off" data-hrflow-autocomplete="true">
+  </div>
+  <div>
+    <label class="usa-label" for="hrflow-hero-state">{{ 'Location'|t }}</label>
+    <select class="usa-select" id="hrflow-hero-state" name="state[]">
+      <option value="">{{ '- Any location -'|t }}</option>
+      {% for option in locations %}
+        <option value="{{ option.value }}">{{ option.label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="usa-button usa-button--big" type="submit">{{ 'Search jobs'|t }}</button>
+</form>

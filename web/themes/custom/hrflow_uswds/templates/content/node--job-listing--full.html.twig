@@ -1,0 +1,78 @@
+{#
+/**
+ * @file
+ * Job details page. Body text was sanitized on import and is rendered
+ * through the restricted "job_restricted_html" text format.
+ */
+#}
+<article{{ attributes.addClass('hrflow-job') }}>
+  <header class="hrflow-job__header">
+    {{ include('hrflow_uswds:job-status', { status: job.status }, with_context = false) }}
+    {% if job.featured %}<span class="hrflow-tag hrflow-tag--featured">{{ 'Featured'|t }}</span>{% endif %}
+    <h1 class="hrflow-job__title">{{ label }}</h1>
+    <p class="hrflow-job__org">{{ job.organization }}{% if job.department %} · {{ job.department }}{% endif %}</p>
+  </header>
+
+  {% if not job_active %}
+    {% embed 'hrflow_uswds:alert' with { type: 'warning', heading: 'This job is no longer accepting applications'|t } only %}
+      {% block body %}{{ 'It is shown for reference only.'|t }} <a href="{{ path('view.hrflow_job_listings.page_all') }}">{{ 'Search open jobs'|t }}</a>.{% endblock %}
+    {% endembed %}
+  {% endif %}
+
+  {{ include('hrflow_uswds:job-details', { facts: facts }, with_context = false) }}
+
+  <div class="hrflow-job__layout">
+    <div class="hrflow-job__content">
+      {% if content.body|render|striptags|trim %}
+        <section class="hrflow-job__section"><h2>{{ 'Job overview'|t }}</h2>{{ content.body }}</section>
+      {% endif %}
+      {% if content.field_responsibilities|render|striptags|trim %}
+        <section class="hrflow-job__section"><h2>{{ 'Responsibilities'|t }}</h2>{{ content.field_responsibilities|without('#label_display') }}</section>
+      {% endif %}
+      {% if content.field_required_qualifications|render|striptags|trim or content.field_preferred_qualifications|render|striptags|trim or job.education %}
+        <section class="hrflow-job__section">
+          <h2>{{ 'Qualifications'|t }}</h2>
+          {% if content.field_required_qualifications|render|striptags|trim %}<h3>{{ 'Required'|t }}</h3>{{ content.field_required_qualifications }}{% endif %}
+          {% if content.field_preferred_qualifications|render|striptags|trim %}<h3>{{ 'Preferred'|t }}</h3>{{ content.field_preferred_qualifications }}{% endif %}
+          {% if job.education %}<h3>{{ 'Education'|t }}</h3><p>{{ job.education }}</p>{% endif %}
+        </section>
+      {% endif %}
+      {% if job.skills %}
+        <section class="hrflow-job__section">
+          <h2>{{ 'Required technical skills'|t }}</h2>
+          <ul class="hrflow-job__skills">{% for skill in job.skills %}<li class="hrflow-tag">{{ skill }}</li>{% endfor %}</ul>
+        </section>
+      {% endif %}
+      <section class="hrflow-job__section">
+        <h2>{{ 'Location'|t }}</h2>
+        {{ include('hrflow_uswds:location-info', { locations: job.locations, arrangement: job.arrangement }, with_context = false) }}
+      </section>
+    </div>
+
+    <aside class="hrflow-job__aside" aria-label="{{ 'Apply and share'|t }}">
+      <div class="hrflow-job__apply-card">
+        {{ include('hrflow_uswds:salary-range', { text: job.salary, emphasis: true }, with_context = false) }}
+        {% if job_active and job.apply_url %}
+          <a class="usa-button usa-button--big" href="{{ job.apply_url }}" target="_blank" rel="noopener noreferrer nofollow" data-hrflow-apply>
+            {{ 'Apply now'|t }}<span class="usa-sr-only"> {{ 'on @host (opens in a new tab)'|t({'@host': job.apply_host}) }}</span>
+          </a>
+          <p>{{ 'You will complete your application on @host. HRFlow does not collect applications.'|t({'@host': job.apply_host}) }}</p>
+        {% endif %}
+        {{ content.hrflow_save_job }}
+        <p>{{ 'Job reference: @ref · Source: @source'|t({'@ref': job.external_id, '@source': job.source}) }}</p>
+      </div>
+      <div class="hrflow-share">
+        <h2 class="font-sans-sm">{{ 'Share this job'|t }}</h2>
+        <ul>
+          <li><a class="usa-button usa-button--outline usa-button--small" href="{{ share.email }}">{{ 'Email'|t }}</a></li>
+          <li><a class="usa-button usa-button--outline usa-button--small" href="{{ share.linkedin }}" target="_blank" rel="noopener noreferrer">{{ 'LinkedIn'|t }}<span class="usa-sr-only"> {{ '(opens in a new tab)'|t }}</span></a></li>
+          <li><button type="button" class="usa-button usa-button--outline usa-button--small" data-hrflow-copy="{{ share.url }}">{{ 'Copy link'|t }}</button></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  {% embed 'hrflow_uswds:related-jobs' with { related: related_jobs } only %}
+    {% block content %}{{ related }}{% endblock %}
+  {% endembed %}
+</article>

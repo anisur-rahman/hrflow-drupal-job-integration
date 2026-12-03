@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * FAQ item as a USWDS accordion (button with aria-expanded / aria-controls).
+ */
+#}
+{% set panel_id = 'faq-' ~ paragraph.id() %}
+<div class="usa-accordion usa-accordion--bordered hrflow-faq">
+  <h2 class="usa-accordion__heading">
+    <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="{{ panel_id }}">{{ content.field_heading|render|striptags|trim }}</button>
+  </h2>
+  <div id="{{ panel_id }}" class="usa-accordion__content usa-prose" hidden>{{ content.field_text }}</div>
+</div>

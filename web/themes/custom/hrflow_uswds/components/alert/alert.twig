@@ -1,0 +1,7 @@
+{% set role = type == 'error' ? 'alert' : 'status' %}
+<div class="usa-alert usa-alert--{{ type|default('info') }}{{ slim ? ' usa-alert--slim' }}" role="{{ role }}">
+  <div class="usa-alert__body">
+    {% if heading %}<h2 class="usa-alert__heading">{{ heading }}</h2>{% endif %}
+    <div class="usa-alert__text">{% block body %}{{ body }}{% endblock %}</div>
+  </div>
+</div>
