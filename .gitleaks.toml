@@ -1,0 +1,19 @@
+# gitleaks configuration: default rules plus a narrow allowlist for the
+# documented, local-only credentials of the bundled mock recruitment API
+# (mock-api/app.py defaults). They grant access to nothing real.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Mock API and DDEV development-only values"
+regexTarget = "match"
+regexes = [
+  '''dev-admin-key''',
+  '''dev-mock-api-key''',
+  '''dev-client-secret''',
+  '''dev-basic-password''',
+  '''dev-sftp-password''',
+  '''mock-secret-key''',
+  '''SolrRocks''',
+  '''demo-(jobseeker|editor|hrmanager|operator|integrationadmin|auditor)''',
+]
