@@ -271,6 +271,7 @@ Or simply run `ddev launch`.
 | `auditor` | `demo-auditor` | read-only dashboard, history, errors, reports |
 
 A one-time admin link is always available with `ddev drush uli`.
+All local URLs, logins and service credentials in one place: **[docs/local-access.md](docs/local-access.md)**.
 
 ### Step 6 — Try the integration
 ```bash
@@ -409,7 +410,7 @@ See [docs/aws-deployment.md](docs/aws-deployment.md) and [docs/backup-rollback.m
 
 | Getting started | Integration | Front end and search | Operations |
 | --- | --- | --- | --- |
-| [Installation](docs/installation.md) | [Architecture](docs/architecture.md) | [Views configuration](docs/views-configuration.md) | [Synchronization](docs/synchronization.md) |
+| [Installation](docs/installation.md) · [Local access](docs/local-access.md) | [Architecture](docs/architecture.md) | [Views configuration](docs/views-configuration.md) | [Synchronization](docs/synchronization.md) |
 | [Development guide](docs/development-guide.md) | [API integration](docs/api-integration.md) | [Search API and Solr](docs/search-api-solr.md) | [Queue processing](docs/queue-processing.md) |
 | [Troubleshooting](docs/troubleshooting.md) | [Provider adapters](docs/provider-adapters.md) | [USWDS theme](docs/uswds-theme.md) | [Cron configuration](docs/cron-configuration.md) |
 | [Screenshots](docs/screenshots.md) | [JSON field mapping](docs/json-field-mapping.md) | [Accessibility](docs/accessibility.md) | [Security](docs/security.md) |

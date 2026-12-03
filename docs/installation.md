@@ -36,6 +36,8 @@ Verified on 2026-12-03: a fresh run completes in about 75 seconds and imports 11
 | https://hrflow-career-connect.ddev.site:8943 | Solr admin (solr / SolrRocks, local only) |
 
 ## Demo accounts (local only)
+See also [local-access.md](local-access.md) for every URL and credential.
+
 Created by `drush hrflow:site:seed --users`, which refuses to run unless `HRFLOW_ENV=local`.
 
 | User | Password | Role |
