@@ -52,5 +52,6 @@ jobs:
           skip-dirs: web/core,vendor,node_modules,tests/playwright/node_modules
       - uses: github/codeql-action/upload-sarif@v3
         if: always()
+        continue-on-error: true  # requires GitHub Advanced Security on private repositories
         with:
           sarif_file: trivy-fs.sarif

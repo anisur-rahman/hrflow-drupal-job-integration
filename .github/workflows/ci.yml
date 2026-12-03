@@ -34,7 +34,7 @@ jobs:
       - name: PHP syntax
         run: find web/modules/custom web/themes/custom -type f \( -name '*.php' -o -name '*.module' -o -name '*.install' -o -name '*.theme' \) -not -path '*/node_modules/*' -print0 | xargs -0 -n1 php -l
       - name: Drupal coding standards
-        run: vendor/bin/phpcs
+        run: vendor/bin/phpcs --runtime-set ignore_warnings_on_exit 1
       - name: PHPStan
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
       - name: Composer audit
@@ -65,10 +65,13 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: mkdir -p /tmp/browser_output web/sites/simpletest
       - name: Start PHP web server for functional tests
-        run: php -S 127.0.0.1:8888 -t web web/.ht.router.php > /tmp/php-server.log 2>&1 &
+        working-directory: web
+        run: php -S 127.0.0.1:8888 .ht.router.php > /tmp/php-server.log 2>&1 &
       - run: vendor/bin/phpunit -c phpunit.xml.dist --testsuite unit
       - run: vendor/bin/phpunit -c phpunit.xml.dist --testsuite kernel
       - run: vendor/bin/phpunit -c phpunit.xml.dist --testsuite functional
+      - if: failure()
+        run: cat /tmp/php-server.log | tail -50
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

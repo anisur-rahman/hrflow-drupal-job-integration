@@ -38,5 +38,6 @@ jobs:
           output: trivy-${{ matrix.target }}.sarif
       - uses: github/codeql-action/upload-sarif@v3
         if: always()
+        continue-on-error: true  # requires GitHub Advanced Security on private repositories
         with:
           sarif_file: trivy-${{ matrix.target }}.sarif
