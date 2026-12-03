@@ -1,0 +1,353 @@
+{
+  "requisitionList": {
+    "totalCount": 12,
+    "requisition": [
+      {
+        "contestNumber": "TAL-202600000",
+        "title": "Frontend Accessibility Engineer",
+        "organization": {
+          "name": "Federal Commerce Data Office",
+          "number": "ORG0"
+        },
+        "jobField": {
+          "name": "Information Technology"
+        },
+        "department": "Artificial Intelligence",
+        "primaryLocation": "US-NY-New York",
+        "otherLocations": [
+          "US-TX-Austin"
+        ],
+        "jobSchedule": "Temporary",
+        "workplace": "Remote",
+        "minSalary": "161,000.00",
+        "maxSalary": "185,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-10-23T09:00:00-05:00",
+        "unpostingDate": "2027-01-27T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>Federal Commerce Data Office is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>JavaScript</li><li>USWDS</li><li>WCAG</li></ul>",
+        "clearance": "Public Trust",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600000",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600001",
+        "title": "Python Full Stack Developer",
+        "organization": {
+          "name": "National Energy Research Administration",
+          "number": "ORG1"
+        },
+        "jobField": {
+          "name": "Information Technology"
+        },
+        "department": "Information Technology",
+        "primaryLocation": "US-VA-Arlington",
+        "otherLocations": [],
+        "jobSchedule": "Temporary",
+        "workplace": "Hybrid",
+        "minSalary": "73,000.00",
+        "maxSalary": "95,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-11-04T09:00:00-05:00",
+        "unpostingDate": "2026-12-26T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>National Energy Research Administration is hiring a <strong>Python Full Stack Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>Python</li><li>React</li><li>PostgreSQL</li></ul>",
+        "clearance": "None",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600001",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600002",
+        "title": "Generative AI Platform Engineer",
+        "organization": {
+          "name": "National Energy Research Administration",
+          "number": "ORG2"
+        },
+        "jobField": {
+          "name": "AI and Machine Learning"
+        },
+        "department": "Information Technology",
+        "primaryLocation": "US-DC-Washington",
+        "otherLocations": [],
+        "jobSchedule": "Part-time",
+        "workplace": "Hybrid",
+        "minSalary": "126,000.00",
+        "maxSalary": "144,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-11-20T09:00:00-05:00",
+        "unpostingDate": "2027-03-05T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>National Energy Research Administration is hiring a <strong>Generative AI Platform Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>Python</li><li>LLM</li><li>Kubernetes</li></ul>",
+        "clearance": "Top Secret",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600002",
+        "status": "Unposted"
+      },
+      {
+        "contestNumber": "TAL-202600003",
+        "title": "Human Resources Specialist",
+        "organization": {
+          "name": "Enterprise Technology Group",
+          "number": "ORG3"
+        },
+        "jobField": {
+          "name": "Human Resources"
+        },
+        "department": "Engineering",
+        "primaryLocation": "US-WA-Seattle",
+        "otherLocations": [],
+        "jobSchedule": "Temporary",
+        "workplace": "Remote",
+        "minSalary": "92,000.00",
+        "maxSalary": "117,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-11-30T09:00:00-05:00",
+        "unpostingDate": "2027-02-08T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>Enterprise Technology Group is hiring a <strong>Human Resources Specialist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>HRIS</li><li>Recruitment</li></ul>",
+        "clearance": "Secret",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600003",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600004",
+        "title": "Drupal Site Builder",
+        "organization": {
+          "name": "Office of Digital Citizen Services",
+          "number": "ORG0"
+        },
+        "jobField": {
+          "name": "Drupal"
+        },
+        "department": "Digital Services",
+        "primaryLocation": "US-CO-Denver",
+        "otherLocations": [],
+        "jobSchedule": "Part-time",
+        "workplace": "Remote",
+        "minSalary": "250,000.00",
+        "maxSalary": "120,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-11-04T09:00:00-05:00",
+        "unpostingDate": "2027-02-21T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>Office of Digital Citizen Services is hiring a <strong>Drupal Site Builder</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>Drupal</li><li>Views</li><li>Accessibility</li></ul>",
+        "clearance": "Top Secret",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600004",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600005",
+        "title": "Cloud Security Engineer",
+        "organization": {
+          "name": "Federal Cyber Defense Agency",
+          "number": "ORG1"
+        },
+        "jobField": {
+          "name": "Cybersecurity"
+        },
+        "department": "Cybersecurity",
+        "primaryLocation": "US-TX-Austin",
+        "otherLocations": [],
+        "jobSchedule": "Temporary",
+        "workplace": "Remote",
+        "minSalary": "83,000.00",
+        "maxSalary": "111,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-11-14T09:00:00-05:00",
+        "unpostingDate": "2026-12-25T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>Federal Cyber Defense Agency is hiring a <strong>Cloud Security Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>AWS</li><li>Zero Trust</li><li>Terraform</li></ul>",
+        "clearance": "None",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600005",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600006",
+        "title": "Machine Learning Data Scientist",
+        "organization": {
+          "name": "Enterprise Technology Group",
+          "number": "ORG2"
+        },
+        "jobField": {
+          "name": "AI and Machine Learning"
+        },
+        "department": "Engineering",
+        "primaryLocation": "US-MD-Bethesda",
+        "otherLocations": [
+          "US-TX-Austin",
+          "US-DC-Washington"
+        ],
+        "jobSchedule": "Full-time Regular",
+        "workplace": "Onsite",
+        "minSalary": "143,000.00",
+        "maxSalary": "171,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "not-a-date",
+        "unpostingDate": "2027-03-29T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>Enterprise Technology Group is hiring a <strong>Machine Learning Data Scientist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>Python</li><li>TensorFlow</li><li>SQL</li></ul>",
+        "clearance": "Public Trust",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600006",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600007",
+        "title": "Generative AI Platform Engineer",
+        "organization": {
+          "name": "Enterprise Technology Group",
+          "number": "ORG3"
+        },
+        "jobField": {
+          "name": "AI and Machine Learning"
+        },
+        "department": "Engineering",
+        "primaryLocation": "US-DC-Washington",
+        "otherLocations": [],
+        "jobSchedule": "Part-time",
+        "workplace": "Hybrid",
+        "minSalary": "100,000.00",
+        "maxSalary": "158,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-10-20T09:00:00-05:00",
+        "unpostingDate": "2027-03-18T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>Enterprise Technology Group is hiring a <strong>Generative AI Platform Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>Python</li><li>LLM</li><li>Kubernetes</li></ul>",
+        "clearance": "TS/SCI",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600007",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600008",
+        "title": "AI Machine Learning Engineer",
+        "organization": {
+          "name": "National Energy Research Administration",
+          "number": "ORG0"
+        },
+        "jobField": {
+          "name": "AI and Machine Learning"
+        },
+        "department": "Information Technology",
+        "primaryLocation": "US-NC-Raleigh",
+        "otherLocations": [],
+        "jobSchedule": "Part-time",
+        "workplace": "Hybrid",
+        "minSalary": "115,000.00",
+        "maxSalary": "168,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-11-07T09:00:00-05:00",
+        "unpostingDate": "2027-01-10T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>National Energy Research Administration is hiring a <strong>AI Machine Learning Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>Python</li><li>PyTorch</li><li>MLOps</li><li>AWS</li></ul>",
+        "clearance": "Secret",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600008",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600009",
+        "title": "Drupal Solutions Architect",
+        "organization": {
+          "name": "Office of Digital Citizen Services",
+          "number": "ORG1"
+        },
+        "jobField": {
+          "name": "Drupal"
+        },
+        "department": "Digital Services",
+        "primaryLocation": "US-DC-Washington",
+        "otherLocations": [
+          "US-NC-Raleigh"
+        ],
+        "jobSchedule": "Full-time Regular",
+        "workplace": "Onsite",
+        "minSalary": "110,000.00",
+        "maxSalary": "154,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-11-27T09:00:00-05:00",
+        "unpostingDate": "2026-12-28T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>Office of Digital Citizen Services is hiring a <strong>Drupal Solutions Architect</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>Drupal</li><li>PHP</li><li>Solr</li><li>AWS</li><li>Kubernetes</li></ul>",
+        "clearance": "Public Trust",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600009",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600010",
+        "title": "Human Resources Specialist",
+        "organization": {
+          "name": "Department of Veterans Benefits Administration",
+          "number": "ORG2"
+        },
+        "jobField": {
+          "name": "Human Resources"
+        },
+        "department": "Engineering",
+        "primaryLocation": "US-NC-Raleigh",
+        "otherLocations": [],
+        "jobSchedule": "Full-time Regular",
+        "workplace": "Onsite",
+        "minSalary": "162,000.00",
+        "maxSalary": "194,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-10-27T09:00:00-05:00",
+        "unpostingDate": "2027-02-27T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>Department of Veterans Benefits Administration is hiring a <strong>Human Resources Specialist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>HRIS</li><li>Recruitment</li></ul>",
+        "clearance": "TS/SCI",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600010",
+        "status": "Posted"
+      },
+      {
+        "contestNumber": "TAL-202600011",
+        "title": "Machine Learning Data Scientist",
+        "organization": {
+          "name": "National Weather Analytics Service",
+          "number": "ORG3"
+        },
+        "jobField": {
+          "name": "AI and Machine Learning"
+        },
+        "department": "Data Science",
+        "primaryLocation": "US-NC-Raleigh",
+        "otherLocations": [
+          "US-DC-Washington",
+          "US-CO-Denver"
+        ],
+        "jobSchedule": "Full-time Regular",
+        "workplace": "Remote",
+        "minSalary": "126,000.00",
+        "maxSalary": "154,000.00",
+        "currency": "USD",
+        "salaryBasis": "Yearly",
+        "openDate": "2026-10-23T09:00:00-05:00",
+        "unpostingDate": "2027-03-04T23:59:00-05:00",
+        "timeZone": "America/New_York",
+        "description": "<p>National Weather Analytics Service is hiring a <strong>Machine Learning Data Scientist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "qualifications": "<ul><li>Python</li><li>TensorFlow</li><li>SQL</li></ul>",
+        "clearance": "Top Secret",
+        "url": "https://taleo.example.net/careersection/jobdetail.ftl?job=TAL-202600011",
+        "status": "Posted"
+      }
+    ]
+  }
+}

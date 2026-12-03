@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Experience Levels
+vid: experience_levels
+description: Career level such as entry, mid or senior.
+weight: 0
+new_revision: false

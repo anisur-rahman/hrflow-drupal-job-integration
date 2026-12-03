@@ -9,9 +9,14 @@ web/themes/contrib/
 web/profiles/contrib/
 web/libraries/
 web/sites/*/files/
-web/sites/default/settings.php
 web/sites/default/settings.ddev.php
 web/sites/*/settings.local.php
 private/
 .env
 __pycache__/
+/.editorconfig
+/.gitattributesweb/sites/*/settings.ddev.redis.php
+node_modules/
+tests/playwright/test-results/
+tests/playwright/playwright-report/
+.phpunit.cache/

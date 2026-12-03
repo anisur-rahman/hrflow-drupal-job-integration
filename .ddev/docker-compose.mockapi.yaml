@@ -1,0 +1,26 @@
+# HRFlow mock recruitment API (FastAPI) as a DDEV service.
+# Reachable from the web container at http://mockapi:8000 and from the host at
+# https://hrflow-career-connect.ddev.site:8444 (Swagger UI at /docs).
+services:
+  mockapi:
+    container_name: ddev-${DDEV_SITENAME}-mockapi
+    build:
+      context: ../mock-api
+    image: hrflow-mockapi:dev
+    restart: "no"
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    environment:
+      - VIRTUAL_HOST=$DDEV_HOSTNAME
+      - HTTP_EXPOSE=8001:8000
+      - HTTPS_EXPOSE=8444:8000
+      - MOCK_DATA_DIR=/data
+      - MOCK_RATE_LIMIT_PER_MINUTE=600
+    volumes:
+      - ../data:/data:ro
+      # Live source for local development (the image also contains a copy).
+      - ../mock-api/app.py:/app/app.py:ro
+      - ".:/mnt/ddev_config"
+    expose:
+      - "8000"

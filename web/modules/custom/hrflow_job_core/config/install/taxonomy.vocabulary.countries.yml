@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Countries
+vid: countries
+description: Countries in which jobs are located.
+weight: 0
+new_revision: false

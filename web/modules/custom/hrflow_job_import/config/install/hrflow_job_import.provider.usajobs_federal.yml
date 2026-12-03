@@ -1,0 +1,33 @@
+langcode: en
+status: true
+dependencies: {  }
+id: usajobs_federal
+label: "USAJOBS (federal feed)"
+plugin: usajobs
+description: "Simulated USAJOBS-style federal feed served by the local mock API."
+base_url: "http://mockapi:8000"
+endpoint: "/api/jobs/usajobs"
+file_location: ""
+auth:
+  method: "api_key"
+  header_name: "X-API-Key"
+  credential_ref: "env:HRFLOW_USAJOBS_API_KEY"
+  client_id_ref: ""
+  client_secret_ref: ""
+  token_url: ""
+  scope: ""
+  username: ""
+  host_key_fingerprint: ""
+timeout: 30
+rate_limit: 120
+pagination:
+  page_size: 10
+  max_pages: 100
+sync_interval: 15
+import_mode: full
+timezone: America/New_York
+grace_period_hours: 24
+contract_verified: false
+allowed_apply_domains: {  }
+field_mapping: {  }
+weight: 0

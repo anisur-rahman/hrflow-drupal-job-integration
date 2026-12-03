@@ -1,0 +1,325 @@
+{
+  "@odata.context": "https://graph.microsoft.example.com/v1.0/$metadata#sites('hr')/lists('openings')/items",
+  "value": [
+    {
+      "@odata.etag": "\"00000001-0000-0000-0000-sharepoint00,3\"",
+      "id": "1",
+      "createdDateTime": "2026-11-16T14:00:00Z",
+      "lastModifiedDateTime": "2026-11-16T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/1_.000",
+      "fields": {
+        "Title": "Generative AI Platform Engineer",
+        "JobCode": "SP-100",
+        "Agency": "National Energy Research Administration",
+        "Department": "Information Technology",
+        "Category": "AI and Machine Learning",
+        "Location": "Arlington, VA",
+        "EmploymentType": "Full-time",
+        "Remote": false,
+        "Hybrid": true,
+        "SalaryMin": 91000,
+        "SalaryMax": 138000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-11-16T05:00:00Z",
+        "ExpiryDate": "2027-01-07T05:00:00Z",
+        "Clearance": "None",
+        "Skills": "Python; LLM; Kubernetes",
+        "Body": "<p>National Energy Research Administration is hiring a <strong>Generative AI Platform Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-100",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    },
+    {
+      "@odata.etag": "\"00000002-0000-0000-0000-sharepoint00,4\"",
+      "id": "2",
+      "createdDateTime": "2026-10-30T14:00:00Z",
+      "lastModifiedDateTime": "2026-10-30T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/2_.000",
+      "fields": {
+        "Title": "Site Reliability Engineer",
+        "JobCode": "SP-101",
+        "Agency": "National Weather Analytics Service",
+        "Department": "Data Science",
+        "Category": "DevOps",
+        "Location": "Raleigh, NC",
+        "EmploymentType": "Part-time",
+        "Remote": false,
+        "Hybrid": false,
+        "SalaryMin": 129000,
+        "SalaryMax": 144000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-10-30T05:00:00Z",
+        "ExpiryDate": "2026-12-28T05:00:00Z",
+        "Clearance": "Public Trust",
+        "Skills": "Kubernetes; Prometheus; Go",
+        "Body": "<p>National Weather Analytics Service is hiring a <strong>Site Reliability Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-101",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    },
+    {
+      "@odata.etag": "\"00000003-0000-0000-0000-sharepoint00,5\"",
+      "id": "3",
+      "createdDateTime": "2026-11-18T14:00:00Z",
+      "lastModifiedDateTime": "2026-11-18T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/3_.000",
+      "fields": {
+        "Title": "Senior Software Engineer",
+        "JobCode": "SP-102",
+        "Agency": "Federal Commerce Data Office",
+        "Department": "Artificial Intelligence",
+        "Category": "Information Technology",
+        "Location": "Bethesda, MD",
+        "EmploymentType": "Part-time",
+        "Remote": false,
+        "Hybrid": true,
+        "SalaryMin": 108000,
+        "SalaryMax": 140000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-11-18T05:00:00Z",
+        "ExpiryDate": "2027-02-01T05:00:00Z",
+        "Clearance": "Secret",
+        "Skills": "Java; Spring; PostgreSQL",
+        "Body": "<p>Federal Commerce Data Office is hiring a <strong>Senior Software Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-102",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    },
+    {
+      "@odata.etag": "\"00000004-0000-0000-0000-sharepoint00,6\"",
+      "id": "4",
+      "createdDateTime": "2026-11-11T14:00:00Z",
+      "lastModifiedDateTime": "2026-11-11T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/4_.000",
+      "fields": {
+        "Title": "Drupal Site Builder",
+        "JobCode": "SP-103",
+        "Agency": "Office of Digital Citizen Services",
+        "Department": "Digital Services",
+        "Category": "Drupal",
+        "Location": "Bethesda, MD",
+        "EmploymentType": "Full-time",
+        "Remote": false,
+        "Hybrid": false,
+        "SalaryMin": 113000,
+        "SalaryMax": 172000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-11-11T05:00:00Z",
+        "ExpiryDate": "2027-03-26T05:00:00Z",
+        "Clearance": "None",
+        "Skills": "Drupal; Views; Accessibility",
+        "Body": "<p>Office of Digital Citizen Services is hiring a <strong>Drupal Site Builder</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-103",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    },
+    {
+      "@odata.etag": "\"00000005-0000-0000-0000-sharepoint00,7\"",
+      "id": "5",
+      "createdDateTime": "2026-11-25T14:00:00Z",
+      "lastModifiedDateTime": "2026-11-25T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/5_.000",
+      "fields": {
+        "Title": "Program Manager, Digital Modernization",
+        "JobCode": "SP-104",
+        "Agency": "Federal Cyber Defense Agency",
+        "Department": "Cybersecurity",
+        "Category": "Program Management",
+        "Location": "Newark, NJ",
+        "EmploymentType": "Part-time",
+        "Remote": false,
+        "Hybrid": false,
+        "SalaryMin": 162000,
+        "SalaryMax": 194000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-11-25T05:00:00Z",
+        "ExpiryDate": "2027-02-16T05:00:00Z",
+        "Clearance": "Secret",
+        "Skills": "Agile; PMP",
+        "Body": "<p>Federal Cyber Defense Agency is hiring a <strong>Program Manager, Digital Modernization</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-104",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Cancelled"
+      }
+    },
+    {
+      "@odata.etag": "\"00000006-0000-0000-0000-sharepoint00,8\"",
+      "id": "6",
+      "createdDateTime": "2026-11-20T14:00:00Z",
+      "lastModifiedDateTime": "2026-11-20T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/6_.000",
+      "fields": {
+        "Title": "Financial Analyst",
+        "JobCode": "SP-105",
+        "Agency": "National Energy Research Administration",
+        "Department": "Information Technology",
+        "Category": "Finance",
+        "Location": "Austin, TX",
+        "EmploymentType": "Part-time",
+        "Remote": false,
+        "Hybrid": true,
+        "SalaryMin": 87000,
+        "SalaryMax": 111000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-11-20T05:00:00Z",
+        "ExpiryDate": "2027-01-31T05:00:00Z",
+        "Clearance": "Public Trust",
+        "Skills": "Excel; Budget Formulation",
+        "Body": "<p>National Energy Research Administration is hiring a <strong>Financial Analyst</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-105",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    },
+    {
+      "@odata.etag": "\"00000007-0000-0000-0000-sharepoint00,9\"",
+      "id": "7",
+      "createdDateTime": "2026-11-26T14:00:00Z",
+      "lastModifiedDateTime": "2026-11-26T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/7_.000",
+      "fields": {
+        "Title": "Junior Web Developer",
+        "JobCode": "SP-106",
+        "Agency": "Office of Digital Citizen Services",
+        "Department": "Digital Services",
+        "Category": "Information Technology",
+        "Location": "Arlington, VA",
+        "EmploymentType": "Full-time",
+        "Remote": false,
+        "Hybrid": true,
+        "SalaryMin": 77000,
+        "SalaryMax": 122000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-11-26T05:00:00Z",
+        "ExpiryDate": "2027-03-25T05:00:00Z",
+        "Clearance": "TS/SCI",
+        "Skills": "HTML; CSS; JavaScript",
+        "Body": "<p>Office of Digital Citizen Services is hiring a <strong>Junior Web Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-106",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    },
+    {
+      "@odata.etag": "\"00000008-0000-0000-0000-sharepoint00,10\"",
+      "id": "8",
+      "createdDateTime": "2026-10-27T14:00:00Z",
+      "lastModifiedDateTime": "2026-10-27T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/8_.000",
+      "fields": {
+        "Title": "Senior Software Engineer",
+        "JobCode": "SP-107",
+        "Agency": "National Weather Analytics Service",
+        "Department": "Data Science",
+        "Category": "Information Technology",
+        "Location": "Washington, DC",
+        "EmploymentType": "Full-time",
+        "Remote": false,
+        "Hybrid": true,
+        "SalaryMin": 142000,
+        "SalaryMax": 159000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-10-27T05:00:00Z",
+        "ExpiryDate": "2027-03-05T05:00:00Z",
+        "Clearance": "TS/SCI",
+        "Skills": "Java; Spring; PostgreSQL",
+        "Body": "<p>National Weather Analytics Service is hiring a <strong>Senior Software Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-107",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    },
+    {
+      "@odata.etag": "\"00000009-0000-0000-0000-sharepoint00,11\"",
+      "id": "9",
+      "createdDateTime": "2026-10-24T14:00:00Z",
+      "lastModifiedDateTime": "2026-10-24T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/9_.000",
+      "fields": {
+        "Title": "AI Machine Learning Engineer",
+        "JobCode": "SP-108",
+        "Agency": "Office of Digital Citizen Services",
+        "Department": "Digital Services",
+        "Category": "AI and Machine Learning",
+        "Location": "Raleigh, NC",
+        "EmploymentType": "Full-time",
+        "Remote": false,
+        "Hybrid": false,
+        "SalaryMin": 97000,
+        "SalaryMax": 126000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-10-24T05:00:00Z",
+        "ExpiryDate": "2026-12-12T05:00:00Z",
+        "Clearance": "None",
+        "Skills": "Python; PyTorch; MLOps; AWS",
+        "Body": "<p>Office of Digital Citizen Services is hiring a <strong>AI Machine Learning Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-108",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    },
+    {
+      "@odata.etag": "\"0000000a-0000-0000-0000-sharepoint00,12\"",
+      "id": "10",
+      "createdDateTime": "2026-11-27T14:00:00Z",
+      "lastModifiedDateTime": "2026-11-27T16:30:00Z",
+      "webUrl": "https://contoso.sharepoint.example.com/sites/hr/Lists/Openings/10_.000",
+      "fields": {
+        "Title": "Python Full Stack Developer",
+        "JobCode": "SP-109",
+        "Agency": "Federal Commerce Data Office",
+        "Department": "Artificial Intelligence",
+        "Category": "Information Technology",
+        "Location": "Raleigh, NC",
+        "EmploymentType": "Full-time",
+        "Remote": false,
+        "Hybrid": true,
+        "SalaryMin": 85000,
+        "SalaryMax": 138000,
+        "SalaryPeriod": "Annual",
+        "Currency": "USD",
+        "PostingDate": "2026-11-27T05:00:00Z",
+        "ExpiryDate": "2026-12-28T05:00:00Z",
+        "Clearance": "None",
+        "Skills": "Python; React; PostgreSQL",
+        "Body": "<p>Federal Commerce Data Office is hiring a <strong>Python Full Stack Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+        "ApplyLink": {
+          "Url": "https://apply.contoso.example.com/openings/SP-109",
+          "Description": "Apply on the agency site"
+        },
+        "Status": "Open"
+      }
+    }
+  ]
+}

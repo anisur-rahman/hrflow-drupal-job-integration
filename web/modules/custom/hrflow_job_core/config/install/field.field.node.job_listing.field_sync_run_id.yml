@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_sync_run_id
+  - node.type.job_listing
+id: node.job_listing.field_sync_run_id
+field_name: field_sync_run_id
+entity_type: node
+bundle: job_listing
+label: Synchronization run ID
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

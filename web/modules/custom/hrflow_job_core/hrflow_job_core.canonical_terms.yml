@@ -1,0 +1,351 @@
+# Canonical taxonomy terms and the provider spellings that resolve to them.
+# Keys are stored in field_canonical_key; labels become term names.
+# Values are compared after normalization (case, whitespace, - _ . separators).
+
+job_sources:
+  usajobs:
+    label: "USAJOBS"
+    synonyms: ["usa jobs"]
+  workday:
+    label: "Workday"
+  greenhouse:
+    label: "Greenhouse"
+  lever:
+    label: "Lever"
+  taleo:
+    label: "Oracle Taleo"
+    synonyms: ["taleo"]
+  internal_hr:
+    label: "Internal HR"
+    synonyms: ["internal", "internal hr system"]
+  sftp_agency:
+    label: "Agency SFTP feed"
+    synonyms: ["sftp", "sftp json"]
+  s3_export:
+    label: "AWS S3 export"
+    synonyms: ["s3", "s3 json"]
+  legacy_csv:
+    label: "Legacy recruitment system"
+    synonyms: ["csv", "legacy"]
+  sharepoint:
+    label: "SharePoint Online"
+    synonyms: ["sharepoint", "microsoft graph"]
+  manual_upload:
+    label: "Manual upload"
+    synonyms: ["upload"]
+employment_types:
+  full_time:
+    label: "Full Time"
+    synonyms: ["full-time", "fulltime", "full_time", "ft", "full time regular", "full-time regular", "permanent", "regular"]
+  part_time:
+    label: "Part Time"
+    synonyms: ["part-time", "parttime", "pt", "part time regular"]
+  contract:
+    label: "Contract"
+    synonyms: ["contractor", "contract role", "fixed-term", "fixed term"]
+  contract_to_hire:
+    label: "Contract to Hire"
+    synonyms: ["contract-to-hire", "c2h", "temp to perm"]
+  temporary:
+    label: "Temporary"
+    synonyms: ["temp", "seasonal"]
+  internship:
+    label: "Internship"
+    synonyms: ["intern", "student"]
+work_arrangements:
+  remote:
+    label: "Remote"
+    synonyms: ["fully remote", "remote first", "remote_first", "work from home", "telework", "virtual", "100% remote"]
+  hybrid:
+    label: "Hybrid"
+    synonyms: ["hybrid 3 days", "hybrid_3_days", "partially remote", "flexible", "hybrid remote"]
+  onsite:
+    label: "Onsite"
+    synonyms: ["on-site", "on site", "office", "in office", "in-office", "in person", "in-person"]
+security_clearances:
+  none:
+    label: "None"
+    synonyms: ["no clearance", "not required", "n/a", "na", "none required"]
+  public_trust:
+    label: "Public Trust"
+    synonyms: ["moderate risk public trust", "high risk public trust", "pt clearance"]
+  secret:
+    label: "Secret"
+    synonyms: ["secret clearance"]
+  top_secret:
+    label: "Top Secret"
+    synonyms: ["ts", "top secret clearance"]
+  ts_sci:
+    label: "TS/SCI"
+    synonyms: ["ts sci", "top secret/sci", "top secret sci", "ts-sci"]
+experience_levels:
+  entry:
+    label: "Entry Level"
+    synonyms: ["entry", "junior", "jr", "associate", "graduate", "entry level"]
+  mid:
+    label: "Mid Level"
+    synonyms: ["mid", "mid-level", "intermediate", "experienced", "professional"]
+  senior:
+    label: "Senior"
+    synonyms: ["sr", "senior level"]
+  lead:
+    label: "Lead / Principal"
+    synonyms: ["lead", "principal", "staff", "architect"]
+  executive:
+    label: "Executive"
+    synonyms: ["director", "vp", "vice president", "executive level", "manager"]
+job_categories:
+  information_technology:
+    label: "Information Technology"
+    synonyms: ["it", "information technology", "software engineering", "engineering"]
+  drupal:
+    label: "Drupal"
+    synonyms: ["drupal development"]
+  ai_ml:
+    label: "AI and Machine Learning"
+    synonyms: ["ai", "ml", "ai/ml", "ai and ml", "artificial intelligence", "machine learning", "data science and ai"]
+  cybersecurity:
+    label: "Cybersecurity"
+    synonyms: ["cyber security", "information security", "infosec", "security"]
+  devops:
+    label: "DevOps"
+    synonyms: ["devops", "sre", "site reliability", "platform engineering", "cloud operations"]
+  data_science:
+    label: "Data Science"
+    synonyms: ["data", "analytics", "data analytics"]
+  human_resources:
+    label: "Human Resources"
+    synonyms: ["hr", "people operations"]
+  finance:
+    label: "Finance"
+    synonyms: ["accounting", "budget"]
+  program_management:
+    label: "Program Management"
+    synonyms: ["project management", "pmo"]
+  government:
+    label: "Federal Government"
+    synonyms: ["federal", "public sector", "government"]
+countries:
+  us:
+    label: "United States"
+    synonyms: ["usa", "us", "united states of america", "u.s.", "u.s.a."]
+  ca:
+    label: "Canada"
+    synonyms: ["can"]
+  gb:
+    label: "United Kingdom"
+    synonyms: ["uk", "great britain", "england", "scotland", "wales"]
+  de:
+    label: "Germany"
+    synonyms: ["deutschland", "deu"]
+states:
+  al:
+    label: "AL"
+    synonyms: ["Alabama"]
+  ak:
+    label: "AK"
+    synonyms: ["Alaska"]
+  az:
+    label: "AZ"
+    synonyms: ["Arizona"]
+  ar:
+    label: "AR"
+    synonyms: ["Arkansas"]
+  ca:
+    label: "CA"
+    synonyms: ["California"]
+  co:
+    label: "CO"
+    synonyms: ["Colorado"]
+  ct:
+    label: "CT"
+    synonyms: ["Connecticut"]
+  de:
+    label: "DE"
+    synonyms: ["Delaware"]
+  dc:
+    label: "DC"
+    synonyms: ["District of Columbia"]
+  fl:
+    label: "FL"
+    synonyms: ["Florida"]
+  ga:
+    label: "GA"
+    synonyms: ["Georgia"]
+  hi:
+    label: "HI"
+    synonyms: ["Hawaii"]
+  id:
+    label: "ID"
+    synonyms: ["Idaho"]
+  il:
+    label: "IL"
+    synonyms: ["Illinois"]
+  in:
+    label: "IN"
+    synonyms: ["Indiana"]
+  ia:
+    label: "IA"
+    synonyms: ["Iowa"]
+  ks:
+    label: "KS"
+    synonyms: ["Kansas"]
+  ky:
+    label: "KY"
+    synonyms: ["Kentucky"]
+  la:
+    label: "LA"
+    synonyms: ["Louisiana"]
+  me:
+    label: "ME"
+    synonyms: ["Maine"]
+  md:
+    label: "MD"
+    synonyms: ["Maryland"]
+  ma:
+    label: "MA"
+    synonyms: ["Massachusetts"]
+  mi:
+    label: "MI"
+    synonyms: ["Michigan"]
+  mn:
+    label: "MN"
+    synonyms: ["Minnesota"]
+  ms:
+    label: "MS"
+    synonyms: ["Mississippi"]
+  mo:
+    label: "MO"
+    synonyms: ["Missouri"]
+  mt:
+    label: "MT"
+    synonyms: ["Montana"]
+  ne:
+    label: "NE"
+    synonyms: ["Nebraska"]
+  nv:
+    label: "NV"
+    synonyms: ["Nevada"]
+  nh:
+    label: "NH"
+    synonyms: ["New Hampshire"]
+  nj:
+    label: "NJ"
+    synonyms: ["New Jersey"]
+  nm:
+    label: "NM"
+    synonyms: ["New Mexico"]
+  ny:
+    label: "NY"
+    synonyms: ["New York"]
+  nc:
+    label: "NC"
+    synonyms: ["North Carolina"]
+  nd:
+    label: "ND"
+    synonyms: ["North Dakota"]
+  oh:
+    label: "OH"
+    synonyms: ["Ohio"]
+  ok:
+    label: "OK"
+    synonyms: ["Oklahoma"]
+  or:
+    label: "OR"
+    synonyms: ["Oregon"]
+  pa:
+    label: "PA"
+    synonyms: ["Pennsylvania"]
+  ri:
+    label: "RI"
+    synonyms: ["Rhode Island"]
+  sc:
+    label: "SC"
+    synonyms: ["South Carolina"]
+  sd:
+    label: "SD"
+    synonyms: ["South Dakota"]
+  tn:
+    label: "TN"
+    synonyms: ["Tennessee"]
+  tx:
+    label: "TX"
+    synonyms: ["Texas"]
+  ut:
+    label: "UT"
+    synonyms: ["Utah"]
+  vt:
+    label: "VT"
+    synonyms: ["Vermont"]
+  va:
+    label: "VA"
+    synonyms: ["Virginia"]
+  wa:
+    label: "WA"
+    synonyms: ["Washington"]
+  wv:
+    label: "WV"
+    synonyms: ["West Virginia"]
+  wi:
+    label: "WI"
+    synonyms: ["Wisconsin"]
+  wy:
+    label: "WY"
+    synonyms: ["Wyoming"]
+  pr:
+    label: "PR"
+    synonyms: ["Puerto Rico"]
+  on:
+    label: "ON"
+    synonyms: ["Ontario"]
+  qc:
+    label: "QC"
+    synonyms: ["Quebec"]
+  bc:
+    label: "BC"
+    synonyms: ["British Columbia"]
+  ab:
+    label: "AB"
+    synonyms: ["Alberta"]
+technical_skills:
+  javascript:
+    label: "JavaScript"
+    synonyms: ["js", "ecmascript"]
+  typescript:
+    label: "TypeScript"
+    synonyms: ["ts lang"]
+  kubernetes:
+    label: "Kubernetes"
+    synonyms: ["k8s", "eks"]
+  postgresql:
+    label: "PostgreSQL"
+    synonyms: ["postgres", "psql"]
+  aws:
+    label: "AWS"
+    synonyms: ["amazon web services"]
+  drupal:
+    label: "Drupal"
+    synonyms: ["drupal 10", "drupal 11"]
+  php:
+    label: "PHP"
+  python:
+    label: "Python"
+    synonyms: ["python3"]
+  react:
+    label: "React"
+    synonyms: ["reactjs", "react.js"]
+  mysql:
+    label: "MySQL"
+  terraform:
+    label: "Terraform"
+  github_actions:
+    label: "GitHub Actions"
+  llm:
+    label: "Large Language Models"
+    synonyms: ["llm", "llms", "generative ai"]
+  wcag:
+    label: "WCAG"
+    synonyms: ["section 508", "508"]
+  uswds:
+    label: "USWDS"
+    synonyms: ["us web design system"]

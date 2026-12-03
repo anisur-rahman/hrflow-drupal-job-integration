@@ -1,60 +1,499 @@
 {
+  "careerSiteUrl": "https://careers.hrflow-technologies.example.com",
+  "total": 14,
   "jobPostings": [
     {
-      "department": "Engineering",
-      "description": "Fictional demonstration job.",
-      "work_mode": "Hybrid",
-      "employment": "Full Time",
-      "salary_min": 120000,
-      "salary_max": 160000,
-      "closing": "2030-12-31",
-      "requisitionId": "W0",
-      "jobTitle": "Senior Drupal Developer",
-      "companyName": "Demo Employer",
-      "locationName": "Bethesda, MD",
-      "externalPath": "https://example.com/workday/0"
+      "requisitionId": "WD-20001",
+      "jobTitle": "Drupal Solutions Architect",
+      "companyName": "Northwind Health Systems",
+      "jobFamily": "Information Technology",
+      "jobFamilyGroup": "Drupal",
+      "locationName": "Raleigh, North Carolina",
+      "additionalLocations": [
+        "Denver, Colorado"
+      ],
+      "timeType": "Contract",
+      "remoteType": "Hybrid",
+      "compensation": {
+        "min": 117000,
+        "max": 168000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Northwind Health Systems is hiring a <strong>Drupal Solutions Architect</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Drupal"
+        },
+        {
+          "name": "PHP"
+        },
+        {
+          "name": "Solr"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Kubernetes"
+        }
+      ],
+      "managementLevel": "Lead",
+      "datePosted": "2026-10-21",
+      "applicationDeadline": "03/20/2027",
+      "lastUpdated": "2026-10-21T09:30:00.000-05:00",
+      "externalPath": "/job/Raleigh/Drupal-Solutions-Architect_WD-20001",
+      "postingStatus": "Open"
     },
     {
-      "department": "Engineering",
-      "description": "Fictional demonstration job.",
-      "work_mode": "Remote",
-      "employment": "Full Time",
-      "salary_min": 130000,
-      "salary_max": 170000,
-      "closing": "2030-12-31",
-      "requisitionId": "W1",
-      "jobTitle": "Python Engineer",
-      "companyName": "Demo Employer",
-      "locationName": "Bethesda, MD",
-      "externalPath": "https://example.com/workday/1"
-    },
-    {
-      "department": "Engineering",
-      "description": "Fictional demonstration job.",
-      "work_mode": "Onsite",
-      "employment": "Full Time",
-      "salary_min": 140000,
-      "salary_max": 180000,
-      "closing": "2030-12-31",
-      "requisitionId": "W2",
+      "requisitionId": "WD-20002",
       "jobTitle": "AWS DevOps Engineer",
-      "companyName": "Demo Employer",
-      "locationName": "Bethesda, MD",
-      "externalPath": "https://example.com/workday/2"
+      "companyName": "HRFlow Technologies",
+      "jobFamily": "Engineering",
+      "jobFamilyGroup": "DevOps",
+      "locationName": "Seattle, Washington",
+      "additionalLocations": [],
+      "timeType": "Full_Time",
+      "remoteType": "On-Site",
+      "compensation": {
+        "min": 163000,
+        "max": 217000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>HRFlow Technologies is hiring a <strong>AWS DevOps Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Terraform"
+        },
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "GitHub Actions"
+        }
+      ],
+      "managementLevel": "Senior",
+      "datePosted": "2026-11-22",
+      "applicationDeadline": "12/13/2026",
+      "lastUpdated": "2026-11-22T09:30:00.000-05:00",
+      "externalPath": "/job/Seattle/AWS-DevOps-Engineer_WD-20002",
+      "postingStatus": "Filled"
     },
     {
-      "department": "Engineering",
-      "description": "Fictional demonstration job.",
-      "work_mode": "Hybrid",
-      "employment": "Full Time",
-      "salary_min": 150000,
-      "salary_max": 190000,
-      "closing": "2030-12-31",
-      "requisitionId": "W3",
-      "jobTitle": "AI Engineer",
-      "companyName": "Demo Employer",
-      "locationName": "Bethesda, MD",
-      "externalPath": "https://example.com/workday/3"
+      "requisitionId": "WD-20003",
+      "jobTitle": "Program Manager, Digital Modernization",
+      "companyName": "Contoso Financial Services",
+      "jobFamily": "Finance",
+      "jobFamilyGroup": "Program Management",
+      "locationName": "Arlington, Virginia",
+      "additionalLocations": [],
+      "timeType": "Full_Time",
+      "remoteType": "Fully Remote",
+      "compensation": null,
+      "jobDescription": "<p>Contoso Financial Services is hiring a <strong>Program Manager, Digital Modernization</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Agile"
+        },
+        {
+          "name": "PMP"
+        }
+      ],
+      "managementLevel": "Senior",
+      "datePosted": "2026-11-06",
+      "applicationDeadline": "12/15/2026",
+      "lastUpdated": "2026-11-06T09:30:00.000-05:00",
+      "externalPath": "/job/Arlington/Program-Manager-Digital-Modernization_WD-20003",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20004",
+      "jobTitle": "Financial Analyst",
+      "companyName": "Fabrikam Cloud Labs",
+      "jobFamily": "DevOps",
+      "jobFamilyGroup": "Finance",
+      "locationName": "Bethesda, Maryland",
+      "additionalLocations": [],
+      "timeType": "Part_Time",
+      "remoteType": "Hybrid",
+      "compensation": {
+        "min": 97000,
+        "max": 148000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Fabrikam Cloud Labs is hiring a <strong>Financial Analyst</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Excel"
+        },
+        {
+          "name": "Budget Formulation"
+        }
+      ],
+      "managementLevel": "Mid",
+      "datePosted": "2026-11-29",
+      "applicationDeadline": "12/18/2026",
+      "lastUpdated": "2026-11-29T09:30:00.000-05:00",
+      "externalPath": "/job/Bethesda/Financial-Analyst_WD-20004",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20005",
+      "jobTitle": "Frontend Accessibility Engineer",
+      "companyName": "Fabrikam Cloud Labs",
+      "jobFamily": "DevOps",
+      "jobFamilyGroup": "Information Technology",
+      "locationName": "New York, New York",
+      "additionalLocations": [],
+      "timeType": "Full_Time",
+      "remoteType": "Hybrid",
+      "compensation": {
+        "min": 99000,
+        "max": 147000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Fabrikam Cloud Labs is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "USWDS"
+        },
+        {
+          "name": "WCAG"
+        }
+      ],
+      "managementLevel": "Mid",
+      "datePosted": "2026-10-25",
+      "applicationDeadline": "01/26/2027",
+      "lastUpdated": "2026-10-25T09:30:00.000-05:00",
+      "externalPath": "/job/New-York/Frontend-Accessibility-Engineer_WD-20005",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20006",
+      "jobTitle": "AI Machine Learning Engineer",
+      "companyName": "Federal Digital Solutions",
+      "jobFamily": "Professional Services",
+      "jobFamilyGroup": "AI and Machine Learning",
+      "locationName": "Seattle, Washington",
+      "additionalLocations": [],
+      "timeType": "Part_Time",
+      "remoteType": "Fully Remote",
+      "compensation": {
+        "min": 82000,
+        "max": 98000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Federal Digital Solutions is hiring a <strong>AI Machine Learning Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "PyTorch"
+        },
+        {
+          "name": "MLOps"
+        },
+        {
+          "name": "AWS"
+        }
+      ],
+      "managementLevel": "Senior",
+      "datePosted": "2026-11-17",
+      "applicationDeadline": "03/20/2027",
+      "lastUpdated": "2026-11-17T09:30:00.000-05:00",
+      "externalPath": "/job/Seattle/AI-Machine-Learning-Engineer_WD-20006",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20007",
+      "jobTitle": "Machine Learning Data Scientist",
+      "companyName": "Fabrikam Cloud Labs",
+      "jobFamily": "DevOps",
+      "jobFamilyGroup": "AI and Machine Learning",
+      "locationName": "Austin, Texas",
+      "additionalLocations": [],
+      "timeType": "Part_Time",
+      "remoteType": "Hybrid",
+      "compensation": {
+        "min": 129000,
+        "max": 160000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Fabrikam Cloud Labs is hiring a <strong>Machine Learning Data Scientist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "TensorFlow"
+        },
+        {
+          "name": "SQL"
+        }
+      ],
+      "managementLevel": "Mid",
+      "datePosted": "2026-11-10",
+      "applicationDeadline": "11/21/2026",
+      "lastUpdated": "2026-11-10T09:30:00.000-05:00",
+      "externalPath": "/job/Austin/Machine-Learning-Data-Scientist_WD-20007",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20008",
+      "jobTitle": "Generative AI Platform Engineer",
+      "companyName": "Northwind Health Systems",
+      "jobFamily": "Information Technology",
+      "jobFamilyGroup": "AI and Machine Learning",
+      "locationName": "Bethesda, Maryland",
+      "additionalLocations": [
+        "Raleigh, North Carolina",
+        "Washington, District of Columbia"
+      ],
+      "timeType": "Full_Time",
+      "remoteType": "Fully Remote",
+      "compensation": {
+        "min": 102000,
+        "max": 152000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Northwind Health Systems is hiring a <strong>Generative AI Platform Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "LLM"
+        },
+        {
+          "name": "Kubernetes"
+        }
+      ],
+      "managementLevel": "Senior",
+      "datePosted": "2026-11-12",
+      "applicationDeadline": "12/19/2026",
+      "lastUpdated": "2026-11-12T09:30:00.000-05:00",
+      "externalPath": "/job/Bethesda/Generative-AI-Platform-Engineer_WD-20008",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20009",
+      "jobTitle": "Machine Learning Data Scientist",
+      "companyName": "Northwind Health Systems",
+      "jobFamily": "Information Technology",
+      "jobFamilyGroup": "AI and Machine Learning",
+      "locationName": "Arlington, Virginia",
+      "additionalLocations": [],
+      "timeType": "Full_Time",
+      "remoteType": "Hybrid",
+      "compensation": {
+        "min": 121000,
+        "max": 169000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Northwind Health Systems is hiring a <strong>Machine Learning Data Scientist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "TensorFlow"
+        },
+        {
+          "name": "SQL"
+        }
+      ],
+      "managementLevel": "Mid",
+      "datePosted": "2026-10-26",
+      "applicationDeadline": "12/26/2026",
+      "lastUpdated": "2026-10-26T09:30:00.000-05:00",
+      "externalPath": "/job/Arlington/Machine-Learning-Data-Scientist_WD-20009",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20010",
+      "jobTitle": "Cloud Security Engineer",
+      "companyName": "HRFlow Technologies",
+      "jobFamily": "Engineering",
+      "jobFamilyGroup": "Cybersecurity",
+      "locationName": "Arlington, Virginia",
+      "additionalLocations": [],
+      "timeType": "Full_Time",
+      "remoteType": "Fully Remote",
+      "compensation": {
+        "min": 95000,
+        "max": 151000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>HRFlow Technologies is hiring a <strong>Cloud Security Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Zero Trust"
+        },
+        {
+          "name": "Terraform"
+        }
+      ],
+      "managementLevel": "Senior",
+      "datePosted": "2026-10-20",
+      "applicationDeadline": "02/05/2027",
+      "lastUpdated": "2026-10-20T09:30:00.000-05:00",
+      "externalPath": "/job/Arlington/Cloud-Security-Engineer_WD-20010",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20011",
+      "jobTitle": "Cybersecurity Analyst",
+      "companyName": "Contoso Financial Services",
+      "jobFamily": "Finance",
+      "jobFamilyGroup": "Cybersecurity",
+      "locationName": "Arlington, Virginia",
+      "additionalLocations": [],
+      "timeType": "Full_Time",
+      "remoteType": "Hybrid",
+      "compensation": {
+        "min": 53,
+        "max": 91,
+        "currency": "USD",
+        "frequency": "Hourly"
+      },
+      "jobDescription": "<p>Contoso Financial Services is hiring a <strong>Cybersecurity Analyst</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "SIEM"
+        },
+        {
+          "name": "Incident Response"
+        },
+        {
+          "name": "NIST 800-53"
+        }
+      ],
+      "managementLevel": "Mid",
+      "datePosted": "2026-11-05",
+      "applicationDeadline": "03/13/2027",
+      "lastUpdated": "2026-11-05T09:30:00.000-05:00",
+      "externalPath": "/job/Arlington/Cybersecurity-Analyst_WD-20011",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20012",
+      "jobTitle": "Site Reliability Engineer",
+      "companyName": "Woodgrove Public Sector",
+      "jobFamily": "Consulting",
+      "jobFamilyGroup": "DevOps",
+      "locationName": "New York, New York",
+      "additionalLocations": [],
+      "timeType": "Contract",
+      "remoteType": "On-Site",
+      "compensation": {
+        "min": 152000,
+        "max": 199000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Woodgrove Public Sector is hiring a <strong>Site Reliability Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "Prometheus"
+        },
+        {
+          "name": "Go"
+        }
+      ],
+      "managementLevel": "Mid",
+      "datePosted": "2026-10-24",
+      "applicationDeadline": "01/26/2027",
+      "lastUpdated": "2026-10-24T09:30:00.000-05:00",
+      "externalPath": "/job/New-York/Site-Reliability-Engineer_WD-20012",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20013",
+      "jobTitle": "Program Manager, Digital Modernization",
+      "companyName": "Federal Digital Solutions",
+      "jobFamily": "Professional Services",
+      "jobFamilyGroup": "Program Management",
+      "locationName": "Bethesda, Maryland",
+      "additionalLocations": [],
+      "timeType": "Contract",
+      "remoteType": "On-Site",
+      "compensation": {
+        "min": 51,
+        "max": 73,
+        "currency": "USD",
+        "frequency": "Hourly"
+      },
+      "jobDescription": "<p>Federal Digital Solutions is hiring a <strong>Program Manager, Digital Modernization</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Agile"
+        },
+        {
+          "name": "PMP"
+        }
+      ],
+      "managementLevel": "Senior",
+      "datePosted": "2026-12-01",
+      "applicationDeadline": "12/26/2026",
+      "lastUpdated": "2026-12-01T09:30:00.000-05:00",
+      "externalPath": "/job/Bethesda/Program-Manager-Digital-Modernization_WD-20013",
+      "postingStatus": "Open"
+    },
+    {
+      "requisitionId": "WD-20014",
+      "jobTitle": "Site Reliability Engineer",
+      "companyName": "Fabrikam Cloud Labs",
+      "jobFamily": "DevOps",
+      "jobFamilyGroup": "DevOps",
+      "locationName": "Washington, District of Columbia",
+      "additionalLocations": [],
+      "timeType": "Contract",
+      "remoteType": "Hybrid",
+      "compensation": {
+        "min": 160000,
+        "max": 203000,
+        "currency": "USD",
+        "frequency": "Annual"
+      },
+      "jobDescription": "<p>Fabrikam Cloud Labs is hiring a <strong>Site Reliability Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul><p>Responsibilities:</p><ul><li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li></ul>",
+      "skills": [
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "Prometheus"
+        },
+        {
+          "name": "Go"
+        }
+      ],
+      "managementLevel": "Mid",
+      "datePosted": "2026-11-20",
+      "applicationDeadline": "01/31/2027",
+      "lastUpdated": "2026-11-20T09:30:00.000-05:00",
+      "externalPath": "/job/Washington/Site-Reliability-Engineer_WD-20014",
+      "postingStatus": "Open"
     }
   ]
 }

@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Employment Types
+vid: employment_types
+description: Full time, part time, contract and similar.
+weight: 0
+new_revision: false

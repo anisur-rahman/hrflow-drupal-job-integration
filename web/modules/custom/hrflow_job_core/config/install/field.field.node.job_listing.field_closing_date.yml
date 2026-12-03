@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_closing_date
+  - node.type.job_listing
+  module:
+  - datetime
+id: node.job_listing.field_closing_date
+field_name: field_closing_date
+entity_type: node
+bundle: job_listing
+label: Closing date
+description: Applications close at this moment (stored in UTC, derived from the provider time zone).
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

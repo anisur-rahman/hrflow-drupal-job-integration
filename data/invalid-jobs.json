@@ -1,0 +1,198 @@
+{
+  "source": "usajobs",
+  "generated_at": "2026-12-01T08:00:00Z",
+  "total_jobs": 8,
+  "jobs": [
+    {
+      "title": "Invalid Record",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "description": "<p>Invalid</p>",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA"
+      },
+      "salary": {
+        "minimum": 100000,
+        "maximum": 120000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "posted_date": "2026-11-20",
+      "closing_date": "2027-01-31",
+      "status": "open",
+      "job_id": null,
+      "_test_case": "missing job id"
+    },
+    {
+      "title": "Invalid Record",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "description": "<p>Invalid</p>",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA"
+      },
+      "salary": {
+        "minimum": 100000,
+        "maximum": 120000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "posted_date": "2026-11-20",
+      "closing_date": "2027-01-31",
+      "status": "open",
+      "job_id": "BAD-1",
+      "apply_url": "javascript:alert(1)",
+      "_test_case": "javascript url"
+    },
+    {
+      "title": "Invalid Record",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "description": "<p>Invalid</p>",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA"
+      },
+      "salary": {
+        "minimum": 100000,
+        "maximum": 120000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "posted_date": "2026-11-20",
+      "closing_date": "2027-01-31",
+      "status": "open",
+      "job_id": "BAD-2",
+      "apply_url": "https://169.254.169.254/latest/meta-data",
+      "_test_case": "internal network url"
+    },
+    {
+      "title": "Invalid Record",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "description": "<p>Invalid</p>",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA"
+      },
+      "salary": {
+        "minimum": -5,
+        "maximum": 10,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "posted_date": "2026-11-20",
+      "closing_date": "2027-01-31",
+      "status": "open",
+      "job_id": "BAD-3",
+      "apply_url": "https://usajobs.example.com/job/BAD-3",
+      "_test_case": "negative salary"
+    },
+    {
+      "title": "Invalid Record",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "description": "<p>Invalid</p>",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA"
+      },
+      "salary": {
+        "minimum": 5,
+        "maximum": 10,
+        "currency": "XYZ",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "posted_date": "2026-11-20",
+      "closing_date": "2027-01-31",
+      "status": "open",
+      "job_id": "BAD-4",
+      "apply_url": "https://usajobs.example.com/job/BAD-4",
+      "_test_case": "unknown currency"
+    },
+    {
+      "title": "Invalid Record",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "description": "<p>Invalid</p>",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA"
+      },
+      "salary": {
+        "minimum": 100000,
+        "maximum": 120000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "posted_date": "2026-11-20",
+      "closing_date": "2026-02-30",
+      "status": "open",
+      "job_id": "BAD-5",
+      "apply_url": "https://usajobs.example.com/job/BAD-5",
+      "_test_case": "invalid date"
+    },
+    {
+      "title": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "description": "<p>Invalid</p>",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA"
+      },
+      "salary": {
+        "minimum": 100000,
+        "maximum": 120000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "posted_date": "2026-11-20",
+      "closing_date": "2027-01-31",
+      "status": "open",
+      "job_id": "BAD-6",
+      "apply_url": "https://usajobs.example.com/job/BAD-6",
+      "_test_case": "overlong title"
+    },
+    {
+      "title": "",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "description": "<p>Invalid</p>",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA"
+      },
+      "salary": {
+        "minimum": 100000,
+        "maximum": 120000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "posted_date": "2026-11-20",
+      "closing_date": "2027-01-31",
+      "status": "open",
+      "job_id": "BAD-7",
+      "apply_url": "https://usajobs.example.com/job/BAD-7",
+      "_test_case": "missing title"
+    }
+  ]
+}

@@ -1,7 +1,0 @@
-<?php
-/** Unpublish expired jobs in bounded batches. */
-function hrflow_jobs_cron(): void {
-  $storage = \Drupal::entityTypeManager()->getStorage('node');
-  $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type','job_listing')->condition('status',1)->condition('field_job_closing',gmdate('Y-m-d'),'<')->range(0,500)->execute();
-  foreach ($storage->loadMultiple($ids) as $node) { $node->setUnpublished(); $node->save(); }
-}

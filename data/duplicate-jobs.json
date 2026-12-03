@@ -1,0 +1,139 @@
+{
+  "source": "usajobs",
+  "generated_at": "2026-12-01T08:00:00Z",
+  "total_jobs": 3,
+  "jobs": [
+    {
+      "job_id": "USA-10001",
+      "title": "Frontend Accessibility Engineer",
+      "agency": "National Weather Analytics Service",
+      "department": "Data Science",
+      "job_category": "Information Technology",
+      "description": "<p>National Weather Analytics Service is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Denver",
+        "state": "CO",
+        "country": "USA",
+        "zip": "80202"
+      },
+      "salary": {
+        "minimum": 45,
+        "maximum": 72,
+        "currency": "USD",
+        "period": "hour"
+      },
+      "employment_type": "Full-time",
+      "work_arrangement": "Remote",
+      "security_clearance": "Secret",
+      "posted_date": "2026-11-04",
+      "closing_date": "2026-12-27",
+      "updated_at": "2026-11-04T13:00:00Z",
+      "skills": [
+        "JavaScript",
+        "USWDS",
+        "WCAG"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10001",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10001",
+      "title": "Frontend Accessibility Engineer ",
+      "agency": "National Weather Analytics Service",
+      "department": "Data Science",
+      "job_category": "Information Technology",
+      "description": "<p>National Weather Analytics Service is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Denver",
+        "state": "CO",
+        "country": "USA",
+        "zip": "80202"
+      },
+      "salary": {
+        "minimum": 45,
+        "maximum": 72,
+        "currency": "USD",
+        "period": "hour"
+      },
+      "employment_type": "Full-time",
+      "work_arrangement": "Remote",
+      "security_clearance": "Secret",
+      "posted_date": "2026-11-04",
+      "closing_date": "2026-12-27",
+      "updated_at": "2026-11-04T13:00:00Z",
+      "skills": [
+        "JavaScript",
+        "USWDS",
+        "WCAG"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10001",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10001",
+      "title": "Frontend Accessibility Engineer",
+      "agency": "National Weather Analytics Service",
+      "department": "Data Science",
+      "job_category": "Information Technology",
+      "description": "<p>National Weather Analytics Service is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Denver",
+        "state": "CO",
+        "country": "USA",
+        "zip": "80202"
+      },
+      "salary": {
+        "minimum": 45,
+        "maximum": 72,
+        "currency": "USD",
+        "period": "hour"
+      },
+      "employment_type": "FULL_TIME",
+      "work_arrangement": "Remote",
+      "security_clearance": "Secret",
+      "posted_date": "2026-11-04",
+      "closing_date": "2026-12-27",
+      "updated_at": "2026-11-04T13:00:00Z",
+      "skills": [
+        "JavaScript",
+        "USWDS",
+        "WCAG"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10001",
+      "status": "open",
+      "featured": false
+    }
+  ]
+}

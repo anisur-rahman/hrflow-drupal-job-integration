@@ -1,0 +1,143 @@
+services:
+  logger.channel.hrflow_job_import:
+    parent: logger.channel_base
+    arguments: ['hrflow_job_import']
+
+  plugin.manager.hrflow_job_provider:
+    class: Drupal\hrflow_job_import\Provider\JobProviderManager
+    parent: default_plugin_manager
+
+  hrflow_job_import.url_policy:
+    class: Drupal\hrflow_job_import\Service\UrlPolicy
+    arguments: ['@settings', '@config.factory']
+
+  hrflow_job_import.credentials:
+    class: Drupal\hrflow_job_import\Service\CredentialResolver
+    arguments: ['@module_handler', '@entity_type.manager']
+
+  hrflow_job_import.rate_limiter:
+    class: Drupal\hrflow_job_import\Service\ProviderRateLimiter
+    arguments: ['@flood']
+
+  hrflow_job_import.provider_health:
+    class: Drupal\hrflow_job_import\Service\ProviderHealth
+    arguments: ['@state', '@datetime.time']
+
+  hrflow_job_import.api_client:
+    class: Drupal\hrflow_job_import\Service\JobApiClient
+    arguments: ['@http_client', '@hrflow_job_import.url_policy', '@hrflow_job_import.credentials', '@hrflow_job_import.rate_limiter', '@config.factory', '@cache.default', '@state', '@datetime.time', '@logger.channel.hrflow_job_import']
+
+  hrflow_job_import.json_file_reader:
+    class: Drupal\hrflow_job_import\Service\JsonFileReader
+
+  hrflow_job_import.date_normalizer:
+    class: Drupal\hrflow_job_import\Service\DateNormalizer
+
+  hrflow_job_import.salary_normalizer:
+    class: Drupal\hrflow_job_import\Service\SalaryNormalizer
+    arguments: ['@config.factory']
+
+  hrflow_job_import.location_normalizer:
+    class: Drupal\hrflow_job_import\Service\LocationNormalizer
+    arguments: ['@hrflow_job_core.canonical_terms']
+
+  hrflow_job_import.html_sanitizer:
+    class: Drupal\hrflow_job_import\Service\HtmlSanitizer
+
+  hrflow_job_import.category_classifier:
+    class: Drupal\hrflow_job_import\Service\JobCategoryClassifier
+    arguments: ['@hrflow_job_core.canonical_terms']
+
+  hrflow_job_import.normalizer:
+    class: Drupal\hrflow_job_import\Service\JobNormalizer
+    arguments: ['@hrflow_job_import.date_normalizer', '@hrflow_job_import.salary_normalizer', '@hrflow_job_import.location_normalizer', '@hrflow_job_import.html_sanitizer', '@hrflow_job_import.category_classifier']
+
+  hrflow_job_import.validator:
+    class: Drupal\hrflow_job_import\Service\JobValidator
+    arguments: ['@extension.list.module', '@hrflow_job_import.url_policy']
+
+  hrflow_job_import.taxonomy_resolver:
+    class: Drupal\hrflow_job_import\Service\TaxonomyResolver
+    arguments: ['@entity_type.manager', '@hrflow_job_core.canonical_terms', '@lock']
+
+  hrflow_job_import.field_mapper:
+    class: Drupal\hrflow_job_import\Service\JobFieldMapper
+    arguments: ['@hrflow_job_import.taxonomy_resolver']
+
+  hrflow_job_import.checksum:
+    class: Drupal\hrflow_job_import\Service\JobChecksumGenerator
+
+  hrflow_job_import.identity_repository:
+    class: Drupal\hrflow_job_import\Service\IdentityRepository
+    arguments: ['@database']
+
+  hrflow_job_import.deduplicator:
+    class: Drupal\hrflow_job_import\Service\JobDeduplicator
+    arguments: ['@hrflow_job_import.identity_repository', '@database', '@datetime.time']
+
+  hrflow_job_import.run_repository:
+    class: Drupal\hrflow_job_import\Service\SyncRunRepository
+    arguments: ['@database', '@datetime.time', '@current_user']
+
+  hrflow_job_import.quarantine:
+    class: Drupal\hrflow_job_import\Service\QuarantineRepository
+    arguments: ['@database', '@datetime.time']
+
+  hrflow_job_import.audit:
+    class: Drupal\hrflow_job_import\Service\AuditLogger
+    arguments: ['@database', '@datetime.time', '@current_user', '@logger.channel.hrflow_job_import']
+
+  hrflow_job_import.importer:
+    class: Drupal\hrflow_job_import\Service\JobImporter
+    arguments: ['@entity_type.manager', '@database', '@lock', '@hrflow_job_import.identity_repository', '@hrflow_job_import.field_mapper', '@hrflow_job_import.checksum', '@hrflow_job_import.deduplicator', '@event_dispatcher', '@datetime.time']
+
+  hrflow_job_import.retry_manager:
+    class: Drupal\hrflow_job_import\Service\JobRetryManager
+    arguments: ['@database', '@queue', '@config.factory', '@hrflow_job_import.quarantine', '@hrflow_job_import.run_repository', '@datetime.time']
+
+  hrflow_job_import.expiration_manager:
+    class: Drupal\hrflow_job_import\Service\JobExpirationManager
+    arguments: ['@entity_type.manager', '@database', '@event_dispatcher', '@datetime.time', '@hrflow_job_import.audit']
+
+  hrflow_job_import.reconciliation_manager:
+    class: Drupal\hrflow_job_import\Service\JobReconciliationManager
+    arguments: ['@entity_type.manager', '@hrflow_job_import.identity_repository', '@hrflow_job_import.run_repository', '@config.factory', '@event_dispatcher', '@datetime.time', '@hrflow_job_import.audit']
+
+  hrflow_job_import.sync_manager:
+    class: Drupal\hrflow_job_import\Service\JobSyncManager
+    arguments:
+      - '@entity_type.manager'
+      - '@plugin.manager.hrflow_job_provider'
+      - '@hrflow_job_import.normalizer'
+      - '@hrflow_job_import.validator'
+      - '@hrflow_job_import.checksum'
+      - '@hrflow_job_import.deduplicator'
+      - '@hrflow_job_import.run_repository'
+      - '@hrflow_job_import.quarantine'
+      - '@hrflow_job_import.reconciliation_manager'
+      - '@hrflow_job_import.expiration_manager'
+      - '@hrflow_job_import.api_client'
+      - '@hrflow_job_import.provider_health'
+      - '@hrflow_job_import.retry_manager'
+      - '@hrflow_job_import.audit'
+      - '@queue'
+      - '@lock.persistent'
+      - '@state'
+      - '@config.factory'
+      - '@database'
+      - '@event_dispatcher'
+      - '@datetime.time'
+
+  hrflow_job_import.scheduler:
+    class: Drupal\hrflow_job_import\Service\SyncScheduler
+    arguments: ['@hrflow_job_import.sync_manager', '@hrflow_job_import.retry_manager', '@hrflow_job_import.expiration_manager', '@state', '@config.factory', '@database', '@datetime.time', '@hrflow_job_import.audit']
+
+  hrflow_job_import.batch_import:
+    class: Drupal\hrflow_job_import\Batch\FileImportBatch
+    arguments: ['@hrflow_job_import.sync_manager', '@hrflow_job_import.importer', '@hrflow_job_import.run_repository', '@plugin.manager.hrflow_job_provider', '@entity_type.manager', '@file_system', '@config.factory']
+
+  hrflow_job_import.notification_subscriber:
+    class: Drupal\hrflow_job_import\EventSubscriber\SyncNotificationSubscriber
+    arguments: ['@plugin.manager.mail', '@config.factory', '@cache_tags.invalidator', '@logger.channel.hrflow_job_import']
+    tags:
+      - { name: event_subscriber }

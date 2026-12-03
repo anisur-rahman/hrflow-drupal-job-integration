@@ -1,0 +1,14 @@
+# Project-specific DDEV settings (kept separate from the generated config.yaml).
+web_environment:
+  - HRFLOW_ENV=local
+  - HRFLOW_MOCK_API_BASE=http://mockapi:8000
+  # Development-only credentials for the mock API. Never use these values elsewhere.
+  - HRFLOW_USAJOBS_API_KEY=dev-mock-api-key
+  - HRFLOW_OAUTH_CLIENT_ID=hrflow-dev
+  - HRFLOW_OAUTH_CLIENT_SECRET=dev-client-secret
+  - HRFLOW_TALEO_BASIC=hrflow:dev-basic-password
+  - AWS_ACCESS_KEY_ID=mock-access-key
+  - AWS_SECRET_ACCESS_KEY=mock-secret-key
+  - AWS_REGION=us-east-1
+  - HRFLOW_SFTP_PASSWORD=dev-sftp-password
+nodejs_version: "22"

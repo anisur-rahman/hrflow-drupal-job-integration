@@ -1,0 +1,206 @@
+{
+  "ExportFormat": "hrflow-s3-v1",
+  "GeneratedUtc": 1796083200,
+  "Records": [
+    {
+      "JobKey": "S3-00000",
+      "Title": "Drupal Solutions Architect",
+      "Employer": "Federal Digital Solutions",
+      "Division": "Professional Services",
+      "Location": {
+        "Locality": "New York",
+        "AdminArea": "NY",
+        "CountryCode": "US",
+        "PostCode": "10001"
+      },
+      "WorkModel": "HYBRID",
+      "ContractType": "contract",
+      "Pay": "USD 141000-159000 per annum",
+      "PostedUtc": 1793664000,
+      "ExpiresUtc": 1803340800,
+      "BodyHtml": "<p>Federal Digital Solutions is hiring a <strong>Drupal Solutions Architect</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "Drupal;PHP;Solr;AWS;Kubernetes",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00000"
+    },
+    {
+      "JobKey": "S3-00001",
+      "Title": "Drupal Site Builder",
+      "Employer": "Northwind Health Systems",
+      "Division": "Information Technology",
+      "Location": {
+        "Locality": "Berlin",
+        "AdminArea": null,
+        "CountryCode": "DE",
+        "PostCode": "10115"
+      },
+      "WorkModel": "ONSITE",
+      "ContractType": "fixed-term",
+      "Pay": "USD 151000-169000 per annum",
+      "PostedUtc": 1794614400,
+      "ExpiresUtc": 1804550400,
+      "BodyHtml": "<p>Northwind Health Systems is hiring a <strong>Drupal Site Builder</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "Drupal;Views;Accessibility",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00001"
+    },
+    {
+      "JobKey": "S3-00002",
+      "Title": "Junior Web Developer",
+      "Employer": "Fabrikam Cloud Labs",
+      "Division": "DevOps",
+      "Location": {
+        "Locality": "Arlington",
+        "AdminArea": "VA",
+        "CountryCode": "US",
+        "PostCode": "22201"
+      },
+      "WorkModel": "HYBRID",
+      "ContractType": "fixed-term",
+      "Pay": "GBP 76000-128000 per annum",
+      "PostedUtc": 1793664000,
+      "ExpiresUtc": 1798243200,
+      "BodyHtml": "<p>Fabrikam Cloud Labs is hiring a <strong>Junior Web Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "HTML;CSS;JavaScript",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00002"
+    },
+    {
+      "JobKey": "S3-00003",
+      "Title": "Python Full Stack Developer",
+      "Employer": "HRFlow Technologies",
+      "Division": "Engineering",
+      "Location": {
+        "Locality": "Denver",
+        "AdminArea": "CO",
+        "CountryCode": "US",
+        "PostCode": "80202"
+      },
+      "WorkModel": "ONSITE",
+      "ContractType": "permanent",
+      "Pay": "GBP 72000-120000 per annum",
+      "PostedUtc": 1793404800,
+      "ExpiresUtc": 1801958400,
+      "BodyHtml": "<p>HRFlow Technologies is hiring a <strong>Python Full Stack Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "Python;React;PostgreSQL",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00003"
+    },
+    {
+      "JobKey": "S3-00004",
+      "Title": "Program Manager, Digital Modernization",
+      "Employer": "Enterprise Technology Group",
+      "Division": "Engineering",
+      "Location": {
+        "Locality": "Austin",
+        "AdminArea": "TX",
+        "CountryCode": "US",
+        "PostCode": "73301"
+      },
+      "WorkModel": "ONSITE",
+      "ContractType": "fixed-term",
+      "Pay": "USD 88000-143000 per annum",
+      "PostedUtc": 1794700800,
+      "ExpiresUtc": 1804723200,
+      "BodyHtml": "<p>Enterprise Technology Group is hiring a <strong>Program Manager, Digital Modernization</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "Agile;PMP",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00004"
+    },
+    {
+      "JobKey": "S3-00005",
+      "Title": "Financial Analyst",
+      "Employer": "Contoso Financial Services",
+      "Division": "Finance",
+      "Location": {
+        "Locality": "Washington",
+        "AdminArea": "DC",
+        "CountryCode": "US",
+        "PostCode": "20001"
+      },
+      "WorkModel": "REMOTE",
+      "ContractType": "fixed-term",
+      "Pay": "EUR 101000-139000 per annum",
+      "PostedUtc": 1795824000,
+      "ExpiresUtc": 1802822400,
+      "BodyHtml": "<p>Contoso Financial Services is hiring a <strong>Financial Analyst</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "Excel;Budget Formulation",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00005"
+    },
+    {
+      "JobKey": "S3-00006",
+      "Title": "Financial Analyst",
+      "Employer": "Woodgrove Public Sector",
+      "Division": "Consulting",
+      "Location": {
+        "Locality": "Newark",
+        "AdminArea": "NJ",
+        "CountryCode": "US",
+        "PostCode": "07102"
+      },
+      "WorkModel": "HYBRID",
+      "ContractType": "fixed-term",
+      "Pay": "GBP 72000-121000 per annum",
+      "PostedUtc": 1793404800,
+      "ExpiresUtc": 1799884800,
+      "BodyHtml": "<p>Woodgrove Public Sector is hiring a <strong>Financial Analyst</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "Excel;Budget Formulation",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00006"
+    },
+    {
+      "JobKey": "S3-00007",
+      "Title": "Senior Software Engineer",
+      "Employer": "Federal Digital Solutions",
+      "Division": "Professional Services",
+      "Location": {
+        "Locality": "Washington",
+        "AdminArea": "DC",
+        "CountryCode": "US",
+        "PostCode": "20001"
+      },
+      "WorkModel": "HYBRID",
+      "ContractType": "fixed-term",
+      "Pay": "GBP 82000-141000 per annum",
+      "PostedUtc": 1793664000,
+      "ExpiresUtc": 1802131200,
+      "BodyHtml": "<p>Federal Digital Solutions is hiring a <strong>Senior Software Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "Java;Spring;PostgreSQL",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00007"
+    },
+    {
+      "JobKey": "S3-00008",
+      "Title": "Python Full Stack Developer",
+      "Employer": "Tailspin Analytics",
+      "Division": "Data Science",
+      "Location": {
+        "Locality": "Bethesda",
+        "AdminArea": "MD",
+        "CountryCode": "US",
+        "PostCode": "20814"
+      },
+      "WorkModel": "REMOTE",
+      "ContractType": "permanent",
+      "Pay": "GBP 132000-156000 per annum",
+      "PostedUtc": 1795478400,
+      "ExpiresUtc": 1802995200,
+      "BodyHtml": "<p>Tailspin Analytics is hiring a <strong>Python Full Stack Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "Python;React;PostgreSQL",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00008"
+    },
+    {
+      "JobKey": "S3-00009",
+      "Title": "AWS DevOps Engineer",
+      "Employer": "Woodgrove Public Sector",
+      "Division": "Consulting",
+      "Location": {
+        "Locality": "Toronto",
+        "AdminArea": "ON",
+        "CountryCode": "CA",
+        "PostCode": "M5H 2N2"
+      },
+      "WorkModel": "HYBRID",
+      "ContractType": "permanent",
+      "Pay": "EUR 132000-155000 per annum",
+      "PostedUtc": 1794614400,
+      "ExpiresUtc": 1799539200,
+      "BodyHtml": "<p>Woodgrove Public Sector is hiring a <strong>AWS DevOps Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "Tags": "AWS;Terraform;Kubernetes;GitHub Actions",
+      "Url": "https://jobs.fabrikam.example.org/requisitions/S3-00009"
+    }
+  ]
+}

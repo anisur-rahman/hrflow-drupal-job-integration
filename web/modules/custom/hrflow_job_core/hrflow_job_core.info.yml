@@ -1,0 +1,20 @@
+name: 'HRFlow Job Core'
+type: module
+description: 'Job Listing content type, fields, taxonomy vocabularies, roles and canonical term registry.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:datetime
+  - drupal:field
+  - drupal:file
+  - drupal:filter
+  - drupal:image
+  - drupal:link
+  - drupal:media
+  - drupal:media_library
+  - drupal:node
+  - drupal:options
+  - drupal:path
+  - drupal:taxonomy
+  - drupal:text
+  - drupal:user

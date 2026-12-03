@@ -1,0 +1,38 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_job_status
+field_name: field_job_status
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: imported
+    label: Imported
+  - value: validated
+    label: Validated
+  - value: published
+    label: Published
+  - value: updated
+    label: Updated
+  - value: closed
+    label: Closed
+  - value: expired
+    label: Expired
+  - value: archived
+    label: Archived
+  - value: failed
+    label: Failed
+  - value: quarantined
+    label: Quarantined
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

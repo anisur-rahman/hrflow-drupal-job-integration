@@ -1,0 +1,5 @@
+entity.hrflow_job_provider.add_form:
+  route_name: entity.hrflow_job_provider.add_form
+  title: 'Add provider'
+  appears_on:
+    - entity.hrflow_job_provider.collection

@@ -1,0 +1,179 @@
+<?php
+
+/**
+ * @file
+ * Database schema and install hooks for HRFlow Job Import.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function hrflow_job_import_schema(): array {
+  $int = ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0];
+  $nullable_int = ['type' => 'int', 'unsigned' => TRUE, 'not null' => FALSE];
+  $varchar = fn(int $length, bool $null = FALSE) => ['type' => 'varchar', 'length' => $length, 'not null' => !$null] + ($null ? [] : ['default' => '']);
+  $hash = ['type' => 'varchar_ascii', 'length' => 64, 'not null' => FALSE];
+
+  $schema['hrflow_job_identity'] = [
+    'description' => 'Maps provider feed + external job ID to a Drupal node. The unique key prevents duplicates even with concurrent workers.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'provider_id' => $varchar(64) + ['description' => 'Provider configuration ID (feed identity, distinguishes accounts of the same platform).'],
+      'source' => $varchar(64) + ['description' => 'Canonical source system key.'],
+      'external_id' => $varchar(191) + ['description' => 'Identifier assigned by the provider.'],
+      'nid' => $nullable_int,
+      'checksum' => $hash,
+      'apply_url_hash' => $hash + ['description' => 'SHA-256 of the canonical application URL.'],
+      'org_requisition_key' => $hash + ['description' => 'SHA-256 of organization + requisition number.'],
+      'status' => $varchar(32),
+      'first_seen' => $int,
+      'last_seen' => $int,
+      'last_run_id' => $int,
+      'missing_since' => $nullable_int,
+      'changed' => $int,
+    ],
+    'primary key' => ['id'],
+    'unique keys' => ['provider_external' => ['provider_id', 'external_id']],
+    'indexes' => [
+      'nid' => ['nid'],
+      'apply_url_hash' => ['apply_url_hash'],
+      'org_requisition_key' => ['org_requisition_key'],
+      'provider_run' => ['provider_id', 'last_run_id'],
+      'provider_status' => ['provider_id', 'status'],
+    ],
+  ];
+
+  $counters = [];
+  foreach (['pages', 'fetched', 'queued', 'processed', 'created', 'updated', 'unchanged', 'failed', 'quarantined', 'duplicates', 'closed', 'expired', 'retried'] as $counter) {
+    $counters[$counter] = $int;
+  }
+  $schema['hrflow_job_sync_run'] = [
+    'description' => 'One row per synchronization run (fetch + queue processing + reconciliation).',
+    'fields' => [
+      'run_id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'provider_id' => $varchar(64),
+      'trigger_type' => $varchar(32),
+      'mode' => $varchar(16),
+      'dry_run' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'status' => $varchar(32),
+      'uid' => $int,
+      'started' => $int,
+      'fetched_at' => $int,
+      'finished' => $int,
+      'duration_ms' => $int,
+      'http_status' => $int,
+      'response_time_ms' => $int,
+      'complete_snapshot' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'reconciled' => ['type' => 'int', 'size' => 'tiny', 'not null' => TRUE, 'default' => 0],
+      'error' => ['type' => 'text', 'size' => 'normal', 'not null' => FALSE],
+    ] + $counters,
+    'primary key' => ['run_id'],
+    'indexes' => [
+      'provider_started' => ['provider_id', 'started'],
+      'status' => ['status'],
+      'started' => ['started'],
+    ],
+  ];
+
+  $schema['hrflow_job_quarantine'] = [
+    'description' => 'Invalid records, fetch failures and dead-lettered queue items kept for review and retry.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'run_id' => $int,
+      'provider_id' => $varchar(64),
+      'external_id' => $varchar(191),
+      'type' => $varchar(32) + ['description' => 'invalid, dead_letter or fetch_error.'],
+      'reason' => ['type' => 'text', 'size' => 'normal', 'not null' => FALSE],
+      'payload' => ['type' => 'text', 'size' => 'medium', 'not null' => FALSE, 'description' => 'Redacted, size-limited JSON.'],
+      'attempts' => $int,
+      'status' => $varchar(32),
+      'created' => $int,
+      'changed' => $int,
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'status_created' => ['status', 'created'],
+      'provider' => ['provider_id'],
+      'run' => ['run_id'],
+    ],
+  ];
+
+  $schema['hrflow_job_retry'] = [
+    'description' => 'Queue items waiting for an exponential-backoff retry.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'run_id' => $int,
+      'provider_id' => $varchar(64),
+      'external_id' => $varchar(191),
+      'data' => ['type' => 'blob', 'size' => 'big', 'not null' => TRUE, 'serialize' => TRUE],
+      'attempts' => $int,
+      'available_at' => $int,
+      'last_error' => ['type' => 'text', 'not null' => FALSE],
+      'created' => $int,
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['available' => ['available_at']],
+  ];
+
+  $schema['hrflow_job_duplicate'] = [
+    'description' => 'Potential cross-provider duplicates awaiting administrator review. Never merged automatically.',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'nid' => $int,
+      'duplicate_nid' => $int,
+      'reason' => $varchar(64),
+      'score' => $int,
+      'status' => $varchar(32),
+      'created' => $int,
+      'resolved' => $int,
+      'resolved_by' => $int,
+    ],
+    'primary key' => ['id'],
+    'unique keys' => ['pair_reason' => ['nid', 'duplicate_nid', 'reason']],
+    'indexes' => ['status' => ['status']],
+  ];
+
+  $schema['hrflow_job_audit'] = [
+    'description' => 'Structured audit log of integration and administrative actions (credentials are redacted).',
+    'fields' => [
+      'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+      'timestamp' => $int,
+      'uid' => $int,
+      'action' => $varchar(64),
+      'provider_id' => $varchar(64),
+      'run_id' => $int,
+      'message' => ['type' => 'text', 'not null' => FALSE],
+      'context' => ['type' => 'text', 'size' => 'medium', 'not null' => FALSE],
+    ],
+    'primary key' => ['id'],
+    'indexes' => ['timestamp' => ['timestamp'], 'action' => ['action'], 'provider' => ['provider_id']],
+  ];
+  return $schema;
+}
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_job_import_install(bool $is_syncing): void {
+  // Private inbox/archive directories for file based providers and uploads.
+  $file_system = \Drupal::service('file_system');
+  foreach (['private://hrflow/inbox', 'private://hrflow/archive', 'private://hrflow/uploads', 'private://hrflow/tmp'] as $directory) {
+    $file_system->prepareDirectory($directory, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY | \Drupal\Core\File\FileSystemInterface::MODIFY_PERMISSIONS);
+  }
+  if ($is_syncing) {
+    return;
+  }
+  $grants = [
+    'integration_administrator' => ['administer hrflow job providers', 'administer hrflow job import settings', 'run hrflow job sync', 'upload hrflow job files', 'view hrflow job sync history', 'view hrflow job errors', 'manage hrflow job errors', 'manage hrflow job duplicates', 'view hrflow job internals', 'access administration pages', 'view the administration theme'],
+    'integration_operator' => ['run hrflow job sync', 'upload hrflow job files', 'view hrflow job sync history', 'view hrflow job errors', 'manage hrflow job errors', 'view hrflow job internals', 'access administration pages', 'view the administration theme'],
+    'hr_manager' => ['view hrflow job sync history', 'manage hrflow job duplicates', 'access administration pages', 'view the administration theme'],
+    'auditor' => ['view hrflow job sync history', 'view hrflow job errors', 'view hrflow job internals', 'access administration pages', 'view the administration theme'],
+  ];
+  foreach ($grants as $role => $permissions) {
+    if (\Drupal\user\Entity\Role::load($role)) {
+      user_role_grant_permissions($role, $permissions);
+    }
+  }
+}

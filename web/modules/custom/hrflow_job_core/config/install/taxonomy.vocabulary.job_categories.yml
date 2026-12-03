@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Job Categories
+vid: job_categories
+description: Occupational categories used for browsing.
+weight: 0
+new_revision: false

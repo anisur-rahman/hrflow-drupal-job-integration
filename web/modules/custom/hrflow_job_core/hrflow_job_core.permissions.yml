@@ -1,0 +1,3 @@
+view hrflow job internals:
+  title: 'View job integration fields'
+  description: 'See provider identifiers, checksums and synchronization metadata on job listings.'

@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://hrflow.example.com/schemas/canonical-job.json",
+  "title": "HRFlow canonical job record",
+  "description": "Provider-neutral job record produced by JobNormalizer. Every provider adapter is normalized into this shape before validation, deduplication and storage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider_id", "source", "external_id", "title", "apply_url", "status", "locations", "categories", "skills"],
+  "properties": {
+    "provider_id": {"type": "string", "pattern": "^[a-z0-9_]{1,64}$"},
+    "source": {"type": "string", "pattern": "^[a-z0-9_]{1,64}$"},
+    "external_id": {"type": "string", "minLength": 1, "maxLength": 191, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/#-]*$"},
+    "requisition_number": {"type": ["string", "null"], "maxLength": 128},
+    "title": {"type": "string", "minLength": 2, "maxLength": 255},
+    "organization": {"type": ["string", "null"], "maxLength": 255},
+    "department": {"type": ["string", "null"], "maxLength": 255},
+    "categories": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
+    "description": {"type": "string", "maxLength": 65000},
+    "responsibilities": {"type": "string", "maxLength": 65000},
+    "required_qualifications": {"type": "string", "maxLength": 65000},
+    "preferred_qualifications": {"type": "string", "maxLength": 65000},
+    "skills": {"type": "array", "maxItems": 50, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
+    "education": {"type": ["string", "null"], "maxLength": 255},
+    "experience_level": {"type": ["string", "null"], "maxLength": 128},
+    "locations": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["city", "state", "country", "postal_code"],
+        "properties": {
+          "city": {"type": "string", "maxLength": 128},
+          "state": {"type": "string", "maxLength": 64},
+          "country": {"type": "string", "maxLength": 64},
+          "postal_code": {"type": "string", "maxLength": 16}
+        }
+      }
+    },
+    "salary": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["min", "max", "currency", "period", "annual_min_usd", "annual_max_usd"],
+      "properties": {
+        "min": {"type": "number", "minimum": 0},
+        "max": {"type": "number", "minimum": 0},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "period": {"enum": ["hour", "day", "week", "month", "year"]},
+        "annual_min_usd": {"type": "number", "minimum": 0},
+        "annual_max_usd": {"type": "number", "minimum": 0}
+      }
+    },
+    "employment_type": {"type": ["string", "null"], "maxLength": 128},
+    "work_arrangement": {"type": ["string", "null"], "maxLength": 128},
+    "security_clearance": {"type": ["string", "null"], "maxLength": 128},
+    "posted_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "closing_at": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"},
+    "source_updated_at": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"},
+    "apply_url": {"type": "string", "minLength": 10, "maxLength": 2048, "pattern": "^https://"},
+    "status": {"enum": ["open", "closed"]},
+    "featured": {"type": "boolean"},
+    "timezone": {"type": "string", "maxLength": 64}
+  }
+}

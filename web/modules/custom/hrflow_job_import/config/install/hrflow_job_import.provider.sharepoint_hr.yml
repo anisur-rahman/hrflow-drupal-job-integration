@@ -1,0 +1,33 @@
+langcode: en
+status: true
+dependencies: {  }
+id: sharepoint_hr
+label: "SharePoint Online HR openings list"
+plugin: sharepoint
+description: "Microsoft Graph list items (simulated locally; OData nextLink pagination)."
+base_url: "http://mockapi:8000"
+endpoint: "/api/jobs/sharepoint"
+file_location: ""
+auth:
+  method: "oauth2_client_credentials"
+  header_name: ""
+  credential_ref: ""
+  client_id_ref: "env:HRFLOW_OAUTH_CLIENT_ID"
+  client_secret_ref: "env:HRFLOW_OAUTH_CLIENT_SECRET"
+  token_url: "http://mockapi:8000/oauth/token"
+  scope: "https://graph.microsoft.com/.default"
+  username: ""
+  host_key_fingerprint: ""
+timeout: 30
+rate_limit: 120
+pagination:
+  page_size: 5
+  max_pages: 100
+sync_interval: 15
+import_mode: full
+timezone: UTC
+grace_period_hours: 24
+contract_verified: false
+allowed_apply_domains: {  }
+field_mapping: {  }
+weight: 9

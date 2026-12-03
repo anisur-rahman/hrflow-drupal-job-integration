@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: States
+vid: states
+description: States, provinces and regions (USPS codes for the United States).
+weight: 0
+new_revision: false

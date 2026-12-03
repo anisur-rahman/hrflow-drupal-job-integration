@@ -1,0 +1,49 @@
+hrflow_job_import.admin_overview:
+  title: 'HRFlow'
+  description: 'HRFlow Career Connect job integrations, reports and settings.'
+  route_name: hrflow_job_import.admin_overview
+  parent: system.admin
+  weight: -5
+hrflow_job_import.jobs_overview:
+  title: 'Job integrations'
+  description: 'Providers, synchronization, errors and queues.'
+  route_name: hrflow_job_import.jobs_overview
+  parent: hrflow_job_import.admin_overview
+  weight: 0
+entity.hrflow_job_provider.collection:
+  title: 'Job sources'
+  description: 'Configure recruitment providers, schedules and authentication.'
+  route_name: entity.hrflow_job_provider.collection
+  parent: hrflow_job_import.jobs_overview
+  weight: 1
+hrflow_job_import.upload:
+  title: 'Upload JSON or CSV'
+  description: 'Preview field mappings, dry-run and import a job file.'
+  route_name: hrflow_job_import.upload
+  parent: hrflow_job_import.jobs_overview
+  weight: 2
+hrflow_job_import.history:
+  title: 'Synchronization history'
+  route_name: hrflow_job_import.history
+  parent: hrflow_job_import.jobs_overview
+  weight: 3
+hrflow_job_import.errors:
+  title: 'Errors and quarantine'
+  route_name: hrflow_job_import.errors
+  parent: hrflow_job_import.jobs_overview
+  weight: 4
+hrflow_job_import.duplicates:
+  title: 'Duplicate review'
+  route_name: hrflow_job_import.duplicates
+  parent: hrflow_job_import.jobs_overview
+  weight: 5
+hrflow_job_import.queue:
+  title: 'Queue'
+  route_name: hrflow_job_import.queue
+  parent: hrflow_job_import.jobs_overview
+  weight: 6
+hrflow_job_import.settings:
+  title: 'Settings'
+  route_name: hrflow_job_import.settings
+  parent: hrflow_job_import.jobs_overview
+  weight: 9

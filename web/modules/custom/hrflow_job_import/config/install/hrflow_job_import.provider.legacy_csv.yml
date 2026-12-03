@@ -1,0 +1,33 @@
+langcode: en
+status: true
+dependencies: {  }
+id: legacy_csv
+label: "Legacy recruitment system (CSV)"
+plugin: csv
+description: "Nightly CSV export transformed to JSON records."
+base_url: "http://mockapi:8000"
+endpoint: "/files/legacy-jobs.csv"
+file_location: ""
+auth:
+  method: "none"
+  header_name: ""
+  credential_ref: ""
+  client_id_ref: ""
+  client_secret_ref: ""
+  token_url: ""
+  scope: ""
+  username: ""
+  host_key_fingerprint: ""
+timeout: 30
+rate_limit: 120
+pagination:
+  page_size: 0
+  max_pages: 100
+sync_interval: 15
+import_mode: full
+timezone: America/New_York
+grace_period_hours: 24
+contract_verified: false
+allowed_apply_domains: {  }
+field_mapping: {  }
+weight: 8

@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Technical Skills
+vid: technical_skills
+description: Skills and technologies requested by employers.
+weight: 0
+new_revision: false

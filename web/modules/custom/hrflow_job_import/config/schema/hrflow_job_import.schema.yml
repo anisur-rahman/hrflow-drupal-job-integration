@@ -1,0 +1,186 @@
+hrflow_job_import.settings:
+  type: config_object
+  label: 'HRFlow job import settings'
+  mapping:
+    batch_size:
+      type: integer
+      label: 'Batch size'
+    queue_time_limit:
+      type: integer
+      label: 'Queue time limit per cron run (seconds)'
+    max_retries:
+      type: integer
+      label: 'Maximum retries before dead-letter'
+    backoff_base_seconds:
+      type: integer
+      label: 'Exponential backoff base'
+    backoff_max_seconds:
+      type: integer
+      label: 'Maximum backoff'
+    max_payload_bytes:
+      type: integer
+      label: 'Maximum HTTP response size'
+    max_upload_bytes:
+      type: integer
+      label: 'Maximum upload size'
+    max_records_per_run:
+      type: integer
+      label: 'Maximum records per run'
+    http_timeout:
+      type: integer
+      label: 'Default HTTP timeout'
+    http_max_attempts:
+      type: integer
+      label: 'HTTP attempts per request'
+    max_retry_after_seconds:
+      type: integer
+      label: 'Maximum Retry-After honoured inline'
+    default_grace_period_hours:
+      type: integer
+      label: 'Default reconciliation grace period'
+    reconciliation_max_missing_ratio:
+      type: float
+      label: 'Abort reconciliation when more than this ratio of jobs is missing'
+    reconciliation_min_records:
+      type: integer
+      label: 'Minimum records required in a snapshot before reconciliation'
+    invalid_ratio_abort_threshold:
+      type: float
+      label: 'Treat a snapshot as untrustworthy when this ratio of records is invalid'
+    schedules:
+      type: mapping
+      label: 'Schedules (seconds)'
+      mapping:
+        fetch:
+          type: integer
+        queue:
+          type: integer
+        expire:
+          type: integer
+        reconcile:
+          type: integer
+        report:
+          type: integer
+        cleanup:
+          type: integer
+    retention:
+      type: mapping
+      label: 'Retention (days)'
+      mapping:
+        sync_runs_days:
+          type: integer
+        audit_days:
+          type: integer
+        quarantine_days:
+          type: integer
+    currencies:
+      type: sequence
+      label: 'USD conversion rates used only for salary comparison'
+      sequence:
+        type: float
+    annualization:
+      type: sequence
+      label: 'Multipliers that convert a salary period to a year'
+      sequence:
+        type: integer
+    notify_email:
+      type: email
+      label: 'Failure notification address'
+    notify_on_failure:
+      type: boolean
+      label: 'Notify administrators of failures'
+    allowed_apply_url_schemes:
+      type: sequence
+      sequence:
+        type: string
+    blocked_apply_hosts:
+      type: sequence
+      sequence:
+        type: string
+
+hrflow_job_import.provider.*:
+  type: config_entity
+  label: 'Recruitment provider'
+  mapping:
+    id:
+      type: machine_name
+      label: 'Provider ID'
+    label:
+      type: required_label
+      label: 'Label'
+    status:
+      type: boolean
+      label: 'Enabled'
+    plugin:
+      type: string
+      label: 'Provider plugin'
+    description:
+      type: text
+      label: 'Description'
+    base_url:
+      type: string
+      label: 'Base URL'
+    endpoint:
+      type: string
+      label: 'Endpoint path or object key'
+    file_location:
+      type: string
+      label: 'File location'
+    auth:
+      type: mapping
+      label: 'Authentication (references only, never secrets)'
+      mapping:
+        method:
+          type: string
+        header_name:
+          type: string
+        credential_ref:
+          type: string
+        client_id_ref:
+          type: string
+        client_secret_ref:
+          type: string
+        token_url:
+          type: string
+        scope:
+          type: string
+        username:
+          type: string
+        host_key_fingerprint:
+          type: string
+    timeout:
+      type: integer
+    rate_limit:
+      type: integer
+      label: 'Requests per minute'
+    pagination:
+      type: mapping
+      mapping:
+        page_size:
+          type: integer
+        max_pages:
+          type: integer
+    sync_interval:
+      type: integer
+      label: 'Synchronization interval (minutes)'
+    import_mode:
+      type: string
+      label: 'full or incremental'
+    timezone:
+      type: string
+    grace_period_hours:
+      type: integer
+    contract_verified:
+      type: boolean
+      label: 'Provider API contract verified'
+    allowed_apply_domains:
+      type: sequence
+      sequence:
+        type: string
+    field_mapping:
+      type: sequence
+      label: 'Canonical field to source path overrides'
+      sequence:
+        type: string
+    weight:
+      type: integer

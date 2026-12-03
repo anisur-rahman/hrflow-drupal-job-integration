@@ -1,0 +1,657 @@
+{
+  "source": "usajobs",
+  "generated_at": "2026-12-02T08:00:00Z",
+  "total_jobs": 14,
+  "jobs": [
+    {
+      "job_id": "USA-10001",
+      "title": "Lead Drupal Developer",
+      "agency": "National Weather Analytics Service",
+      "department": "Data Science",
+      "job_category": "Information Technology",
+      "description": "<p>National Weather Analytics Service is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Denver",
+        "state": "CO",
+        "country": "USA",
+        "zip": "80202"
+      },
+      "salary": {
+        "minimum": 45,
+        "maximum": 72,
+        "currency": "USD",
+        "period": "hour"
+      },
+      "employment_type": "Full-time",
+      "work_arrangement": "Remote",
+      "security_clearance": "Secret",
+      "posted_date": "2026-11-04",
+      "closing_date": "2026-12-27",
+      "updated_at": "2026-12-02T09:00:00Z",
+      "skills": [
+        "JavaScript",
+        "USWDS",
+        "WCAG"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10001",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10002",
+      "title": "Frontend Accessibility Engineer",
+      "agency": "National Weather Analytics Service",
+      "department": "Data Science",
+      "job_category": "Information Technology",
+      "description": "<p>National Weather Analytics Service is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "zip": "10001"
+      },
+      "salary": {
+        "minimum": 150000,
+        "maximum": 199000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Part Time",
+      "work_arrangement": "Onsite",
+      "security_clearance": "Public Trust",
+      "posted_date": "2026-11-22",
+      "closing_date": "2027-02-08",
+      "updated_at": "2026-12-02T09:00:00Z",
+      "skills": [
+        "JavaScript",
+        "USWDS",
+        "WCAG"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10002",
+      "status": "open",
+      "featured": true
+    },
+    {
+      "job_id": "USA-10003",
+      "title": "Frontend Accessibility Engineer",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "job_category": "Information Technology",
+      "description": "<p>Federal Cyber Defense Agency is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members",
+        "Support Section 508 and WCAG 2.2 AA requirements"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "zip": "10001"
+      },
+      "salary": {
+        "minimum": 160000,
+        "maximum": 181000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "work_arrangement": "Hybrid",
+      "security_clearance": "None",
+      "posted_date": "2026-11-15",
+      "closing_date": "2026-11-28",
+      "updated_at": "2026-11-15T13:00:00Z",
+      "skills": [
+        "JavaScript",
+        "USWDS",
+        "WCAG"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10003",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10004",
+      "title": "AI Machine Learning Engineer",
+      "agency": "National Weather Analytics Service",
+      "department": "Data Science",
+      "job_category": "AI and Machine Learning",
+      "description": "<p>National Weather Analytics Service is hiring a <strong>AI Machine Learning Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Senior",
+      "location": {
+        "city": "Raleigh",
+        "state": "NC",
+        "country": "USA",
+        "zip": "27601"
+      },
+      "salary": {
+        "minimum": 154000,
+        "maximum": 183000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Part Time",
+      "work_arrangement": "Onsite",
+      "security_clearance": "None",
+      "posted_date": "2026-11-17",
+      "closing_date": "2027-01-25",
+      "updated_at": "2026-11-17T13:00:00Z",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "MLOps",
+        "AWS"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10004",
+      "status": "closed",
+      "featured": false,
+      "additional_locations": [
+        {
+          "city": "Arlington",
+          "state": "VA",
+          "country": "USA",
+          "zip": "22201"
+        },
+        {
+          "city": "Seattle",
+          "state": "WA",
+          "country": "USA",
+          "zip": "98101"
+        }
+      ]
+    },
+    {
+      "job_id": "USA-10005",
+      "title": "Cybersecurity Analyst",
+      "agency": "Office of Digital Citizen Services",
+      "department": "Digital Services",
+      "job_category": "Cybersecurity",
+      "description": "<p>Office of Digital Citizen Services is hiring a <strong>Cybersecurity Analyst</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Newark",
+        "state": "NJ",
+        "country": "USA",
+        "zip": "07102"
+      },
+      "salary": {
+        "minimum": 71000,
+        "maximum": 89000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "work_arrangement": "Onsite",
+      "security_clearance": null,
+      "posted_date": "2026-11-22",
+      "closing_date": "2027-02-06",
+      "updated_at": "2026-11-22T13:00:00Z",
+      "skills": [
+        "SIEM",
+        "Incident Response",
+        "NIST 800-53"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10005",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10006",
+      "title": "Program Manager, Digital Modernization",
+      "agency": "Office of Digital Citizen Services",
+      "department": "Digital Services",
+      "job_category": "Program Management",
+      "description": "<p>Office of Digital Citizen Services is hiring a <strong>Program Manager, Digital Modernization</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members",
+        "Support Section 508 and WCAG 2.2 AA requirements"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Senior",
+      "location": {
+        "city": "Bethesda",
+        "state": "MD",
+        "country": "USA",
+        "zip": "20814"
+      },
+      "salary": {
+        "minimum": 113000,
+        "maximum": 146000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full-time",
+      "work_arrangement": "Onsite",
+      "security_clearance": "Top Secret",
+      "posted_date": "2026-10-18",
+      "closing_date": "2027-02-10",
+      "updated_at": "2026-10-18T13:00:00Z",
+      "apply_url": "https://usajobs.example.com/job/USA-10006",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10007",
+      "title": "Frontend Accessibility Engineer",
+      "agency": "Federal Commerce Data Office",
+      "department": "Artificial Intelligence",
+      "job_category": "Information Technology",
+      "description": "<p>Federal Commerce Data Office is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Newark",
+        "state": "NJ",
+        "country": "USA",
+        "zip": "07102"
+      },
+      "salary": {
+        "minimum": 70000,
+        "maximum": 120000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "work_arrangement": "Remote",
+      "security_clearance": "Top Secret",
+      "posted_date": "2026-10-25",
+      "closing_date": "2027-03-11",
+      "updated_at": "2026-12-02T09:00:00Z",
+      "skills": [
+        "JavaScript",
+        "USWDS",
+        "WCAG"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10007",
+      "status": "closed",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10008",
+      "title": "Site Reliability Engineer",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "job_category": "DevOps",
+      "description": "<p>Federal Cyber Defense Agency is hiring a <strong>Site Reliability Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA",
+        "zip": "20001"
+      },
+      "salary": {
+        "minimum": 76000,
+        "maximum": 93000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "FULL_TIME",
+      "work_arrangement": "Remote",
+      "security_clearance": "Public Trust",
+      "posted_date": "2026-11-19",
+      "closing_date": "2027-01-05",
+      "updated_at": "2026-11-19T13:00:00Z",
+      "skills": [
+        "Kubernetes",
+        "Prometheus",
+        "Go"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10008",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10009",
+      "title": "Generative AI Platform Engineer",
+      "agency": "National Energy Research Administration",
+      "department": "Information Technology",
+      "job_category": "AI and Machine Learning",
+      "description": "<p>National Energy Research Administration is hiring a <strong>Generative AI Platform Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members",
+        "Support Section 508 and WCAG 2.2 AA requirements"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Senior",
+      "location": {
+        "city": "Newark",
+        "state": "NJ",
+        "country": "USA",
+        "zip": "07102"
+      },
+      "salary": {
+        "minimum": 83000,
+        "maximum": 111000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full-time",
+      "work_arrangement": "Remote",
+      "security_clearance": "Secret",
+      "posted_date": "2026-10-22",
+      "closing_date": "2026-12-17",
+      "updated_at": "2026-10-22T13:00:00Z",
+      "skills": [
+        "Python",
+        "LLM",
+        "Kubernetes"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10009",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10010",
+      "title": "Junior Web Developer",
+      "agency": "National Energy Research Administration",
+      "department": "Information Technology",
+      "job_category": "Information Technology",
+      "description": "<p>National Energy Research Administration is hiring a <strong>Junior Web Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Entry",
+      "location": {
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "zip": "10001"
+      },
+      "salary": {
+        "minimum": 72000,
+        "maximum": 126000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Part Time",
+      "work_arrangement": "Remote",
+      "security_clearance": "Public Trust",
+      "posted_date": "2026-11-30",
+      "closing_date": "2027-01-10",
+      "updated_at": "2026-11-30T13:00:00Z",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10010",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10011",
+      "title": "Cybersecurity Analyst",
+      "agency": "Department of Veterans Benefits Administration",
+      "department": "Engineering",
+      "job_category": "Cybersecurity",
+      "description": "<p>Department of Veterans Benefits Administration is hiring a <strong>Cybersecurity Analyst</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Washington",
+        "state": "DC",
+        "country": "USA",
+        "zip": "20001"
+      },
+      "salary": {
+        "minimum": 128000,
+        "maximum": 181000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full Time",
+      "work_arrangement": "Hybrid",
+      "security_clearance": "Top Secret",
+      "posted_date": "2026-11-28",
+      "closing_date": "2027-03-07",
+      "updated_at": "2026-11-28T13:00:00Z",
+      "skills": [
+        "SIEM",
+        "Incident Response",
+        "NIST 800-53"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10011",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10012",
+      "title": "Python Full Stack Developer",
+      "agency": "National Energy Research Administration",
+      "department": "Information Technology",
+      "job_category": "Information Technology",
+      "description": "<p>National Energy Research Administration is hiring a <strong>Python Full Stack Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members",
+        "Support Section 508 and WCAG 2.2 AA requirements"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Newark",
+        "state": "NJ",
+        "country": "USA",
+        "zip": "07102"
+      },
+      "salary": {
+        "minimum": 99000,
+        "maximum": 135000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full-time",
+      "work_arrangement": "Remote",
+      "security_clearance": "None",
+      "posted_date": "2026-11-17",
+      "closing_date": "2026-12-12",
+      "updated_at": "2026-11-17T13:00:00Z",
+      "skills": [
+        "Python",
+        "React",
+        "PostgreSQL"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10012",
+      "status": "open",
+      "featured": false
+    },
+    {
+      "job_id": "USA-10013",
+      "title": "Site Reliability Engineer",
+      "agency": "Federal Commerce Data Office",
+      "department": "Artificial Intelligence",
+      "job_category": "DevOps",
+      "description": "<p>Federal Commerce Data Office is hiring a <strong>Site Reliability Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Denver",
+        "state": "CO",
+        "country": "USA",
+        "zip": "80202"
+      },
+      "salary": {
+        "minimum": 100000,
+        "maximum": 136000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Part Time",
+      "work_arrangement": "Hybrid",
+      "security_clearance": "Secret",
+      "posted_date": "2026-11-25",
+      "closing_date": "2027-01-12",
+      "updated_at": "2026-11-25T13:00:00Z",
+      "skills": [
+        "Kubernetes",
+        "Prometheus",
+        "Go"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10013",
+      "status": "open",
+      "featured": false,
+      "additional_locations": [
+        {
+          "city": "Raleigh",
+          "state": "NC",
+          "country": "USA",
+          "zip": "27601"
+        }
+      ]
+    },
+    {
+      "job_id": "USA-10014",
+      "title": "Financial Analyst",
+      "agency": "Federal Cyber Defense Agency",
+      "department": "Cybersecurity",
+      "job_category": "Finance",
+      "description": "<p>Federal Cyber Defense Agency is hiring a <strong>Financial Analyst</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "responsibilities": [
+        "Design, build and maintain production services",
+        "Participate in code reviews and architecture discussions",
+        "Document systems and mentor team members"
+      ],
+      "qualifications": {
+        "required": "U.S. citizenship required. One year of specialized experience equivalent to the next lower grade.",
+        "preferred": "Experience supporting federal digital services.",
+        "education": "Bachelor's degree or equivalent experience"
+      },
+      "experience_level": "Mid",
+      "location": {
+        "city": "Bethesda",
+        "state": "MD",
+        "country": "USA",
+        "zip": "20814"
+      },
+      "salary": {
+        "minimum": 152000,
+        "maximum": 194000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "employment_type": "Full-time",
+      "work_arrangement": "Hybrid",
+      "security_clearance": "Top Secret",
+      "posted_date": "2026-11-13",
+      "closing_date": "2026-12-26",
+      "updated_at": "2026-11-13T13:00:00Z",
+      "skills": [
+        "Excel",
+        "Budget Formulation"
+      ],
+      "apply_url": "https://usajobs.example.com/job/USA-10014",
+      "status": "open",
+      "featured": false
+    }
+  ],
+  "_removed_job_ids": [
+    "USA-10015",
+    "USA-10016"
+  ]
+}

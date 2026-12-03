@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {  }
+id: integration_administrator
+label: 'Integration administrator'
+weight: 6
+is_admin: false
+permissions: {  }

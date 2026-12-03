@@ -1,0 +1,124 @@
+hrflow_job_import.admin_overview:
+  path: '/admin/hrflow'
+  defaults:
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+    _title: 'HRFlow'
+  requirements:
+    _permission: 'view hrflow job sync history'
+
+hrflow_job_import.jobs_overview:
+  path: '/admin/hrflow/jobs'
+  defaults:
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+    _title: 'Job integrations'
+  requirements:
+    _permission: 'view hrflow job sync history'
+
+entity.hrflow_job_provider.enable:
+  path: '/admin/hrflow/jobs/sources/{hrflow_job_provider}/enable'
+  defaults:
+    _controller: '\Drupal\hrflow_job_import\Controller\ProviderController::enable'
+  requirements:
+    _permission: 'administer hrflow job providers'
+    _csrf_token: 'TRUE'
+
+entity.hrflow_job_provider.disable:
+  path: '/admin/hrflow/jobs/sources/{hrflow_job_provider}/disable'
+  defaults:
+    _controller: '\Drupal\hrflow_job_import\Controller\ProviderController::disable'
+  requirements:
+    _permission: 'administer hrflow job providers'
+    _csrf_token: 'TRUE'
+
+hrflow_job_import.provider_sync:
+  path: '/admin/hrflow/jobs/sources/{hrflow_job_provider}/sync'
+  defaults:
+    _form: '\Drupal\hrflow_job_import\Form\ProviderOperationForm'
+    _title: 'Synchronize provider'
+    operation: sync
+  requirements:
+    _permission: 'run hrflow job sync'
+
+hrflow_job_import.provider_test:
+  path: '/admin/hrflow/jobs/sources/{hrflow_job_provider}/test'
+  defaults:
+    _form: '\Drupal\hrflow_job_import\Form\ProviderOperationForm'
+    _title: 'Test provider connection'
+    operation: test
+  requirements:
+    _permission: 'run hrflow job sync'
+
+hrflow_job_import.provider_reconcile:
+  path: '/admin/hrflow/jobs/sources/{hrflow_job_provider}/reconcile'
+  defaults:
+    _form: '\Drupal\hrflow_job_import\Form\ProviderOperationForm'
+    _title: 'Reconcile missing jobs'
+    operation: reconcile
+  requirements:
+    _permission: 'run hrflow job sync'
+
+hrflow_job_import.upload:
+  path: '/admin/hrflow/jobs/upload'
+  defaults:
+    _form: '\Drupal\hrflow_job_import\Form\UploadForm'
+    _title: 'Upload job file'
+  requirements:
+    _permission: 'upload hrflow job files'
+
+hrflow_job_import.history:
+  path: '/admin/hrflow/jobs/history'
+  defaults:
+    _controller: '\Drupal\hrflow_job_import\Controller\HistoryController::list'
+    _title: 'Synchronization history'
+  requirements:
+    _permission: 'view hrflow job sync history'
+
+hrflow_job_import.history_run:
+  path: '/admin/hrflow/jobs/history/{run_id}'
+  defaults:
+    _controller: '\Drupal\hrflow_job_import\Controller\HistoryController::run'
+    _title: 'Synchronization run'
+  requirements:
+    _permission: 'view hrflow job sync history'
+    run_id: '\d+'
+
+hrflow_job_import.errors:
+  path: '/admin/hrflow/jobs/errors'
+  defaults:
+    _form: '\Drupal\hrflow_job_import\Form\ErrorsForm'
+    _title: 'Failed and quarantined records'
+  requirements:
+    _permission: 'view hrflow job errors'
+
+hrflow_job_import.error_detail:
+  path: '/admin/hrflow/jobs/errors/{id}'
+  defaults:
+    _controller: '\Drupal\hrflow_job_import\Controller\HistoryController::error'
+    _title: 'Quarantined record'
+  requirements:
+    _permission: 'view hrflow job errors'
+    id: '\d+'
+
+hrflow_job_import.duplicates:
+  path: '/admin/hrflow/jobs/duplicates'
+  defaults:
+    _form: '\Drupal\hrflow_job_import\Form\DuplicatesForm'
+    _title: 'Potential duplicate jobs'
+  requirements:
+    _permission: 'manage hrflow job duplicates'
+
+hrflow_job_import.queue:
+  path: '/admin/hrflow/jobs/queue'
+  defaults:
+    _form: '\Drupal\hrflow_job_import\Form\QueueForm'
+    _title: 'Queue management'
+  requirements:
+    _permission: 'run hrflow job sync'
+
+hrflow_job_import.settings:
+  path: '/admin/hrflow/jobs/settings'
+  defaults:
+    _form: '\Drupal\hrflow_job_import\Form\SettingsForm'
+    _title: 'Integration settings'
+  requirements:
+    _permission: 'administer hrflow job import settings'

@@ -1,0 +1,283 @@
+{
+  "agency": "TalentBridge Staffing (fictional)",
+  "feed_type": "full_snapshot",
+  "exported": "2026-12-01T05:00:00Z",
+  "positions": [
+    {
+      "reference": "TB-7700",
+      "role": "Python Full Stack Developer",
+      "client": "Enterprise Technology Group",
+      "sector": "Engineering",
+      "where": [
+        {
+          "city": "Washington",
+          "state": "DC",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Temp",
+      "remote": "Remote",
+      "rate": "$111K-$168K",
+      "summary": "<p>HRFlow Technologies is hiring a <strong>Python Full Stack Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "Python",
+        "React",
+        "PostgreSQL"
+      ],
+      "clearance_required": "Secret",
+      "posted": "December 01, 2026",
+      "expires": "March 19, 2027",
+      "apply": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030001"
+    },
+    {
+      "reference": "TB-7701",
+      "role": "Site Reliability Engineer",
+      "client": "Tailspin Analytics",
+      "sector": "Data Science",
+      "where": [
+        {
+          "city": "Washington",
+          "state": "DC",
+          "country": "USA"
+        },
+        {
+          "city": "Newark",
+          "state": "NJ",
+          "country": "USA"
+        },
+        {
+          "city": "Raleigh",
+          "state": "NC",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Contract",
+      "remote": "Hybrid",
+      "rate": "$168K-$183K",
+      "summary": "<p>Tailspin Analytics is hiring a <strong>Site Reliability Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "Kubernetes",
+        "Prometheus",
+        "Go"
+      ],
+      "clearance_required": "None",
+      "posted": "November 29, 2026",
+      "expires": "January 13, 2027",
+      "apply": "https://talentbridge.example.com/apply/TB-7701"
+    },
+    {
+      "reference": "TB-7702",
+      "role": "Junior Web Developer",
+      "client": "Woodgrove Public Sector",
+      "sector": "Consulting",
+      "where": [
+        {
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Temp",
+      "remote": "Onsite",
+      "rate": "$68-$102/hr",
+      "summary": "<p>Woodgrove Public Sector is hiring a <strong>Junior Web Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "clearance_required": "Public Trust",
+      "posted": "November 05, 2026",
+      "expires": "March 02, 2027",
+      "apply": "https://talentbridge.example.com/apply/TB-7702"
+    },
+    {
+      "reference": "TB-7703",
+      "role": "Program Manager, Digital Modernization",
+      "client": "Contoso Financial Services",
+      "sector": "Finance",
+      "where": [
+        {
+          "city": "Raleigh",
+          "state": "NC",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Contract",
+      "remote": "Hybrid",
+      "rate": "$94K-$146K",
+      "summary": "<p>Contoso Financial Services is hiring a <strong>Program Manager, Digital Modernization</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "Agile",
+        "PMP"
+      ],
+      "clearance_required": "Public Trust",
+      "posted": "November 27, 2026",
+      "expires": "February 16, 2027",
+      "apply": "https://talentbridge.example.com/apply/TB-7703"
+    },
+    {
+      "reference": "TB-7704",
+      "role": "IT Specialist (Systems Administration)",
+      "client": "HRFlow Technologies",
+      "sector": "Engineering",
+      "where": [
+        {
+          "city": "Washington",
+          "state": "DC",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Contract",
+      "remote": "Remote",
+      "rate": "$112K-$163K",
+      "summary": "<p>HRFlow Technologies is hiring a <strong>IT Specialist (Systems Administration)</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "Linux",
+        "Windows Server",
+        "Ansible"
+      ],
+      "clearance_required": "Top Secret",
+      "posted": "November 08, 2026",
+      "expires": "December 29, 2026",
+      "apply": "https://talentbridge.example.com/apply/TB-7704"
+    },
+    {
+      "reference": "TB-7705",
+      "role": "Junior Web Developer",
+      "client": "Woodgrove Public Sector",
+      "sector": "Consulting",
+      "where": [
+        {
+          "city": "Austin",
+          "state": "TX",
+          "country": "USA"
+        },
+        {
+          "city": "Denver",
+          "state": "CO",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Contract-to-hire",
+      "remote": "Remote",
+      "rate": "$55-$78/hr",
+      "summary": "<p>Woodgrove Public Sector is hiring a <strong>Junior Web Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "clearance_required": "Top Secret",
+      "posted": "November 02, 2026",
+      "expires": "January 02, 2027",
+      "apply": "https://talentbridge.example.com/apply/TB-7705"
+    },
+    {
+      "reference": "TB-7706",
+      "role": "Frontend Accessibility Engineer",
+      "client": "Enterprise Technology Group",
+      "sector": "Engineering",
+      "where": [
+        {
+          "city": "Arlington",
+          "state": "VA",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Contract-to-hire",
+      "remote": "Onsite",
+      "rate": "$48-$66/hr",
+      "summary": "<p>Enterprise Technology Group is hiring a <strong>Frontend Accessibility Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "JavaScript",
+        "USWDS",
+        "WCAG"
+      ],
+      "clearance_required": "Public Trust",
+      "posted": "October 28, 2026",
+      "expires": "February 23, 2027",
+      "apply": "https://talentbridge.example.com/apply/TB-7706"
+    },
+    {
+      "reference": "TB-7707",
+      "role": "Senior Drupal Developer",
+      "client": "Enterprise Technology Group",
+      "sector": "Engineering",
+      "where": [
+        {
+          "city": "Arlington",
+          "state": "VA",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Contract-to-hire",
+      "remote": "Onsite",
+      "rate": "$39-$57/hr",
+      "summary": "<p>Enterprise Technology Group is hiring a <strong>Senior Drupal Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "Drupal",
+        "PHP",
+        "MySQL",
+        "Twig",
+        "AWS"
+      ],
+      "clearance_required": "TS/SCI",
+      "posted": "December 01, 2026",
+      "expires": "December 17, 2026",
+      "apply": "https://talentbridge.example.com/apply/TB-7707"
+    },
+    {
+      "reference": "TB-7708",
+      "role": "Cloud Security Engineer",
+      "client": "Fabrikam Cloud Labs",
+      "sector": "DevOps",
+      "where": [
+        {
+          "city": "Bethesda",
+          "state": "MD",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Contract",
+      "remote": "Hybrid",
+      "rate": "$73K-$122K",
+      "summary": "<p>Fabrikam Cloud Labs is hiring a <strong>Cloud Security Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "AWS",
+        "Zero Trust",
+        "Terraform"
+      ],
+      "clearance_required": "Secret",
+      "posted": "November 30, 2026",
+      "expires": "January 03, 2027",
+      "apply": "https://talentbridge.example.com/apply/TB-7708"
+    },
+    {
+      "reference": "TB-7709",
+      "role": "Drupal Site Builder",
+      "client": "Tailspin Analytics",
+      "sector": "Data Science",
+      "where": [
+        {
+          "city": "Washington",
+          "state": "DC",
+          "country": "USA"
+        }
+      ],
+      "contract_type": "Contract",
+      "remote": "Hybrid",
+      "rate": "$76-$112/hr",
+      "summary": "<p>Tailspin Analytics is hiring a <strong>Drupal Site Builder</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "requirements": [
+        "Drupal",
+        "Views",
+        "Accessibility"
+      ],
+      "clearance_required": "None",
+      "posted": "October 20, 2026",
+      "expires": "March 28, 2027",
+      "apply": "https://talentbridge.example.com/apply/TB-7709"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+entity.hrflow_job_provider.edit_form:
+  route_name: entity.hrflow_job_provider.edit_form
+  base_route: entity.hrflow_job_provider.edit_form
+  title: Edit
+hrflow_job_import.provider_sync:
+  route_name: hrflow_job_import.provider_sync
+  base_route: entity.hrflow_job_provider.edit_form
+  title: Synchronize
+hrflow_job_import.provider_test:
+  route_name: hrflow_job_import.provider_test
+  base_route: entity.hrflow_job_provider.edit_form
+  title: 'Test connection'
+hrflow_job_import.provider_reconcile:
+  route_name: hrflow_job_import.provider_reconcile
+  base_route: entity.hrflow_job_provider.edit_form
+  title: Reconcile

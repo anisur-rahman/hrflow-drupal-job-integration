@@ -1,4 +1,0 @@
-services:
-  hrflow_jobs.importer:
-    class: Drupal\hrflow_jobs\Service\Importer
-    arguments: ['@entity_type.manager', '@lock', '@logger.factory']

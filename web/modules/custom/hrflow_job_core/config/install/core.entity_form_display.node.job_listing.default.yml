@@ -1,0 +1,310 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.job_listing.field_apply_url
+  - field.field.node.job_listing.field_checksum
+  - field.field.node.job_listing.field_city
+  - field.field.node.job_listing.field_closing_date
+  - field.field.node.job_listing.field_country
+  - field.field.node.job_listing.field_currency
+  - field.field.node.job_listing.field_department
+  - field.field.node.job_listing.field_education
+  - field.field.node.job_listing.field_employer_logo
+  - field.field.node.job_listing.field_employment_type
+  - field.field.node.job_listing.field_experience_level
+  - field.field.node.job_listing.field_external_id
+  - field.field.node.job_listing.field_featured
+  - field.field.node.job_listing.field_job_category
+  - field.field.node.job_listing.field_job_source
+  - field.field.node.job_listing.field_job_status
+  - field.field.node.job_listing.field_last_seen
+  - field.field.node.job_listing.field_last_sync
+  - field.field.node.job_listing.field_locations
+  - field.field.node.job_listing.field_organization
+  - field.field.node.job_listing.field_posted_date
+  - field.field.node.job_listing.field_preferred_qualifications
+  - field.field.node.job_listing.field_provider_id
+  - field.field.node.job_listing.field_required_qualifications
+  - field.field.node.job_listing.field_responsibilities
+  - field.field.node.job_listing.field_salary_annual_max
+  - field.field.node.job_listing.field_salary_annual_min
+  - field.field.node.job_listing.field_salary_max
+  - field.field.node.job_listing.field_salary_min
+  - field.field.node.job_listing.field_salary_period
+  - field.field.node.job_listing.field_security_clearance
+  - field.field.node.job_listing.field_skills
+  - field.field.node.job_listing.field_source_updated
+  - field.field.node.job_listing.field_state
+  - field.field.node.job_listing.field_sync_run_id
+  - field.field.node.job_listing.field_work_arrangement
+  - field.field.node.job_listing.field_zip_code
+  - node.type.job_listing
+  module:
+  - datetime
+  - link
+  - media_library
+  - options
+  - path
+  - text
+id: node.job_listing.default
+targetEntityType: node
+bundle: job_listing
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {}
+  field_external_id:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings: &id001
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_job_source:
+    type: options_select
+    weight: 3
+    region: content
+    settings: &id002 {}
+    third_party_settings: {}
+  field_provider_id:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: *id001
+    third_party_settings: {}
+  field_organization:
+    type: options_select
+    weight: 5
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_department:
+    type: options_select
+    weight: 6
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_job_category:
+    type: options_buttons
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_responsibilities:
+    type: text_textarea
+    weight: 8
+    region: content
+    settings: &id003
+      rows: 5
+      placeholder: ''
+    third_party_settings: {}
+  field_required_qualifications:
+    type: text_textarea
+    weight: 9
+    region: content
+    settings: *id003
+    third_party_settings: {}
+  field_preferred_qualifications:
+    type: text_textarea
+    weight: 10
+    region: content
+    settings: *id003
+    third_party_settings: {}
+  field_skills:
+    type: entity_reference_autocomplete_tags
+    weight: 11
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_education:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings: *id001
+    third_party_settings: {}
+  field_experience_level:
+    type: options_select
+    weight: 13
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_city:
+    type: string_textfield
+    weight: 14
+    region: content
+    settings: *id001
+    third_party_settings: {}
+  field_state:
+    type: options_select
+    weight: 15
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_country:
+    type: options_select
+    weight: 16
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_zip_code:
+    type: string_textfield
+    weight: 17
+    region: content
+    settings: *id001
+    third_party_settings: {}
+  field_locations:
+    type: string_textfield
+    weight: 18
+    region: content
+    settings: *id001
+    third_party_settings: {}
+  field_salary_min:
+    type: number
+    weight: 19
+    region: content
+    settings: &id004
+      placeholder: ''
+    third_party_settings: {}
+  field_salary_max:
+    type: number
+    weight: 20
+    region: content
+    settings: *id004
+    third_party_settings: {}
+  field_salary_annual_min:
+    type: number
+    weight: 21
+    region: content
+    settings: *id004
+    third_party_settings: {}
+  field_salary_annual_max:
+    type: number
+    weight: 22
+    region: content
+    settings: *id004
+    third_party_settings: {}
+  field_currency:
+    type: options_select
+    weight: 23
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_salary_period:
+    type: options_select
+    weight: 24
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_employment_type:
+    type: options_select
+    weight: 25
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_work_arrangement:
+    type: options_select
+    weight: 26
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_security_clearance:
+    type: options_select
+    weight: 27
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_posted_date:
+    type: datetime_default
+    weight: 28
+    region: content
+    settings: &id005 {}
+    third_party_settings: {}
+  field_closing_date:
+    type: datetime_default
+    weight: 29
+    region: content
+    settings: *id005
+    third_party_settings: {}
+  field_apply_url:
+    type: link_default
+    weight: 30
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {}
+  field_employer_logo:
+    type: media_library_widget
+    weight: 31
+    region: content
+    settings:
+      media_types: []
+    third_party_settings: {}
+  field_featured:
+    type: boolean_checkbox
+    weight: 32
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {}
+  field_job_status:
+    type: options_select
+    weight: 33
+    region: content
+    settings: *id002
+    third_party_settings: {}
+  field_last_sync:
+    type: datetime_default
+    weight: 34
+    region: content
+    settings: *id005
+    third_party_settings: {}
+  field_last_seen:
+    type: datetime_default
+    weight: 35
+    region: content
+    settings: *id005
+    third_party_settings: {}
+  field_source_updated:
+    type: datetime_default
+    weight: 36
+    region: content
+    settings: *id005
+    third_party_settings: {}
+  field_checksum:
+    type: string_textfield
+    weight: 37
+    region: content
+    settings: *id001
+    third_party_settings: {}
+  field_sync_run_id:
+    type: number
+    weight: 38
+    region: content
+    settings: *id004
+    third_party_settings: {}
+hidden:
+  created: true
+  promote: true
+  sticky: true
+  uid: true
+  path: true

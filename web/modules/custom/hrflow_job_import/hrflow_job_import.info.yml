@@ -1,0 +1,11 @@
+name: 'HRFlow Job Import'
+type: module
+description: 'Provider adapters, JSON validation and normalization, queue-based synchronization, deduplication, expiration and reconciliation.'
+package: HRFlow
+core_version_requirement: ^11
+configure: hrflow_job_import.settings
+dependencies:
+  - hrflow_job_core:hrflow_job_core
+  - drupal:file
+  - drupal:node
+  - drupal:taxonomy

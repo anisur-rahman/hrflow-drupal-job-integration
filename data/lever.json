@@ -1,0 +1,541 @@
+{
+  "data": [
+    {
+      "id": "5b3c1a2e-0000-4f6e-9a7b-lever0000000",
+      "text": "Human Resources Specialist",
+      "categories": {
+        "team": "DevOps",
+        "department": "Human Resources",
+        "location": "Seattle, WA",
+        "allLocations": [
+          "Seattle, WA"
+        ],
+        "commitment": "Temporary",
+        "level": "Mid"
+      },
+      "country": "US",
+      "workplaceType": "remote",
+      "description": "<p>Fabrikam Cloud Labs is hiring a <strong>Human Resources Specialist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Fabrikam Cloud Labs is hiring a Human Resources Specialist.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>HRIS experience</li><li>Recruitment experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 121000,
+        "max": 137000,
+        "currency": "GBP",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1792335600000,
+      "updatedAt": 1792335600000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0000",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0000/apply",
+      "tags": [
+        "HRIS",
+        "Recruitment"
+      ],
+      "company": "Fabrikam Cloud Labs"
+    },
+    {
+      "id": "5b3c1a2e-0001-4f6e-9a7b-lever0000001",
+      "text": "Site Reliability Engineer",
+      "categories": {
+        "team": "Finance",
+        "department": "DevOps",
+        "location": "London, United Kingdom",
+        "allLocations": [
+          "London, United Kingdom",
+          "New York, NY"
+        ],
+        "commitment": "Full-time",
+        "level": "Mid"
+      },
+      "country": "GB",
+      "workplaceType": "on-site",
+      "description": "<p>Contoso Financial Services is hiring a <strong>Site Reliability Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Contoso Financial Services is hiring a Site Reliability Engineer.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Kubernetes experience</li><li>Prometheus experience</li><li>Go experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 77000,
+        "max": 112000,
+        "currency": "EUR",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1794927600000,
+      "updatedAt": 1794927600000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0001",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0001/apply",
+      "tags": [
+        "Kubernetes",
+        "Prometheus",
+        "Go"
+      ],
+      "company": "Contoso Financial Services"
+    },
+    {
+      "id": "5b3c1a2e-0002-4f6e-9a7b-lever0000002",
+      "text": "Human Resources Specialist",
+      "categories": {
+        "team": "Information Technology",
+        "department": "Human Resources",
+        "location": "Denver, CO",
+        "allLocations": [
+          "Denver, CO"
+        ],
+        "commitment": "Part-time",
+        "level": "Mid"
+      },
+      "country": "US",
+      "workplaceType": "remote",
+      "description": "<p>Northwind Health Systems is hiring a <strong>Human Resources Specialist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Northwind Health Systems is hiring a Human Resources Specialist.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>HRIS experience</li><li>Recruitment experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 86000,
+        "max": 117000,
+        "currency": "USD",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1794063600000,
+      "updatedAt": 1794063600000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0002",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0002/apply",
+      "tags": [
+        "HRIS",
+        "Recruitment"
+      ],
+      "company": "Northwind Health Systems"
+    },
+    {
+      "id": "5b3c1a2e-0003-4f6e-9a7b-lever0000003",
+      "text": "Site Reliability Engineer",
+      "categories": {
+        "team": "Professional Services",
+        "department": "DevOps",
+        "location": "Bethesda, MD",
+        "allLocations": [
+          "Bethesda, MD",
+          "Washington, DC",
+          "Denver, CO"
+        ],
+        "commitment": "Temporary",
+        "level": "Mid"
+      },
+      "country": "US",
+      "workplaceType": "on-site",
+      "description": "<p>Federal Digital Solutions is hiring a <strong>Site Reliability Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Federal Digital Solutions is hiring a Site Reliability Engineer.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Kubernetes experience</li><li>Prometheus experience</li><li>Go experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": null,
+      "createdAt": 1794150000000,
+      "updatedAt": 1794150000000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0003",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0003/apply",
+      "tags": [
+        "Kubernetes",
+        "Prometheus",
+        "Go"
+      ],
+      "company": "Federal Digital Solutions"
+    },
+    {
+      "id": "5b3c1a2e-0004-4f6e-9a7b-lever0000004",
+      "text": "Python Full Stack Developer",
+      "categories": {
+        "team": "Data Science",
+        "department": "Information Technology",
+        "location": "Newark, NJ",
+        "allLocations": [
+          "Newark, NJ"
+        ],
+        "commitment": "Contract",
+        "level": "Mid"
+      },
+      "country": "US",
+      "workplaceType": "on-site",
+      "description": "<p>Tailspin Analytics is hiring a <strong>Python Full Stack Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Tailspin Analytics is hiring a Python Full Stack Developer.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Python experience</li><li>React experience</li><li>PostgreSQL experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 127000,
+        "max": 169000,
+        "currency": "EUR",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1793804400000,
+      "updatedAt": 1793804400000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0004",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0004/apply",
+      "tags": [
+        "Python",
+        "React",
+        "PostgreSQL"
+      ],
+      "company": "Tailspin Analytics"
+    },
+    {
+      "id": "5b3c1a2e-0005-4f6e-9a7b-lever0000005",
+      "text": "AI Machine Learning Engineer",
+      "categories": {
+        "team": "Engineering",
+        "department": "AI and Machine Learning",
+        "location": "Raleigh, NC",
+        "allLocations": [
+          "Raleigh, NC"
+        ],
+        "commitment": "Temporary",
+        "level": "Senior"
+      },
+      "country": "US",
+      "workplaceType": "remote",
+      "description": "<p>HRFlow Technologies is hiring a <strong>AI Machine Learning Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "HRFlow Technologies is hiring a AI Machine Learning Engineer.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Python experience</li><li>PyTorch experience</li><li>MLOps experience</li><li>AWS experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 56,
+        "max": 95,
+        "currency": "GBP",
+        "interval": "per-hour-wage"
+      },
+      "createdAt": 1792681200000,
+      "updatedAt": 1792681200000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0005",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0005/apply",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "MLOps",
+        "AWS"
+      ],
+      "company": "HRFlow Technologies"
+    },
+    {
+      "id": "5b3c1a2e-0006-4f6e-9a7b-lever0000006",
+      "text": "AI Machine Learning Engineer",
+      "categories": {
+        "team": "Engineering",
+        "department": "AI and Machine Learning",
+        "location": "Seattle, WA",
+        "allLocations": [
+          "Seattle, WA"
+        ],
+        "commitment": "Contract",
+        "level": "Senior"
+      },
+      "country": "US",
+      "workplaceType": "remote",
+      "description": "<p>HRFlow Technologies is hiring a <strong>AI Machine Learning Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "HRFlow Technologies is hiring a AI Machine Learning Engineer.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Python experience</li><li>PyTorch experience</li><li>MLOps experience</li><li>AWS experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 157000,
+        "max": 198000,
+        "currency": "EUR",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1793804400000,
+      "updatedAt": 1793804400000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0006",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0006/apply",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "MLOps",
+        "AWS"
+      ],
+      "company": "HRFlow Technologies"
+    },
+    {
+      "id": "5b3c1a2e-0007-4f6e-9a7b-lever0000007",
+      "text": "Generative AI Platform Engineer",
+      "categories": {
+        "team": "DevOps",
+        "department": "AI and Machine Learning",
+        "location": "Austin, TX",
+        "allLocations": [
+          "Austin, TX"
+        ],
+        "commitment": "Part-time",
+        "level": "Senior"
+      },
+      "country": "US",
+      "workplaceType": "remote",
+      "description": "<p>Fabrikam Cloud Labs is hiring a <strong>Generative AI Platform Engineer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Fabrikam Cloud Labs is hiring a Generative AI Platform Engineer.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Python experience</li><li>LLM experience</li><li>Kubernetes experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 76000,
+        "max": 97000,
+        "currency": "USD",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1793372400000,
+      "updatedAt": 1793372400000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0007",
+      "applyUrl": "http://insecure.example.com/apply",
+      "tags": [
+        "Python",
+        "LLM",
+        "Kubernetes"
+      ],
+      "company": "Fabrikam Cloud Labs"
+    },
+    {
+      "id": "5b3c1a2e-0008-4f6e-9a7b-lever0000008",
+      "text": "Python Full Stack Developer",
+      "categories": {
+        "team": "Engineering",
+        "department": "Information Technology",
+        "location": "Newark, NJ",
+        "allLocations": [
+          "Newark, NJ"
+        ],
+        "commitment": "Contract",
+        "level": "Mid"
+      },
+      "country": "US",
+      "workplaceType": "on-site",
+      "description": "<p>Enterprise Technology Group is hiring a <strong>Python Full Stack Developer</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Enterprise Technology Group is hiring a Python Full Stack Developer.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Python experience</li><li>React experience</li><li>PostgreSQL experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 156000,
+        "max": 176000,
+        "currency": "GBP",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1793977200000,
+      "updatedAt": 1793977200000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0008",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0008/apply",
+      "tags": [
+        "Python",
+        "React",
+        "PostgreSQL"
+      ],
+      "company": "Enterprise Technology Group"
+    },
+    {
+      "id": "5b3c1a2e-0009-4f6e-9a7b-lever0000009",
+      "text": "Human Resources Specialist",
+      "categories": {
+        "team": "Data Science",
+        "department": "Human Resources",
+        "location": "Raleigh, NC",
+        "allLocations": [
+          "Raleigh, NC"
+        ],
+        "commitment": "Part-time",
+        "level": "Mid"
+      },
+      "country": "US",
+      "workplaceType": "hybrid",
+      "description": "<p>Tailspin Analytics is hiring a <strong>Human Resources Specialist</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Tailspin Analytics is hiring a Human Resources Specialist.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>HRIS experience</li><li>Recruitment experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 119000,
+        "max": 137000,
+        "currency": "USD",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1792854000000,
+      "updatedAt": 1792854000000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0009",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0009/apply",
+      "tags": [
+        "HRIS",
+        "Recruitment"
+      ],
+      "company": "Tailspin Analytics"
+    },
+    {
+      "id": "5b3c1a2e-0010-4f6e-9a7b-lever0000010",
+      "text": "Program Manager, Digital Modernization",
+      "categories": {
+        "team": "Information Technology",
+        "department": "Program Management",
+        "location": "London, United Kingdom",
+        "allLocations": [
+          "London, United Kingdom"
+        ],
+        "commitment": "Full-time",
+        "level": "Senior"
+      },
+      "country": "GB",
+      "workplaceType": "hybrid",
+      "description": "<p>Northwind Health Systems is hiring a <strong>Program Manager, Digital Modernization</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Northwind Health Systems is hiring a Program Manager, Digital Modernization.",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Agile experience</li><li>PMP experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 90000,
+        "max": 145000,
+        "currency": "GBP",
+        "interval": "per-year-salary"
+      },
+      "createdAt": 1795186800000,
+      "updatedAt": 1795186800000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0010",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0010/apply",
+      "tags": [
+        "Agile",
+        "PMP"
+      ],
+      "company": "Northwind Health Systems"
+    },
+    {
+      "id": "5b3c1a2e-0011-4f6e-9a7b-lever0000011",
+      "text": "IT Specialist (Systems Administration)",
+      "categories": {
+        "team": "Engineering",
+        "department": "Information Technology",
+        "location": "Raleigh, NC",
+        "allLocations": [
+          "Raleigh, NC"
+        ],
+        "commitment": "Full-time",
+        "level": "Mid"
+      },
+      "country": "US",
+      "workplaceType": "hybrid",
+      "description": "<p>Enterprise Technology Group is hiring a <strong>IT Specialist (Systems Administration)</strong> to support mission-critical digital services. This is a fictional demonstration posting.</p><ul><li>Collaborate with cross-functional product teams.</li><li>Deliver secure, accessible and well-tested software.</li></ul>",
+      "descriptionPlain": "Enterprise Technology Group is hiring a IT Specialist (Systems Administration).",
+      "lists": [
+        {
+          "text": "Responsibilities",
+          "content": "<li>Design, build and maintain production services</li><li>Participate in code reviews and architecture discussions</li><li>Document systems and mentor team members</li>"
+        },
+        {
+          "text": "Requirements",
+          "content": "<li>Linux experience</li><li>Windows Server experience</li><li>Ansible experience</li>"
+        }
+      ],
+      "additional": "<p>Benefits include health insurance and learning budget.</p>",
+      "salaryRange": {
+        "min": 36,
+        "max": 62,
+        "currency": "GBP",
+        "interval": "per-hour-wage"
+      },
+      "createdAt": 1795791600000,
+      "updatedAt": 1795791600000,
+      "hostedUrl": "https://jobs.lever.example.com/fabrikam/0011",
+      "applyUrl": "https://jobs.lever.example.com/fabrikam/0011/apply",
+      "tags": [
+        "Linux",
+        "Windows Server",
+        "Ansible"
+      ],
+      "company": "Enterprise Technology Group"
+    }
+  ],
+  "hasNext": false
+}

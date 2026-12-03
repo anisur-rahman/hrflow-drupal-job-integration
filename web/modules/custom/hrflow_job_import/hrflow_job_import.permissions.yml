@@ -1,0 +1,24 @@
+administer hrflow job providers:
+  title: 'Administer job providers'
+  description: 'Add, edit, enable, disable and delete recruitment provider configurations and authentication settings.'
+  restrict access: true
+administer hrflow job import settings:
+  title: 'Administer job import settings'
+  description: 'Change global synchronization, retry, retention and security limits.'
+  restrict access: true
+run hrflow job sync:
+  title: 'Run job synchronization'
+  description: 'Manually synchronize providers, test connections, reconcile and run the import queue.'
+upload hrflow job files:
+  title: 'Upload job files'
+  description: 'Upload JSON or CSV job files, preview mappings and run dry-run or batch imports.'
+view hrflow job sync history:
+  title: 'View synchronization history'
+  description: 'View synchronization runs, queue status and provider health.'
+view hrflow job errors:
+  title: 'View import errors'
+  description: 'View quarantined records and failed imports. Payloads are redacted but may contain job data.'
+manage hrflow job errors:
+  title: 'Retry and dismiss failed records'
+manage hrflow job duplicates:
+  title: 'Review potential duplicate jobs'

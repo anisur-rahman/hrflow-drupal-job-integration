@@ -1,68 +1,1031 @@
 {
   "jobs": [
     {
-      "department": "Engineering",
-      "description": "Fictional demonstration job.",
-      "work_mode": "Hybrid",
-      "employment": "Full Time",
-      "salary_min": 120000,
-      "salary_max": 160000,
-      "closing": "2030-12-31",
-      "id": 1,
-      "title": "Senior Drupal Developer",
-      "company": "Demo Company",
+      "id": 4030001,
+      "internal_job_id": 900100,
+      "requisition_id": "REQ-3000",
+      "title": "Financial Analyst",
+      "company_name": "Tailspin Analytics",
+      "updated_at": "2026-11-26T10:00:00-05:00",
+      "first_published": "2026-11-26T09:00:00-05:00",
       "location": {
-        "name": "New York, NY"
+        "name": "Bethesda, MD"
       },
-      "absolute_url": "https://example.com/greenhouse/0"
+      "offices": [
+        {
+          "id": 70,
+          "name": "Bethesda Office",
+          "location": "Bethesda, MD"
+        },
+        {
+          "id": 71,
+          "name": "Newark Office",
+          "location": "Newark, NJ"
+        }
+      ],
+      "departments": [
+        {
+          "id": 40,
+          "name": "Data Science",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Tailspin Analytics is hiring a &lt;strong&gt;Financial Analyst&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030001?gh_src=agency",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Full-time",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$144,000 - $198,000 CAD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Hybrid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Excel",
+            "Budget Formulation"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": null,
+          "value_type": "date"
+        }
+      ]
     },
     {
-      "department": "Engineering",
-      "description": "Fictional demonstration job.",
-      "work_mode": "Remote",
-      "employment": "Full Time",
-      "salary_min": 130000,
-      "salary_max": 170000,
-      "closing": "2030-12-31",
-      "id": 2,
-      "title": "Python Engineer",
-      "company": "Demo Company",
-      "location": {
-        "name": "New York, NY"
-      },
-      "absolute_url": "https://example.com/greenhouse/1"
-    },
-    {
-      "department": "Engineering",
-      "description": "Fictional demonstration job.",
-      "work_mode": "Onsite",
-      "employment": "Full Time",
-      "salary_min": 140000,
-      "salary_max": 180000,
-      "closing": "2030-12-31",
-      "id": 3,
+      "id": 4030002,
+      "internal_job_id": 900101,
+      "requisition_id": "REQ-3001",
       "title": "AWS DevOps Engineer",
-      "company": "Demo Company",
+      "company_name": "Tailspin Analytics",
+      "updated_at": "2026-11-02T10:00:00-05:00",
+      "first_published": "2026-11-02T09:00:00-05:00",
       "location": {
-        "name": "New York, NY"
+        "name": "Raleigh, NC"
       },
-      "absolute_url": "https://example.com/greenhouse/2"
+      "offices": [
+        {
+          "id": 70,
+          "name": "Raleigh Office",
+          "location": "Raleigh, NC"
+        }
+      ],
+      "departments": [
+        {
+          "id": 41,
+          "name": "Data Science",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Tailspin Analytics is hiring a &lt;strong&gt;AWS DevOps Engineer&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030002",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Contractor",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$90,000 - $124,000 USD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Onsite",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "AWS",
+            "Terraform",
+            "Kubernetes",
+            "GitHub Actions"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Senior",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2027-03-17",
+          "value_type": "date"
+        }
+      ]
     },
     {
-      "department": "Engineering",
-      "description": "Fictional demonstration job.",
-      "work_mode": "Hybrid",
-      "employment": "Full Time",
-      "salary_min": 150000,
-      "salary_max": 190000,
-      "closing": "2030-12-31",
-      "id": 4,
-      "title": "AI Engineer",
-      "company": "Demo Company",
+      "id": 4030003,
+      "internal_job_id": 900102,
+      "requisition_id": "REQ-3002",
+      "title": "IT Specialist (Systems Administration)",
+      "company_name": "Woodgrove Public Sector",
+      "updated_at": "2026-10-21T10:00:00-05:00",
+      "first_published": "2026-10-21T09:00:00-05:00",
+      "location": {
+        "name": "Berlin, Germany"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Berlin Office",
+          "location": "Berlin, Germany"
+        }
+      ],
+      "departments": [
+        {
+          "id": 42,
+          "name": "Consulting",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Woodgrove Public Sector is hiring a &lt;strong&gt;IT Specialist (Systems Administration)&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030003",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Contractor",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$161,000 - $181,000 USD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Hybrid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Linux",
+            "Windows Server",
+            "Ansible"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2026-12-19",
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030004,
+      "internal_job_id": 900103,
+      "requisition_id": "REQ-3003",
+      "title": "Financial Analyst",
+      "company_name": "Enterprise Technology Group",
+      "updated_at": "2026-11-04T10:00:00-05:00",
+      "first_published": "2026-11-04T09:00:00-05:00",
+      "location": {
+        "name": "Raleigh, NC"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Raleigh Office",
+          "location": "Raleigh, NC"
+        },
+        {
+          "id": 71,
+          "name": "Berlin Office",
+          "location": "Berlin, Germany"
+        }
+      ],
+      "departments": [
+        {
+          "id": 43,
+          "name": "Engineering",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Enterprise Technology Group is hiring a &lt;strong&gt;Financial Analyst&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030004",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Full-time",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$82,000 - $102,000 USD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Hybrid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Excel",
+            "Budget Formulation"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2026-12-19",
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030005,
+      "internal_job_id": 900104,
+      "requisition_id": "REQ-3004",
+      "title": "Senior Software Engineer",
+      "company_name": "HRFlow Technologies",
+      "updated_at": "2026-11-16T10:00:00-05:00",
+      "first_published": "2026-11-16T09:00:00-05:00",
+      "location": {
+        "name": "Berlin, Germany"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Berlin Office",
+          "location": "Berlin, Germany"
+        }
+      ],
+      "departments": [
+        {
+          "id": 44,
+          "name": "Engineering",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;HRFlow Technologies is hiring a &lt;strong&gt;Senior Software Engineer&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030005",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Full-time",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$81,000 - $101,000 USD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Remote",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Java",
+            "Spring",
+            "PostgreSQL"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Senior",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": null,
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030006,
+      "internal_job_id": 900105,
+      "requisition_id": "REQ-3005",
+      "title": "Site Reliability Engineer",
+      "company_name": "Tailspin Analytics",
+      "updated_at": "2026-11-30T10:00:00-05:00",
+      "first_published": "2026-11-30T09:00:00-05:00",
+      "location": {
+        "name": "Bethesda, MD"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Bethesda Office",
+          "location": "Bethesda, MD"
+        }
+      ],
+      "departments": [
+        {
+          "id": 40,
+          "name": "Data Science",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Great role&lt;/p&gt;&lt;script&gt;alert('xss')&lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;&lt;a href=\"javascript:alert(2)\"&gt;click&lt;/a&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030006",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Part-time",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$120,000 - $169,000 CAD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Hybrid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Kubernetes",
+            "Prometheus",
+            "Go"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2027-02-26",
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030007,
+      "internal_job_id": 900106,
+      "requisition_id": "REQ-3006",
+      "title": "Financial Analyst",
+      "company_name": "Tailspin Analytics",
+      "updated_at": "2026-11-24T10:00:00-05:00",
+      "first_published": "2026-11-24T09:00:00-05:00",
+      "location": {
+        "name": "Denver, CO"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Denver Office",
+          "location": "Denver, CO"
+        }
+      ],
+      "departments": [
+        {
+          "id": 41,
+          "name": "Data Science",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Tailspin Analytics is hiring a &lt;strong&gt;Financial Analyst&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030007",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Intern",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$162,000 - $179,000 CAD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Onsite",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Excel",
+            "Budget Formulation"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2027-01-24",
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030008,
+      "internal_job_id": 900107,
+      "requisition_id": "REQ-3007",
+      "title": "Financial Analyst",
+      "company_name": "Contoso Financial Services",
+      "updated_at": "2026-11-15T10:00:00-05:00",
+      "first_published": "2026-11-15T09:00:00-05:00",
       "location": {
         "name": "New York, NY"
       },
-      "absolute_url": "https://example.com/greenhouse/3"
+      "offices": [
+        {
+          "id": 70,
+          "name": "New York Office",
+          "location": "New York, NY"
+        }
+      ],
+      "departments": [
+        {
+          "id": 42,
+          "name": "Finance",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Contoso Financial Services is hiring a &lt;strong&gt;Financial Analyst&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030008",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Contractor",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$107,000 - $166,000 CAD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Onsite",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Excel",
+            "Budget Formulation"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2027-03-11",
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030009,
+      "internal_job_id": 900108,
+      "requisition_id": "REQ-3008",
+      "title": "Site Reliability Engineer",
+      "company_name": "Contoso Financial Services",
+      "updated_at": "2026-10-28T10:00:00-05:00",
+      "first_published": "2026-10-28T09:00:00-05:00",
+      "location": {
+        "name": "Denver, CO"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Denver Office",
+          "location": "Denver, CO"
+        },
+        {
+          "id": 71,
+          "name": "Newark Office",
+          "location": "Newark, NJ"
+        }
+      ],
+      "departments": [
+        {
+          "id": 43,
+          "name": "Finance",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Contoso Financial Services is hiring a &lt;strong&gt;Site Reliability Engineer&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030009",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Intern",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$151,000 - $186,000 USD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Hybrid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Kubernetes",
+            "Prometheus",
+            "Go"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": null,
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030010,
+      "internal_job_id": 900109,
+      "requisition_id": "REQ-3009",
+      "title": "Drupal Solutions Architect",
+      "company_name": "Fabrikam Cloud Labs",
+      "updated_at": "2026-11-21T10:00:00-05:00",
+      "first_published": "2026-11-21T09:00:00-05:00",
+      "location": {
+        "name": "Arlington, VA"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Arlington Office",
+          "location": "Arlington, VA"
+        }
+      ],
+      "departments": [
+        {
+          "id": 44,
+          "name": "DevOps",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Fabrikam Cloud Labs is hiring a &lt;strong&gt;Drupal Solutions Architect&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030010",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Part-time",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$81,000 - $110,000 CAD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Remote",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Drupal",
+            "PHP",
+            "Solr",
+            "AWS",
+            "Kubernetes"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Lead",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2027-02-26",
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030011,
+      "internal_job_id": 900110,
+      "requisition_id": "REQ-3010",
+      "title": "Cybersecurity Analyst",
+      "company_name": "Federal Digital Solutions",
+      "updated_at": "2026-11-26T10:00:00-05:00",
+      "first_published": "2026-11-26T09:00:00-05:00",
+      "location": {
+        "name": "Berlin, Germany"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Berlin Office",
+          "location": "Berlin, Germany"
+        }
+      ],
+      "departments": [
+        {
+          "id": 40,
+          "name": "Professional Services",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Federal Digital Solutions is hiring a &lt;strong&gt;Cybersecurity Analyst&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030011",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Full-time",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$107,000 - $135,000 CAD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Remote",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "SIEM",
+            "Incident Response",
+            "NIST 800-53"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2027-02-16",
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030012,
+      "internal_job_id": 900111,
+      "requisition_id": "REQ-3011",
+      "title": "IT Specialist (Systems Administration)",
+      "company_name": "Fabrikam Cloud Labs",
+      "updated_at": "2026-12-01T10:00:00-05:00",
+      "first_published": "2026-12-01T09:00:00-05:00",
+      "location": {
+        "name": "London, United Kingdom"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "London Office",
+          "location": "London, United Kingdom"
+        },
+        {
+          "id": 71,
+          "name": "Toronto Office",
+          "location": "Toronto, ON"
+        },
+        {
+          "id": 72,
+          "name": "Newark Office",
+          "location": "Newark, NJ"
+        }
+      ],
+      "departments": [
+        {
+          "id": 41,
+          "name": "DevOps",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Fabrikam Cloud Labs is hiring a &lt;strong&gt;IT Specialist (Systems Administration)&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030012",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Contractor",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$125,000 - $169,000 CAD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Onsite",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Linux",
+            "Windows Server",
+            "Ansible"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2027-01-23",
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030013,
+      "internal_job_id": 900112,
+      "requisition_id": "REQ-3012",
+      "title": "Human Resources Specialist",
+      "company_name": "Woodgrove Public Sector",
+      "updated_at": "2026-11-21T10:00:00-05:00",
+      "first_published": "2026-11-21T09:00:00-05:00",
+      "location": {
+        "name": "Raleigh, NC"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Raleigh Office",
+          "location": "Raleigh, NC"
+        },
+        {
+          "id": 71,
+          "name": "Toronto Office",
+          "location": "Toronto, ON"
+        }
+      ],
+      "departments": [
+        {
+          "id": 42,
+          "name": "Consulting",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Woodgrove Public Sector is hiring a &lt;strong&gt;Human Resources Specialist&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030013",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Intern",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$129,000 - $170,000 USD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Hybrid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "HRIS",
+            "Recruitment"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Mid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": null,
+          "value_type": "date"
+        }
+      ]
+    },
+    {
+      "id": 4030014,
+      "internal_job_id": 900113,
+      "requisition_id": "REQ-3013",
+      "title": "Drupal Solutions Architect",
+      "company_name": "Fabrikam Cloud Labs",
+      "updated_at": "2026-10-25T10:00:00-05:00",
+      "first_published": "2026-10-25T09:00:00-05:00",
+      "location": {
+        "name": "Bethesda, MD"
+      },
+      "offices": [
+        {
+          "id": 70,
+          "name": "Bethesda Office",
+          "location": "Bethesda, MD"
+        }
+      ],
+      "departments": [
+        {
+          "id": 43,
+          "name": "DevOps",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "content": "&lt;p&gt;Fabrikam Cloud Labs is hiring a &lt;strong&gt;Drupal Solutions Architect&lt;/strong&gt; to support mission-critical digital services. This is a fictional demonstration posting.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Collaborate with cross-functional product teams.&lt;/li&gt;&lt;li&gt;Deliver secure, accessible and well-tested software.&lt;/li&gt;&lt;/ul&gt;",
+      "absolute_url": "https://boards.greenhouse.example.com/enterprisetech/jobs/4030014",
+      "metadata": [
+        {
+          "id": 1,
+          "name": "Employment Type",
+          "value": "Contractor",
+          "value_type": "single_select"
+        },
+        {
+          "id": 2,
+          "name": "Salary Range",
+          "value": "$70,000 - $94,000 CAD per year",
+          "value_type": "short_text"
+        },
+        {
+          "id": 3,
+          "name": "Workplace Type",
+          "value": "Hybrid",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4,
+          "name": "Skills",
+          "value": [
+            "Drupal",
+            "PHP",
+            "Solr",
+            "AWS",
+            "Kubernetes"
+          ],
+          "value_type": "multi_select"
+        },
+        {
+          "id": 5,
+          "name": "Experience Level",
+          "value": "Lead",
+          "value_type": "single_select"
+        },
+        {
+          "id": 6,
+          "name": "Application Deadline",
+          "value": "2027-02-06",
+          "value_type": "date"
+        }
+      ]
     }
-  ]
+  ],
+  "meta": {
+    "total": 14
+  }
 }

@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_source_updated
+  - node.type.job_listing
+  module:
+  - datetime
+id: node.job_listing.field_source_updated
+field_name: field_source_updated
+entity_type: node
+bundle: job_listing
+label: Source updated
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

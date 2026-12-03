@@ -1,0 +1,8 @@
+services:
+  _defaults:
+    autowire: true
+
+  hrflow_job_core.canonical_terms:
+    class: Drupal\hrflow_job_core\Taxonomy\CanonicalTermRegistry
+    arguments: ['@extension.list.module', '@cache.default']
+  Drupal\hrflow_job_core\Taxonomy\CanonicalTermRegistry: '@hrflow_job_core.canonical_terms'

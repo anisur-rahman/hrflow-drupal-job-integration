@@ -1,0 +1,11 @@
+name: solr
+repository: ddev/ddev-solr
+version: 0.9.0
+install_date: "2026-12-02T23:46:19-05:00"
+project_files:
+    - commands/solr/
+    - commands/host/solr-admin
+    - docker-compose.solr.yaml
+    - solr/
+global_files: []
+removal_actions: []

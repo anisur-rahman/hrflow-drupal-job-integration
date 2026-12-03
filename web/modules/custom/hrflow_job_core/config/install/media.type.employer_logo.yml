@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies: {}
+id: employer_logo
+label: Employer logo
+description: Logo images for hiring organizations.
+source: image
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_logo_image
+field_map:
+  name: name

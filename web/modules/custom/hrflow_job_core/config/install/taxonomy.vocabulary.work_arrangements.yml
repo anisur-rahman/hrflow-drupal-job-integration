@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Work Arrangements
+vid: work_arrangements
+description: Remote, hybrid or onsite.
+weight: 0
+new_revision: false

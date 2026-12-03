@@ -1,0 +1,102 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for HRFlow Job Core.
+ */
+
+declare(strict_types=1);
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\hrflow_job_core\Taxonomy\CanonicalTermRegistry;
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_job_core_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    // Configuration (including the body field) arrives with the import.
+    return;
+  }
+  _hrflow_job_core_ensure_body_field();
+  hrflow_job_core_seed_canonical_terms();
+}
+
+/**
+ * Adds the shared node body field to the Job Listing content type.
+ *
+ * Drupal 11.4 no longer ships field.storage.node.body with the node module,
+ * so it is created here when the site does not already have it.
+ */
+function _hrflow_job_core_ensure_body_field(): void {
+  if (!FieldStorageConfig::loadByName('node', 'body')) {
+    FieldStorageConfig::create([
+      'field_name' => 'body',
+      'entity_type' => 'node',
+      'type' => 'text_with_summary',
+      'cardinality' => 1,
+      'persist_with_no_fields' => TRUE,
+    ])->save();
+  }
+  if (!FieldConfig::loadByName('node', 'job_listing', 'body')) {
+    FieldConfig::create([
+      'field_name' => 'body',
+      'entity_type' => 'node',
+      'bundle' => 'job_listing',
+      'label' => 'Job description',
+      'settings' => ['display_summary' => FALSE, 'required_summary' => FALSE, 'allowed_formats' => ['job_restricted_html']],
+    ])->save();
+  }
+  $repository = \Drupal::service('entity_display.repository');
+  $repository->getFormDisplay('node', 'job_listing')
+    ->setComponent('body', ['type' => 'text_textarea_with_summary', 'weight' => 1])
+    ->save();
+  $repository->getViewDisplay('node', 'job_listing')
+    ->setComponent('body', ['type' => 'text_default', 'label' => 'hidden', 'weight' => -1])
+    ->save();
+  $repository->getViewDisplay('node', 'job_listing', 'teaser')
+    ->setComponent('body', ['type' => 'text_summary_or_trimmed', 'label' => 'hidden', 'weight' => 50, 'settings' => ['trim_length' => 240]])
+    ->save();
+}
+
+/**
+ * Creates any missing canonical terms from the registry.
+ *
+ * Safe to run repeatedly; it is also exposed as "drush hrflow:jobs:seed-terms".
+ *
+ * @return int
+ *   Number of terms created.
+ */
+function hrflow_job_core_seed_canonical_terms(): int {
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $vocabularies = \Drupal::entityTypeManager()->getStorage('taxonomy_vocabulary')->loadMultiple();
+  /** @var \Drupal\hrflow_job_core\Taxonomy\CanonicalTermRegistry $registry */
+  $registry = \Drupal::service('hrflow_job_core.canonical_terms');
+  $created = 0;
+  foreach ($registry->definitions() as $vid => $terms) {
+    if (!isset($vocabularies[$vid])) {
+      continue;
+    }
+    $weight = 0;
+    foreach ($terms as $key => $definition) {
+      $existing = $storage->getQuery()->accessCheck(FALSE)
+        ->condition('vid', $vid)
+        ->condition('field_canonical_key', $key)
+        ->range(0, 1)
+        ->execute();
+      if ($existing) {
+        continue;
+      }
+      $storage->create([
+        'vid' => $vid,
+        'name' => $definition['label'],
+        'weight' => $weight++,
+        'field_canonical_key' => $key,
+        'field_synonyms' => array_values(array_unique(array_map([CanonicalTermRegistry::class, 'normalize'], $definition['synonyms']))),
+      ])->save();
+      $created++;
+    }
+  }
+  return $created;
+}

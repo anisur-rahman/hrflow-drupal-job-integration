@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_salary_annual_max
+  - node.type.job_listing
+id: node.job_listing.field_salary_annual_max
+field_name: field_salary_annual_max
+entity_type: node
+bundle: job_listing
+label: Normalized annual maximum (USD)
+description: 'Calculated: maximum salary converted to an annual USD amount for comparisons.'
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

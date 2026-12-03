@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Job Sources
+vid: job_sources
+description: Recruitment systems that supply job listings.
+weight: 0
+new_revision: false
