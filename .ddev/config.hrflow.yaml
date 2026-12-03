@@ -15,3 +15,6 @@ web_environment:
   - HRFLOW_SEARCH_BACKEND=solr
   - SOLR_PASSWORD=SolrRocks
 nodejs_version: "22"
+additional_hostnames:
+  - federal.hrflow-career-connect
+  - commercial.hrflow-career-connect
