@@ -1,0 +1,21 @@
+uuid: c33986b8-076d-4763-b085-5b515a039f29
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - node
+_core:
+  default_config_hash: w-XoasbsYlMiKBtt-R7QOQWEpESW04h1WfQWjwyQRZg
+id: node.field_demo_apply_url
+field_name: field_demo_apply_url
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

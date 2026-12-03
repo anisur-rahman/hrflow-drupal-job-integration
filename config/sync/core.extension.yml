@@ -19,6 +19,7 @@ module:
   entity_reference_revisions: 0
   facets: 0
   facets_exposed_filters: 0
+  feeds: 0
   field: 0
   field_ui: 0
   file: 0
@@ -33,6 +34,7 @@ module:
   hrflow_job_saved: 0
   hrflow_job_search: 0
   hrflow_job_search_api: 0
+  hrflow_migrate_demo: 0
   hrflow_site: 0
   image: 0
   language: 0
@@ -44,6 +46,9 @@ module:
   menu_link_content: 0
   menu_ui: 0
   metatag: 0
+  migrate: 0
+  migrate_plus: 0
+  migrate_tools: 0
   mysql: 0
   navigation: 0
   node: 0

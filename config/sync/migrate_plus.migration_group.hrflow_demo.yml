@@ -1,0 +1,12 @@
+uuid: 7c2c36da-b979-48d2-bfe8-e5c72d452696
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: izo3Bc6f_v6Mvz9ogCFj8sCs5-QrpUC_DbVg614TISE
+id: hrflow_demo
+label: 'HRFlow demonstrations'
+description: 'Migrate API demonstrations (isolated from the production sync pipeline).'
+source_type: 'JSON file'
+module: null
+shared_configuration: {  }

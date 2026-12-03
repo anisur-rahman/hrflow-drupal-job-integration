@@ -1,0 +1,21 @@
+uuid: 0fc96c7b-7ef6-4d01-a25d-a433f528d7dc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_demo_external_id
+    - node.type.demo_job
+_core:
+  default_config_hash: Wkeqvp03RQEC2Bf-pZNkli2s0GRR_hOTULpI8meDc9Q
+id: node.demo_job.field_demo_external_id
+field_name: field_demo_external_id
+entity_type: node
+bundle: demo_job
+label: 'External ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

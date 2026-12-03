@@ -1,0 +1,23 @@
+uuid: 14ed186b-e4f8-4f52-8c70-209351fd303b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.feeds_item
+    - node.type.demo_job
+  module:
+    - feeds
+id: node.demo_job.feeds_item
+field_name: feeds_item
+entity_type: node
+bundle: demo_job
+label: 'Feeds item'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:feeds_feed'
+  handler_settings: {  }
+field_type: feeds_item
