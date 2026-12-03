@@ -1,0 +1,10 @@
+name: HRFlow Jobs
+type: module
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:views
+  - drupal:datetime
+  - drupal:link
+  - drupal:text

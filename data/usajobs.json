@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Hybrid",
+      "employment": "Full Time",
+      "salary_min": 120000,
+      "salary_max": 160000,
+      "closing": "2030-12-31",
+      "job_id": "U0",
+      "title": "Senior Drupal Developer",
+      "agency": "Demo Agency",
+      "location": "Washington, DC",
+      "apply_url": "https://example.com/usajobs/0"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Remote",
+      "employment": "Full Time",
+      "salary_min": 130000,
+      "salary_max": 170000,
+      "closing": "2030-12-31",
+      "job_id": "U1",
+      "title": "Python Engineer",
+      "agency": "Demo Agency",
+      "location": "Washington, DC",
+      "apply_url": "https://example.com/usajobs/1"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Onsite",
+      "employment": "Full Time",
+      "salary_min": 140000,
+      "salary_max": 180000,
+      "closing": "2030-12-31",
+      "job_id": "U2",
+      "title": "AWS DevOps Engineer",
+      "agency": "Demo Agency",
+      "location": "Washington, DC",
+      "apply_url": "https://example.com/usajobs/2"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Hybrid",
+      "employment": "Full Time",
+      "salary_min": 150000,
+      "salary_max": 190000,
+      "closing": "2030-12-31",
+      "job_id": "U3",
+      "title": "AI Engineer",
+      "agency": "Demo Agency",
+      "location": "Washington, DC",
+      "apply_url": "https://example.com/usajobs/3"
+    }
+  ]
+}

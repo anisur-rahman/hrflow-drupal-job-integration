@@ -1,0 +1,60 @@
+{
+  "jobPostings": [
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Hybrid",
+      "employment": "Full Time",
+      "salary_min": 120000,
+      "salary_max": 160000,
+      "closing": "2030-12-31",
+      "requisitionId": "W0",
+      "jobTitle": "Senior Drupal Developer",
+      "companyName": "Demo Employer",
+      "locationName": "Bethesda, MD",
+      "externalPath": "https://example.com/workday/0"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Remote",
+      "employment": "Full Time",
+      "salary_min": 130000,
+      "salary_max": 170000,
+      "closing": "2030-12-31",
+      "requisitionId": "W1",
+      "jobTitle": "Python Engineer",
+      "companyName": "Demo Employer",
+      "locationName": "Bethesda, MD",
+      "externalPath": "https://example.com/workday/1"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Onsite",
+      "employment": "Full Time",
+      "salary_min": 140000,
+      "salary_max": 180000,
+      "closing": "2030-12-31",
+      "requisitionId": "W2",
+      "jobTitle": "AWS DevOps Engineer",
+      "companyName": "Demo Employer",
+      "locationName": "Bethesda, MD",
+      "externalPath": "https://example.com/workday/2"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Hybrid",
+      "employment": "Full Time",
+      "salary_min": 150000,
+      "salary_max": 190000,
+      "closing": "2030-12-31",
+      "requisitionId": "W3",
+      "jobTitle": "AI Engineer",
+      "companyName": "Demo Employer",
+      "locationName": "Bethesda, MD",
+      "externalPath": "https://example.com/workday/3"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.job_listing
+  module:
+  - node
+  - user
+id: hrflow_jobs
+label: HRFlow Jobs
+module: views
+description: Search imported jobs
+tag: HRFlow
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: Search jobs
+      access:
+        type: perm
+        options:
+          perm: access content
+      cache:
+        type: tag
+      query:
+        type: views_query
+        options: {}
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Search
+          reset_button: true
+          reset_button_label: Reset
+      pager:
+        type: full
+        options:
+          items_per_page: 20
+      style:
+        type: default
+        options: {}
+      row:
+        type: entity:node
+        options:
+          view_mode: default
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+          expose:
+            operator: ''
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          plugin_id: bundle
+          value:
+            job_listing: job_listing
+          group: 1
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: title_op
+            label: Keyword
+            identifier: title
+            required: false
+            remember: false
+            multiple: false
+            use_operator: false
+        location:
+          id: location
+          table: node__field_job_location
+          field: field_job_location_value
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: location_op
+            label: Location
+            identifier: location
+            required: false
+            remember: false
+            multiple: false
+            use_operator: false
+        department:
+          id: department
+          table: node__field_job_department
+          field: field_job_department_value
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: department_op
+            label: Department
+            identifier: department
+            required: false
+            remember: false
+            multiple: false
+            use_operator: false
+        work_mode:
+          id: work_mode
+          table: node__field_job_work_mode
+          field: field_job_work_mode_value
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: work_mode_op
+            label: Work arrangement
+            identifier: work_mode
+            required: false
+            remember: false
+            multiple: false
+            use_operator: false
+        source:
+          id: source
+          table: node__field_job_source
+          field: field_job_source_value
+          plugin_id: string
+          operator: contains
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: source_op
+            label: Source
+            identifier: source
+            required: false
+            remember: false
+            multiple: false
+            use_operator: false
+      sorts:
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          plugin_id: date
+          order: DESC
+      display_extenders: {}
+  page_1:
+    id: page_1
+    display_title: Jobs page
+    display_plugin: page
+    position: 1
+    display_options:
+      path: careers/jobs
+      display_extenders: {}

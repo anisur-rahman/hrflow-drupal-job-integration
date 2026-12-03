@@ -1,0 +1,103 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - node.type.job_listing
+  - field.field.node.job_listing.field_job_external_id
+  - field.field.node.job_listing.field_job_source
+  - field.field.node.job_listing.field_job_organization
+  - field.field.node.job_listing.field_job_location
+  - field.field.node.job_listing.field_job_department
+  - field.field.node.job_listing.field_job_work_mode
+  - field.field.node.job_listing.field_job_employment
+  - field.field.node.job_listing.field_job_salary_min
+  - field.field.node.job_listing.field_job_salary_max
+  - field.field.node.job_listing.field_job_closing
+  - field.field.node.job_listing.field_job_apply
+  - field.field.node.job_listing.field_job_checksum
+  - field.field.node.job_listing.field_job_description
+id: node.job_listing.default
+targetEntityType: node
+bundle: job_listing
+mode: default
+content:
+  field_job_source:
+    type: string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 1
+    region: content
+  field_job_organization:
+    type: string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 2
+    region: content
+  field_job_location:
+    type: string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 3
+    region: content
+  field_job_department:
+    type: string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 4
+    region: content
+  field_job_work_mode:
+    type: string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 5
+    region: content
+  field_job_employment:
+    type: string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 6
+    region: content
+  field_job_salary_min:
+    type: number_integer
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 7
+    region: content
+  field_job_salary_max:
+    type: number_integer
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 8
+    region: content
+  field_job_closing:
+    type: datetime_default
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 9
+    region: content
+  field_job_apply:
+    type: link
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 10
+    region: content
+  field_job_description:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 12
+    region: content
+hidden:
+  field_job_checksum: true
+  field_job_external_id: true

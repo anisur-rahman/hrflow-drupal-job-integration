@@ -1,0 +1,68 @@
+{
+  "jobs": [
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Hybrid",
+      "employment": "Full Time",
+      "salary_min": 120000,
+      "salary_max": 160000,
+      "closing": "2030-12-31",
+      "id": 1,
+      "title": "Senior Drupal Developer",
+      "company": "Demo Company",
+      "location": {
+        "name": "New York, NY"
+      },
+      "absolute_url": "https://example.com/greenhouse/0"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Remote",
+      "employment": "Full Time",
+      "salary_min": 130000,
+      "salary_max": 170000,
+      "closing": "2030-12-31",
+      "id": 2,
+      "title": "Python Engineer",
+      "company": "Demo Company",
+      "location": {
+        "name": "New York, NY"
+      },
+      "absolute_url": "https://example.com/greenhouse/1"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Onsite",
+      "employment": "Full Time",
+      "salary_min": 140000,
+      "salary_max": 180000,
+      "closing": "2030-12-31",
+      "id": 3,
+      "title": "AWS DevOps Engineer",
+      "company": "Demo Company",
+      "location": {
+        "name": "New York, NY"
+      },
+      "absolute_url": "https://example.com/greenhouse/2"
+    },
+    {
+      "department": "Engineering",
+      "description": "Fictional demonstration job.",
+      "work_mode": "Hybrid",
+      "employment": "Full Time",
+      "salary_min": 150000,
+      "salary_max": 190000,
+      "closing": "2030-12-31",
+      "id": 4,
+      "title": "AI Engineer",
+      "company": "Demo Company",
+      "location": {
+        "name": "New York, NY"
+      },
+      "absolute_url": "https://example.com/greenhouse/3"
+    }
+  ]
+}
