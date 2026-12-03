@@ -1,0 +1,30 @@
+# Queue workers: drain hrflow_job_import continuously. Separate from web pods
+# so imports never compete with visitor traffic; safe to run several replicas
+# (per-job locks + unique identity key).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "hrflow.name" . }}-worker
+  labels: {{- include "hrflow.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector:
+    matchLabels: { app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: worker }
+  template:
+    metadata:
+      labels: {{- include "hrflow.labels" . | nindent 8 }}
+        app.kubernetes.io/component: worker
+    spec:
+      serviceAccountName: {{ include "hrflow.name" . }}
+      {{- include "hrflow.podSecurity" . | nindent 6 }}
+      volumes: {{- include "hrflow.volumes" . | nindent 8 }}
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: worker
+          image: "{{ .Values.image.app }}:{{ .Values.image.tag }}"
+          command: ["sh", "-c", "while true; do drush queue:run hrflow_job_import --time-limit={{ .Values.worker.timeLimit }} || sleep 30; sleep 5; done"]
+          {{- include "hrflow.env" . | nindent 10 }}
+          volumeMounts: {{- include "hrflow.mounts" . | nindent 12 }}
+          resources: {{- toYaml .Values.worker.resources | nindent 12 }}
+          {{- include "hrflow.containerSecurity" . | nindent 10 }}

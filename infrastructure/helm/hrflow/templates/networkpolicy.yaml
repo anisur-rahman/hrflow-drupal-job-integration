@@ -1,0 +1,15 @@
+{{- if .Values.networkPolicy.enabled }}
+# Only the ALB reaches web pods; workers/CronJobs accept no inbound traffic.
+# Outbound provider calls are additionally restricted by HRFLOW_ALLOWED_PROVIDER_HOSTS.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "hrflow.name" . }}-default
+  labels: {{- include "hrflow.labels" . | nindent 4 }}
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/instance: {{ .Release.Name }} } }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ ipBlock: { cidr: 10.0.0.0/8 } }]
+      ports: [{ port: 8080 }]
+{{- end }}

@@ -1,0 +1,32 @@
+{{- range $name, $spec := dict "scheduler" (list .Values.cron.scheduler "drush hrflow:jobs:cron") "drupal-cron" (list .Values.cron.drupal "drush cron") }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "hrflow.name" $ }}-{{ $name }}
+  labels: {{- include "hrflow.labels" $ | nindent 4 }}
+spec:
+  schedule: {{ index $spec 0 | quote }}
+  # Never overlap runs; the sync lock is a second line of defence.
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: {{ include "hrflow.name" $ }}
+          {{- include "hrflow.podSecurity" $ | nindent 10 }}
+          volumes: {{- include "hrflow.volumes" $ | nindent 12 }}
+          containers:
+            - name: {{ $name }}
+              image: "{{ $.Values.image.app }}:{{ $.Values.image.tag }}"
+              command: ["sh", "-c", {{ index $spec 1 | quote }}]
+              {{- include "hrflow.env" $ | nindent 14 }}
+              volumeMounts: {{- include "hrflow.mounts" $ | nindent 16 }}
+              resources: {{- toYaml $.Values.worker.resources | nindent 16 }}
+              {{- include "hrflow.containerSecurity" $ | nindent 14 }}
+{{- end }}

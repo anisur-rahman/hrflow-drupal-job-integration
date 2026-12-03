@@ -1,0 +1,55 @@
+name: Deploy (manual, approval required)
+
+# Never runs automatically. The "production" GitHub environment must be
+# configured with required reviewers; the AWS role trusts only that
+# environment (see infrastructure/terraform/modules/github-oidc).
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Image tag to build and deploy (for example the release version)
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      CLUSTER: ${{ vars.EKS_CLUSTER_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - uses: docker/setup-buildx-action@v3
+      - name: Build and push images
+        run: |
+          for target in app web; do
+            docker buildx build --platform linux/arm64 --target "$target" -f infrastructure/docker/Dockerfile \
+              -t "${{ steps.ecr.outputs.registry }}/${{ vars.ECR_PREFIX }}-$target:${{ inputs.image_tag }}" --push .
+          done
+      - uses: azure/setup-helm@v4
+      - name: Helm upgrade (runs drush deploy once via pre-upgrade hook)
+        run: |
+          aws eks update-kubeconfig --name "$CLUSTER" --region "$AWS_REGION"
+          helm upgrade --install hrflow infrastructure/helm/hrflow \
+            --namespace hrflow --create-namespace --atomic --timeout 20m \
+            -f infrastructure/helm/hrflow/values.yaml \
+            --set image.app="${{ steps.ecr.outputs.registry }}/${{ vars.ECR_PREFIX }}-app" \
+            --set image.web="${{ steps.ecr.outputs.registry }}/${{ vars.ECR_PREFIX }}-web" \
+            --set image.tag="${{ inputs.image_tag }}" \
+            --set site.host="${{ vars.SITE_HOST }}"
+      - name: Smoke test
+        run: |
+          for path in /healthz / /careers/jobs /api/v1/jobs/stats; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://${{ vars.SITE_HOST }}$path")
+            echo "$path $code"; [ "$code" = 200 ] || exit 1
+          done

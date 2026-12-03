@@ -21,3 +21,6 @@ tests/playwright/test-results/
 tests/playwright/playwright-report/
 .phpunit.cache/
 backups/
+.terraform/
+*.tfstate*
+.terraform.lock.hcl

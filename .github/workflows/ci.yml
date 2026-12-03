@@ -1,13 +1,141 @@
-name: Static checks
-on: [push, pull_request]
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PHP_VERSION: '8.3'
+
 jobs:
-  lint:
-    runs-on: ubuntu-latest
+  php-quality:
+    name: PHP lint, coding standards, PHPStan, Composer audit
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
-      - run: find web/modules/custom scripts -type f \( -name '*.php' -o -name '*.module' \) -exec php -l {} \;
-      - run: python -m compileall mock-api
-      - run: for f in data/*.json; do python -m json.tool "$f" >/dev/null || exit 1; done
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: gd, pdo_mysql, intl, zip, redis
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ hashFiles('composer.lock') }}
+      - run: composer install --no-interaction --no-progress
+      - name: PHP syntax
+        run: find web/modules/custom web/themes/custom -type f \( -name '*.php' -o -name '*.module' -o -name '*.install' -o -name '*.theme' \) -not -path '*/node_modules/*' -print0 | xargs -0 -n1 php -l
+      - name: Drupal coding standards
+        run: vendor/bin/phpcs
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: Composer audit
+        run: composer audit --locked
+
+  phpunit:
+    name: PHPUnit (unit, kernel, functional)
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: drupal
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      SIMPLETEST_DB: mysql://root:root@127.0.0.1:3306/drupal
+      SIMPLETEST_BASE_URL: http://127.0.0.1:8888
+      BROWSERTEST_OUTPUT_DIRECTORY: /tmp/browser_output
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: gd, pdo_mysql, intl, zip
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: mkdir -p /tmp/browser_output web/sites/simpletest
+      - name: Start PHP web server for functional tests
+        run: php -S 127.0.0.1:8888 -t web web/.ht.router.php > /tmp/php-server.log 2>&1 &
+      - run: vendor/bin/phpunit -c phpunit.xml.dist --testsuite unit
+      - run: vendor/bin/phpunit -c phpunit.xml.dist --testsuite kernel
+      - run: vendor/bin/phpunit -c phpunit.xml.dist --testsuite functional
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-output
+          path: /tmp/browser_output
+
+  mock-api:
+    name: Mock API tests and fixture checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r mock-api/requirements-dev.txt pyyaml openapi-spec-validator==0.7.1
+      - run: python -m pytest -q mock-api/tests
+      - name: Fixtures are generated and current
+        run: python scripts/generate_fixtures.py --check
+      - name: JSON fixtures are valid
+        run: for f in $(find data -name '*.json'); do python -m json.tool "$f" > /dev/null || exit 1; done
+      - name: OpenAPI document is valid
+        run: openapi-spec-validator web/modules/custom/hrflow_job_api/openapi/openapi.yaml
+
+  frontend:
+    name: Theme build and JavaScript lint
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web/themes/custom/hrflow_uswds
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/themes/custom/hrflow_uswds/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint:js
+      - run: npm run build
+
+  config-and-infrastructure:
+    name: Config, Helm and Terraform validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: YAML syntax (config/sync and custom modules)
+        run: |
+          pip install pyyaml
+          python - <<'PY'
+          import glob, sys, yaml
+          bad = []
+          for f in glob.glob('config/sync/*.yml') + glob.glob('web/modules/custom/**/*.yml', recursive=True):
+              try:
+                  yaml.safe_load(open(f))
+              except Exception as e:
+                  bad.append(f"{f}: {e}")
+          print("\n".join(bad) or "all YAML valid")
+          sys.exit(1 if bad else 0)
+          PY
+      - name: No secrets in exported configuration
+        run: "! grep -rEi '(client_secret|api_key|password):\\s*[^ '\\'']{6,}' config/sync"
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.3
+      - run: helm lint infrastructure/helm/hrflow && helm template t infrastructure/helm/hrflow > /dev/null
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+      - run: terraform fmt -check -recursive infrastructure/terraform
+      - run: terraform -chdir=infrastructure/terraform/environments/production init -backend=false -input=false && terraform -chdir=infrastructure/terraform/environments/production validate

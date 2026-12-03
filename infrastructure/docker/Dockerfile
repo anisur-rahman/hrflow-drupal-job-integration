@@ -48,9 +48,10 @@ EXPOSE 9000
 HEALTHCHECK --interval=30s --timeout=5s CMD php -r 'exit(@fsockopen("127.0.0.1", 9000) ? 0 : 1);'
 CMD ["php-fpm", "-F"]
 
-FROM nginx:1.27-alpine AS web
+FROM nginxinc/nginx-unprivileged:1.27-alpine AS web
 COPY infrastructure/docker/nginx.conf /etc/nginx/conf.d/default.conf
+USER root
 COPY --from=app /var/www/html/web /var/www/html/web
 RUN find /var/www/html/web -name '*.php' -delete
-EXPOSE 8080
 USER nginx
+EXPOSE 8080

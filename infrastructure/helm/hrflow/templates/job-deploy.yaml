@@ -1,0 +1,27 @@
+# Runs database updates and configuration import ONCE per release, before new
+# pods receive traffic. Web pods never run updb/cim themselves.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "hrflow.name" . }}-deploy-{{ .Release.Revision }}
+  labels: {{- include "hrflow.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-upgrade,post-install
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "hrflow.name" . }}
+      {{- include "hrflow.podSecurity" . | nindent 6 }}
+      volumes: {{- include "hrflow.volumes" . | nindent 8 }}
+      containers:
+        - name: deploy
+          image: "{{ .Values.image.app }}:{{ .Values.image.tag }}"
+          command: ["sh", "-c", "drush deploy -y && drush search-api:index --batch-size=200"]
+          {{- include "hrflow.env" . | nindent 10 }}
+          volumeMounts: {{- include "hrflow.mounts" . | nindent 12 }}
+          {{- include "hrflow.containerSecurity" . | nindent 10 }}

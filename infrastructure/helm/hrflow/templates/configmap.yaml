@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "hrflow.name" . }}-config
+  labels: {{- include "hrflow.labels" . | nindent 4 }}
+data:
+  DRUPAL_TRUSTED_HOSTS: {{ .Values.site.trustedHosts | quote }}
+  DRUPAL_REVERSE_PROXY: "true"
+  HRFLOW_ALLOWED_PROVIDER_HOSTS: {{ .Values.site.allowedProviderHosts | quote }}
+  HRFLOW_SEARCH_BACKEND: {{ .Values.site.searchBackend | quote }}
+  HRFLOW_PRIVATE_PATH: /var/www/html/private

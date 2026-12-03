@@ -1,0 +1,42 @@
+{
+  "family": "hrflow-web",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "runtimePlatform": { "cpuArchitecture": "ARM64", "operatingSystemFamily": "LINUX" },
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/hrflow-ecs-execution",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/hrflow-ecs-task",
+  "volumes": [{ "name": "files", "efsVolumeConfiguration": { "fileSystemId": "fs-REPLACE", "transitEncryption": "ENABLED", "authorizationConfig": { "accessPointId": "fsap-REPLACE", "iam": "ENABLED" } } }],
+  "containerDefinitions": [
+    {
+      "name": "nginx",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/hrflow-prod-web:1.0.0",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8080 }],
+      "dependsOn": [{ "containerName": "app", "condition": "HEALTHY" }],
+      "mountPoints": [{ "sourceVolume": "files", "containerPath": "/var/www/html/web/sites/default/files", "readOnly": true }],
+      "logConfiguration": { "logDriver": "awslogs", "options": { "awslogs-group": "/hrflow/ecs", "awslogs-region": "us-east-1", "awslogs-stream-prefix": "nginx" } }
+    },
+    {
+      "name": "app",
+      "image": "ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/hrflow-prod-app:1.0.0",
+      "essential": true,
+      "environment": [
+        { "name": "HRFLOW_ENV", "value": "production" },
+        { "name": "DRUPAL_TRUSTED_HOSTS", "value": "^careers\\.example\\.com$" },
+        { "name": "HRFLOW_ALLOWED_PROVIDER_HOSTS", "value": "api.example-provider.com" }
+      ],
+      "secrets": [
+        { "name": "DRUPAL_DB_PASSWORD", "valueFrom": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:hrflow-prod/drupal:DRUPAL_DB_PASSWORD::" },
+        { "name": "DRUPAL_HASH_SALT", "valueFrom": "arn:aws:secretsmanager:us-east-1:ACCOUNT_ID:secret:hrflow-prod/drupal:DRUPAL_HASH_SALT::" }
+      ],
+      "healthCheck": { "command": ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"], "interval": 15, "retries": 3 },
+      "mountPoints": [
+        { "sourceVolume": "files", "containerPath": "/var/www/html/web/sites/default/files" },
+        { "sourceVolume": "files", "containerPath": "/var/www/html/private" }
+      ],
+      "logConfiguration": { "logDriver": "awslogs", "options": { "awslogs-group": "/hrflow/ecs", "awslogs-region": "us-east-1", "awslogs-stream-prefix": "app" } }
+    }
+  ]
+}

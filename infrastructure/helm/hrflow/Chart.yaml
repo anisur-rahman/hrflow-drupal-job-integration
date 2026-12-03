@@ -1,0 +1,6 @@
+apiVersion: v2
+name: hrflow
+description: HRFlow Career Connect (Drupal 11) – web pods, queue workers, CronJobs and a controlled deploy Job.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

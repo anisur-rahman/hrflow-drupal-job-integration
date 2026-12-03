@@ -1,0 +1,55 @@
+# Defaults are conservative and safe; environment values override them.
+image:
+  app: 000000000000.dkr.ecr.us-east-1.amazonaws.com/hrflow-app
+  web: 000000000000.dkr.ecr.us-east-1.amazonaws.com/hrflow-web
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+site:
+  host: careers.example.com
+  trustedHosts: "^careers\\.example\\.com$"
+  allowedProviderHosts: "api.example-provider.com"
+  searchBackend: solr
+
+serviceAccount:
+  # IRSA role granting S3 read (feeds) and Secrets Manager access via External Secrets.
+  roleArn: ""
+
+secrets:
+  # External Secrets Operator syncs this AWS Secrets Manager secret into a Kubernetes Secret.
+  externalSecret: true
+  secretStoreRef: aws-secrets-manager
+  remoteKey: hrflow/production/drupal
+
+web:
+  replicas: 2
+  resources:
+    app: { requests: { cpu: 250m, memory: 384Mi }, limits: { cpu: "1", memory: 768Mi } }
+    nginx: { requests: { cpu: 50m, memory: 64Mi }, limits: { cpu: 500m, memory: 128Mi } }
+  autoscaling: { enabled: true, minReplicas: 2, maxReplicas: 10, targetCPU: 65 }
+
+worker:
+  replicas: 2
+  timeLimit: 240
+  resources: { requests: { cpu: 250m, memory: 384Mi }, limits: { cpu: "1", memory: 768Mi } }
+  autoscaling: { enabled: true, minReplicas: 1, maxReplicas: 6, targetCPU: 70 }
+
+cron:
+  # Integration scheduler (fetch due providers, retries, expiration, reconciliation, cleanup).
+  scheduler: "*/5 * * * *"
+  # Drupal cron (job alerts, daily report, search indexing).
+  drupal: "*/15 * * * *"
+
+storage:
+  # EFS-backed ReadWriteMany volume for public and private files.
+  storageClass: efs-sc
+  size: 20Gi
+
+ingress:
+  enabled: true
+  className: alb
+  certificateArn: ""
+  wafAclArn: ""
+
+networkPolicy:
+  enabled: true

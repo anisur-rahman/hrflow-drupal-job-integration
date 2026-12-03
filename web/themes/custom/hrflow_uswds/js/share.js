@@ -13,7 +13,7 @@
             Drupal.announce(Drupal.t('Link copied to clipboard.'));
             button.textContent = Drupal.t('Link copied');
           }
-          catch (e) {
+          catch {
             window.prompt(Drupal.t('Copy this link:'), url);
           }
         });
