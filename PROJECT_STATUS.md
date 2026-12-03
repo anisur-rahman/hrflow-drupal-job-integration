@@ -49,7 +49,7 @@ overflow and hidden mobile pagination; missing Views config schema; vulnerable S
 - Adapters use simulated contracts; enabling a real provider requires a verified mapping and credentials.
 - SFTP remote mode (phpseclib + host-key check) is implemented but untested against a real SFTP server.
 - Helm, Terraform and the deploy workflow have not been applied to AWS (no account/approval).
-- GitHub Actions results on GitHub: see the Actions tab (first run triggered by this push).
+- GitHub Actions: all four workflows (CI, E2E + accessibility in DDEV, security scans, container images) pass on GitHub; SARIF upload to code scanning is skipped on the private repo (needs Advanced Security).
 - Listing response times with 100,000 jobs were not measured.
 - Manual screen-reader testing (docs/accessibility.md) has not been performed.
 - The project must live on APFS/ext4: DDEV cannot build containers on exFAT volumes.

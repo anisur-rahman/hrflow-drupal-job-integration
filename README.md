@@ -97,6 +97,8 @@ Captured with Playwright from the running site (`tests/playwright/tests/*screens
 | ![Dashboard](docs/screenshots/chromium-desktop/admin-dashboard.png) | ![Mobile](docs/screenshots/chromium-mobile/search-jobs.png) |
 
 ## Tests (latest local run, 2026-12-03)
+GitHub Actions: CI, End-to-end and accessibility (DDEV + Playwright), Security scans and Container images all pass on `main`.
+
 | Suite | Result |
 | --- | --- |
 | PHPUnit unit / kernel / functional | 75 tests, 473 assertions — pass |
@@ -124,7 +126,7 @@ See [docs/aws-deployment.md](docs/aws-deployment.md) and [docs/backup-rollback.m
 - Provider adapters use simulated contracts; real integrations need verified API mappings, credentials and approval.
 - The SFTP adapter's remote mode (phpseclib, host-key verification) is implemented but only the local inbox mode was exercised.
 - Helm and Terraform are validated (lint/validate) but have not been applied to a real AWS account.
-- GitHub Actions workflows: most steps were reproduced locally (PHPUnit, phpcs, PHPStan, audits, pytest, ESLint, Helm, Terraform, Docker build); check the Actions tab for the first GitHub run.
+- Trivy SARIF uploads to GitHub code scanning need GitHub Advanced Security on private repositories (the scans still run).
 - Listing response times were measured with 116 jobs, not with 100,000.
 - Formal WCAG conformance requires the manual procedure in [docs/accessibility.md](docs/accessibility.md).
 
