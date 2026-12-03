@@ -32,10 +32,10 @@ final class JobApiController extends ControllerBase {
   private const MAX_PER_PAGE = 100;
 
   public function __construct(
-    private readonly JobSerializer $serializer,
-    private readonly Connection $database,
-    private readonly TimeInterface $time,
-    private readonly ModuleExtensionList $moduleList,
+    protected JobSerializer $serializer,
+    protected Connection $database,
+    protected TimeInterface $time,
+    protected ModuleExtensionList $moduleList,
   ) {}
 
   /**

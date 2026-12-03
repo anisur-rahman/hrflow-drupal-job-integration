@@ -33,14 +33,14 @@ final class UploadForm extends FormBase {
   protected EntityTypeManagerInterface $entityTypeManager;
 
   public function __construct(
-    private readonly JobSyncManager $syncManager,
-    private readonly JobProviderManager $providerManager,
-    private readonly JobNormalizer $normalizer,
-    private readonly JobValidator $validator,
-    private readonly FileImportBatch $batch,
-    private readonly FileSystemInterface $fileSystem,
-    private readonly ConfigFactoryInterface $settings,
-    private readonly AuditLogger $audit,
+    protected JobSyncManager $syncManager,
+    protected JobProviderManager $providerManager,
+    protected JobNormalizer $normalizer,
+    protected JobValidator $validator,
+    protected FileImportBatch $batch,
+    protected FileSystemInterface $fileSystem,
+    protected ConfigFactoryInterface $settings,
+    protected AuditLogger $audit,
   ) {}
 
   /**

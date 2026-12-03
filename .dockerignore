@@ -1,0 +1,11 @@
+node_modules
+.ddev
+.git
+.venv
+private
+backups
+tests/playwright/node_modules
+web/core
+web/modules/contrib
+vendor
+**/._*

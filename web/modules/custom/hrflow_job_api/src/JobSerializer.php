@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_api;
 
-use Drupal\Core\Datetime\DateFormatterInterface;
+use Drupal\Core\Render\RendererInterface;
 use Drupal\node\NodeInterface;
 
 /**
@@ -15,7 +15,7 @@ use Drupal\node\NodeInterface;
  */
 final class JobSerializer {
 
-  public function __construct(private readonly DateFormatterInterface $dateFormatter) {}
+  public function __construct(private readonly RendererInterface $renderer) {}
 
   /**
    * Summary representation.
@@ -58,7 +58,13 @@ final class JobSerializer {
    */
   public function full(NodeInterface $node): array {
     $labels = fn(string $f) => array_map(static fn($e) => $e->label(), $node->get($f)->referencedEntities());
-    $text = fn(string $f) => $node->get($f)->isEmpty() ? NULL : (string) check_markup($node->get($f)->value, 'job_restricted_html');
+    $text = function (string $f) use ($node): ?string {
+      if ($node->get($f)->isEmpty()) {
+        return NULL;
+      }
+      $build = ['#type' => 'processed_text', '#text' => $node->get($f)->value, '#format' => 'job_restricted_html'];
+      return (string) $this->renderer->renderInIsolation($build);
+    };
     return $this->summary($node) + [
       'categories' => $labels('field_job_category'),
       'skills' => $labels('field_skills'),

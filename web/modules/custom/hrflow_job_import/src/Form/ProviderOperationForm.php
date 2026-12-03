@@ -21,11 +21,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class ProviderOperationForm extends FormBase {
 
   public function __construct(
-    private readonly JobSyncManager $syncManager,
-    private readonly JobProviderManager $providerManager,
-    private readonly JobReconciliationManager $reconciliation,
-    private readonly SyncRunRepository $runs,
-    private readonly AuditLogger $audit,
+    protected JobSyncManager $syncManager,
+    protected JobProviderManager $providerManager,
+    protected JobReconciliationManager $reconciliation,
+    protected SyncRunRepository $runs,
+    protected AuditLogger $audit,
   ) {}
 
   /**

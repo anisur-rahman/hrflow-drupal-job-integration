@@ -16,8 +16,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class AlertForm extends FormBase {
 
   public function __construct(
-    private readonly AlertRepository $repository,
-    private readonly EntityTypeManagerInterface $etm,
+    protected AlertRepository $repository,
+    protected EntityTypeManagerInterface $etm,
   ) {}
 
   /**

@@ -36,12 +36,12 @@ abstract class AbstractJobProvider extends PluginBase implements JobProviderInte
     array $configuration,
     $plugin_id,
     $plugin_definition,
-    protected readonly JobApiClient $apiClient,
-    protected readonly JsonFileReader $fileReader,
-    protected readonly CredentialResolver $credentials,
-    protected readonly UrlPolicy $urlPolicy,
-    protected readonly FileSystemInterface $fileSystem,
-    protected readonly LoggerInterface $logger,
+    protected JobApiClient $apiClient,
+    protected JsonFileReader $fileReader,
+    protected CredentialResolver $credentials,
+    protected UrlPolicy $urlPolicy,
+    protected FileSystemInterface $fileSystem,
+    protected LoggerInterface $logger,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }

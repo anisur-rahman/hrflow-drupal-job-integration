@@ -1,7 +1,7 @@
 services:
   hrflow_job_api.serializer:
     class: Drupal\hrflow_job_api\JobSerializer
-    arguments: ['@date.formatter']
+    arguments: ['@renderer']
   hrflow_job_api.rate_limit_subscriber:
     class: Drupal\hrflow_job_api\EventSubscriber\ApiRateLimitSubscriber
     arguments: ['@flood']

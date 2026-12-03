@@ -22,11 +22,11 @@ final class ErrorsForm extends FormBase {
   private const PER_PAGE = 50;
 
   public function __construct(
-    private readonly QuarantineRepository $quarantine,
-    private readonly JobRetryManager $retries,
-    private readonly PagerManagerInterface $pagerManager,
-    private readonly DateFormatterInterface $dateFormatter,
-    private readonly AuditLogger $audit,
+    protected QuarantineRepository $quarantine,
+    protected JobRetryManager $retries,
+    protected PagerManagerInterface $pagerManager,
+    protected DateFormatterInterface $dateFormatter,
+    protected AuditLogger $audit,
   ) {}
 
   /**

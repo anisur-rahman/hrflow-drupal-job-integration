@@ -20,3 +20,4 @@ node_modules/
 tests/playwright/test-results/
 tests/playwright/playwright-report/
 .phpunit.cache/
+backups/

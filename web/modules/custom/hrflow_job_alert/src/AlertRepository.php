@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_alert;
 
+use Drupal\Core\Database\Statement\FetchAs;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Component\Utility\Crypt;
 use Drupal\Core\Database\Connection;
@@ -56,7 +57,7 @@ final class AlertRepository {
    *   Rows.
    */
   public function forUser(int $uid): array {
-    $rows = $this->database->select('hrflow_job_alert', 'a')->fields('a')->condition('uid', $uid)->orderBy('id')->execute()->fetchAll(\PDO::FETCH_ASSOC);
+    $rows = $this->database->select('hrflow_job_alert', 'a')->fields('a')->condition('uid', $uid)->orderBy('id')->execute()->fetchAll(FetchAs::Associative);
     return array_map(static fn($r) => ['criteria' => json_decode($r['criteria'], TRUE) ?: []] + $r, $rows);
   }
 
@@ -73,7 +74,7 @@ final class AlertRepository {
       $rows = $this->database->select('hrflow_job_alert', 'a')->fields('a')
         ->condition('status', 'active')->condition('frequency', $frequency)
         ->condition('last_sent', $now - $interval + 300, '<=')
-        ->execute()->fetchAll(\PDO::FETCH_ASSOC);
+        ->execute()->fetchAll(FetchAs::Associative);
       foreach ($rows as $row) {
         $row['criteria'] = json_decode($row['criteria'], TRUE) ?: [];
         $out[] = $row;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_reporting;
 
+use Drupal\Core\Database\Statement\FetchAs;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -172,7 +173,7 @@ final class ReportBuilder {
       $query->addExpression("SUM($col)", $col);
     }
     $out = [];
-    foreach ($query->groupBy('day')->orderBy('day')->execute()->fetchAll(\PDO::FETCH_ASSOC) as $row) {
+    foreach ($query->groupBy('day')->orderBy('day')->execute()->fetchAll(FetchAs::Associative) as $row) {
       $out[$row['day']] = array_map('intval', array_diff_key($row, ['day' => 1]));
     }
     return $out;

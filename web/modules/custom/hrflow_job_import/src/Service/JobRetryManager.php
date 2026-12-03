@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Service;
 
+use Drupal\Core\Database\Statement\FetchAs;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Database\Connection;
@@ -120,7 +121,7 @@ final class JobRetryManager {
     $queue = $this->queueFactory->get(self::QUEUE, TRUE);
     $count = 0;
     $retried = [];
-    foreach ($query->execute()->fetchAll(\PDO::FETCH_ASSOC) as $row) {
+    foreach ($query->execute()->fetchAll(FetchAs::Associative) as $row) {
       $payload = json_decode((string) $row['payload'], TRUE);
       if (!is_array($payload) || $row['type'] === 'fetch_error') {
         continue;

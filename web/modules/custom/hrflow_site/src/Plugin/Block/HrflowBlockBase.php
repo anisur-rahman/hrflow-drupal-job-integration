@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 abstract class HrflowBlockBase extends BlockBase implements ContainerFactoryPluginInterface {
 
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected readonly JobStats $stats) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected JobStats $stats) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 

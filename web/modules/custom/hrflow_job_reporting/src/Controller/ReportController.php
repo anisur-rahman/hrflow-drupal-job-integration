@@ -20,9 +20,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 final class ReportController extends ControllerBase {
 
   public function __construct(
-    private readonly ReportBuilder $builder,
-    private readonly TimeInterface $time,
-    private readonly DateFormatterInterface $dateFormatter,
+    protected ReportBuilder $builder,
+    protected TimeInterface $time,
+    protected DateFormatterInterface $dateFormatter,
   ) {}
 
   /**

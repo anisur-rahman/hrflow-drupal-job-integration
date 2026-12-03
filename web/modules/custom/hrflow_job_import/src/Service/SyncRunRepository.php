@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Service;
 
+use Drupal\Core\Database\Statement\FetchAs;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Session\AccountProxyInterface;
@@ -130,7 +131,7 @@ final class SyncRunRepository {
     if ($since) {
       $query->condition('started', $since, '>=');
     }
-    return $query->execute()->fetchAll(\PDO::FETCH_ASSOC);
+    return $query->execute()->fetchAll(FetchAs::Associative);
   }
 
   /**

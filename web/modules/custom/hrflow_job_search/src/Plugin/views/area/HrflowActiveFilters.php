@@ -22,7 +22,7 @@ final class HrflowActiveFilters extends AreaPluginBase {
   /**
    * Entity type manager.
    */
-  private EntityTypeManagerInterface $entityTypeManager;
+  protected EntityTypeManagerInterface $entityTypeManager;
 
   /**
    * {@inheritdoc}

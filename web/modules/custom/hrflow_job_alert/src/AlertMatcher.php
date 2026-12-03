@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_alert;
 
-use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 
 /**
@@ -14,7 +13,6 @@ final class AlertMatcher {
 
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly Connection $database,
   ) {}
 
   /**

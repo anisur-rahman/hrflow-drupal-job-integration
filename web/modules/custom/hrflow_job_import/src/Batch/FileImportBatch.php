@@ -31,13 +31,13 @@ final class FileImportBatch {
   use StringTranslationTrait;
 
   public function __construct(
-    private readonly JobSyncManager $syncManager,
-    private readonly JobImporter $importer,
-    private readonly SyncRunRepository $runs,
-    private readonly JobProviderManager $providerManager,
-    private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly FileSystemInterface $fileSystem,
-    private readonly ConfigFactoryInterface $configFactory,
+    protected JobSyncManager $syncManager,
+    protected JobImporter $importer,
+    protected SyncRunRepository $runs,
+    protected JobProviderManager $providerManager,
+    protected EntityTypeManagerInterface $entityTypeManager,
+    protected FileSystemInterface $fileSystem,
+    protected ConfigFactoryInterface $configFactory,
   ) {}
 
   /**

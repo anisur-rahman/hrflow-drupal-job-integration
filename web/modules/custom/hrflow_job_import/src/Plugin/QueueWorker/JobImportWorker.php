@@ -39,12 +39,12 @@ final class JobImportWorker extends QueueWorkerBase implements ContainerFactoryP
     array $configuration,
     $plugin_id,
     $plugin_definition,
-    private readonly JobImporter $importer,
-    private readonly JobValidator $validator,
-    private readonly JobSyncManager $syncManager,
-    private readonly JobRetryManager $retries,
-    private readonly QuarantineRepository $quarantine,
-    private readonly LoggerInterface $logger,
+    protected JobImporter $importer,
+    protected JobValidator $validator,
+    protected JobSyncManager $syncManager,
+    protected JobRetryManager $retries,
+    protected QuarantineRepository $quarantine,
+    protected LoggerInterface $logger,
   ) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }

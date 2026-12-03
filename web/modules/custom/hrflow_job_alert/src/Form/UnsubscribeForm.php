@@ -18,7 +18,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class UnsubscribeForm extends FormBase {
 
-  public function __construct(private readonly AlertRepository $repository) {}
+  public function __construct(protected AlertRepository $repository) {}
 
   /**
    * {@inheritdoc}

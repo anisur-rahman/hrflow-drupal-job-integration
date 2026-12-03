@@ -45,7 +45,7 @@ final class S3JsonProvider extends AbstractJobProvider {
   /**
    * State API (object ETags for conditional GETs).
    */
-  private StateInterface $state;
+  protected StateInterface $state;
 
   /**
    * {@inheritdoc}

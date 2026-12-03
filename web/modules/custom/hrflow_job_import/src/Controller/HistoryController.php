@@ -23,11 +23,11 @@ final class HistoryController extends ControllerBase {
   private const PER_PAGE = 50;
 
   public function __construct(
-    private readonly SyncRunRepository $runs,
-    private readonly QuarantineRepository $quarantine,
-    private readonly PagerManagerInterface $pagerManager,
-    private readonly DateFormatterInterface $dateFormatter,
-    private readonly Connection $database,
+    protected SyncRunRepository $runs,
+    protected QuarantineRepository $quarantine,
+    protected PagerManagerInterface $pagerManager,
+    protected DateFormatterInterface $dateFormatter,
+    protected Connection $database,
   ) {}
 
   /**

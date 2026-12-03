@@ -20,12 +20,12 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class QueueForm extends FormBase {
 
   public function __construct(
-    private readonly JobSyncManager $syncManager,
-    private readonly JobRetryManager $retries,
-    private readonly QuarantineRepository $quarantine,
-    private readonly Connection $database,
-    private readonly DateFormatterInterface $dateFormatter,
-    private readonly AuditLogger $audit,
+    protected JobSyncManager $syncManager,
+    protected JobRetryManager $retries,
+    protected QuarantineRepository $quarantine,
+    protected Connection $database,
+    protected DateFormatterInterface $dateFormatter,
+    protected AuditLogger $audit,
   ) {}
 
   /**

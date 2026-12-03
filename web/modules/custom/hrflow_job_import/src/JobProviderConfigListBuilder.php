@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import;
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\Entity\ConfigEntityListBuilder;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Entity\EntityInterface;
@@ -22,9 +23,9 @@ final class JobProviderConfigListBuilder extends ConfigEntityListBuilder {
   public function __construct(
     EntityTypeInterface $entity_type,
     EntityStorageInterface $storage,
-    private readonly JobProviderManager $providerManager,
-    private readonly ProviderHealth $health,
-    private readonly DateFormatterInterface $dateFormatter,
+    protected JobProviderManager $providerManager,
+    protected ProviderHealth $health,
+    protected DateFormatterInterface $dateFormatter,
   ) {
     parent::__construct($entity_type, $storage);
   }
@@ -78,8 +79,8 @@ final class JobProviderConfigListBuilder extends ConfigEntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function getDefaultOperations(EntityInterface $entity): array {
-    $operations = parent::getDefaultOperations($entity);
+  public function getDefaultOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL): array {
+    $operations = parent::getDefaultOperations($entity, $cacheability);
     $params = ['hrflow_job_provider' => $entity->id()];
     $operations['sync'] = [
       'title' => $this->t('Synchronize now'),

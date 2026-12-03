@@ -38,11 +38,11 @@ final class HrflowKeyword extends FilterPluginBase {
   /**
    * Database.
    */
-  private Connection $database;
+  protected Connection $database;
   /**
    * Config factory.
    */
-  private ConfigFactoryInterface $configFactory;
+  protected ConfigFactoryInterface $configFactory;
 
   /**
    * {@inheritdoc}

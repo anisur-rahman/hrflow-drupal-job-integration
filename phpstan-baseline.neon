@@ -1,0 +1,229 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#2 \$value of method Drupal\\Core\\Entity\\Query\\QueryInterface\:\:condition\(\) expects array\|bool\|int\|string\|null, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_job_alert/src/AlertMatcher.php
+
+		-
+			message: '#^Parameter \#2 \$value of method Drupal\\Core\\Entity\\Query\\QueryInterface\:\:condition\(\) expects array\|bool\|int\|string\|null, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_job_api/src/Controller/JobApiController.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Field\\FieldItemInterface\:\:getUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_api/src/JobSerializer.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getImportMode\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Drush/Commands/JobImportCommands.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getPluginId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Drush/Commands/JobImportCommands.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:status\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: web/modules/custom/hrflow_job_import/src/Drush/Commands/JobImportCommands.php
+
+		-
+			message: '#^Cannot access property \$data on object\|true\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Drush/Commands/JobImportCommands.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Exception/ProviderException.php
+
+		-
+			message: '#^Cannot access property \$data on object\|true\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Form/ProviderOperationForm.php
+
+		-
+			message: '#^Calls to function fnmatch should not exist\.$#'
+			identifier: discouragedFunctions.discouragedFunctionCalled
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Plugin/JobProvider/SftpJsonProvider.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Provider/AbstractJobProvider.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: web/modules/custom/hrflow_job_import/src/Service/JobSyncManager.php
+
+		-
+			message: '#^Method Drupal\\hrflow_job_import\\Service\\JobSyncManager\:\:enabledProviders\(\) should return array\<Drupal\\hrflow_job_import\\Entity\\JobProviderConfigInterface\> but returns array\<Drupal\\Core\\Entity\\EntityInterface\>\.$#'
+			identifier: return.type
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Service/JobSyncManager.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(string\)\: bool\)\|null, ''strlen'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: web/modules/custom/hrflow_job_import/src/Service/LocationNormalizer.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:status\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_reporting/src/ReportBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{''usa\-button'', ''usa\-button\-\-outline''\|''usa\-button\-…'', ''hrflow\-save\-job''\}\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
+			identifier: arrayFilter.same
+			count: 1
+			path: web/modules/custom/hrflow_job_saved/src/SaveButtonBuilder.php
+
+		-
+			message: '#^Property Drupal\\hrflow_job_saved\\SaveButtonBuilder\:\:\$csrfToken is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: web/modules/custom/hrflow_job_saved/src/SaveButtonBuilder.php
+
+		-
+			message: '#^Property Drupal\\hrflow_job_search_api\\SearchIndexInstaller\:\:\$moduleList is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: web/modules/custom/hrflow_job_search/modules/hrflow_job_search_api/src/SearchIndexInstaller.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/JobPostingSchema.php
+
+		-
+			message: '#^Access to an undefined property Drupal\\views\\Plugin\\views\\ViewsHandlerInterface\:\:\$options\.$#'
+			identifier: property.notFound
+			count: 2
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/area/HrflowActiveFilters.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\views\\Plugin\\views\\ViewsHandlerInterface\:\:isExposed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/area/HrflowActiveFilters.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_values contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/area/HrflowActiveFilters.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between \(int\|string\) and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/area/HrflowActiveFilters.php
+
+		-
+			message: '#^Method Drupal\\hrflow_job_search\\Plugin\\views\\field\\HrflowSalary\:\:render\(\) never returns Drupal\\Component\\Render\\MarkupInterface so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/field/HrflowSalary.php
+
+		-
+			message: '#^Method Drupal\\hrflow_job_search\\Plugin\\views\\field\\HrflowSalary\:\:render\(\) never returns array so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/field/HrflowSalary.php
+
+		-
+			message: '#^Property Drupal\\views\\ResultRow\:\:\$_entity \(Drupal\\Core\\Entity\\EntityInterface\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/field/HrflowSalary.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\views\\Plugin\\views\\query\\QueryPluginBase\:\:addWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/filter/HrflowActiveJob.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\views\\Plugin\\views\\query\\QueryPluginBase\:\:addWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/filter/HrflowKeyword.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\views\\Plugin\\views\\query\\QueryPluginBase\:\:addWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/filter/HrflowPostedWithin.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\views\\Plugin\\views\\query\\QueryPluginBase\:\:addWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/filter/HrflowSalaryRange.php
+
+		-
+			message: '#^Parameter \#2 \$value of method Drupal\\Core\\Database\\Query\\ConditionInterface\:\:condition\(\) expects array\|Drupal\\Core\\Database\\Query\\SelectInterface\|int\|string\|null, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/filter/HrflowSalaryRange.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\views\\Plugin\\views\\query\\QueryPluginBase\:\:addWhere\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_job_search/src/Plugin/views/filter/HrflowTermKey.php
+
+		-
+			message: '#^Method Drupal\\hrflow_migrate_demo\\Feeds\\Parser\\HrflowJsonParser\:\:getMappingSources\(\) never returns false so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: web/modules/custom/hrflow_migrate_demo/src/Feeds/Parser/HrflowJsonParser.php
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Entity\\EntityInterface\:\:getRevisionId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/modules/custom/hrflow_site/src/DemoContent.php
+
+		-
+			message: '#^Property Drupal\\hrflow_site\\DemoContent\:\:\$structure is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: web/modules/custom/hrflow_site/src/DemoContent.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: web/modules/custom/hrflow_site/src/Plugin/Block/HrflowBlockBase.php
+
+		-
+			message: '#^Access to an undefined property Drupal\\Core\\Field\\FieldItemInterface\:\:\$value\.$#'
+			identifier: property.notFound
+			count: 1
+			path: web/themes/custom/hrflow_uswds/hrflow_uswds.theme
+
+		-
+			message: '#^Call to an undefined method Drupal\\Core\\Field\\FieldItemInterface\:\:getUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: web/themes/custom/hrflow_uswds/hrflow_uswds.theme

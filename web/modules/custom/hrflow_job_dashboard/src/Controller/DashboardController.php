@@ -19,9 +19,9 @@ use Symfony\Component\HttpFoundation\Request;
 final class DashboardController extends ControllerBase {
 
   public function __construct(
-    private readonly ReportBuilder $builder,
-    private readonly DateFormatterInterface $dateFormatter,
-    private readonly TimeInterface $time,
+    protected ReportBuilder $builder,
+    protected DateFormatterInterface $dateFormatter,
+    protected TimeInterface $time,
   ) {}
 
   /**

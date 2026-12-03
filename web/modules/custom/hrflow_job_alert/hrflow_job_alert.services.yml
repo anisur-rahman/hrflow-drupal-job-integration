@@ -4,7 +4,7 @@ services:
     arguments: ['@database', '@datetime.time']
   hrflow_job_alert.matcher:
     class: Drupal\hrflow_job_alert\AlertMatcher
-    arguments: ['@entity_type.manager', '@database']
+    arguments: ['@entity_type.manager']
   hrflow_job_alert.sender:
     class: Drupal\hrflow_job_alert\AlertSender
     arguments: ['@hrflow_job_alert.repository', '@hrflow_job_alert.matcher', '@plugin.manager.mail', '@entity_type.manager', '@datetime.time', '@logger.factory']

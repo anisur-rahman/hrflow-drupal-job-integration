@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Service;
 
+use Drupal\Core\Database\Statement\FetchAs;
 use Drupal\Core\Database\Connection;
 
 /**
@@ -68,7 +69,7 @@ final class IdentityRepository {
     if ($orgRequisitionKey) {
       $or->condition('org_requisition_key', $orgRequisitionKey);
     }
-    return $query->condition($or)->range(0, 20)->execute()->fetchAll(\PDO::FETCH_ASSOC);
+    return $query->condition($or)->range(0, 20)->execute()->fetchAll(FetchAs::Associative);
   }
 
   /**
@@ -84,7 +85,7 @@ final class IdentityRepository {
       ->condition('last_run_id', $runId, '<>')
       ->condition('status', ['active'], 'IN')
       ->execute()
-      ->fetchAll(\PDO::FETCH_ASSOC);
+      ->fetchAll(FetchAs::Associative);
   }
 
   /**

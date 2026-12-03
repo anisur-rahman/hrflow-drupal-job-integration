@@ -19,8 +19,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final class SavedJobsController extends ControllerBase {
 
   public function __construct(
-    private readonly SavedJobRepository $repository,
-    private readonly DateFormatterInterface $dateFormatter,
+    protected SavedJobRepository $repository,
+    protected DateFormatterInterface $dateFormatter,
   ) {}
 
   /**

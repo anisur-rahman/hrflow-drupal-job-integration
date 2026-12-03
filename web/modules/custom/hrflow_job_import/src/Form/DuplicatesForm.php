@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Form;
 
+use Drupal\Core\Database\Statement\FetchAs;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -29,10 +30,10 @@ final class DuplicatesForm extends FormBase {
   protected EntityTypeManagerInterface $entityTypeManager;
 
   public function __construct(
-    private readonly Connection $database,
-    private readonly PagerManagerInterface $pagerManager,
-    private readonly TimeInterface $time,
-    private readonly AuditLogger $audit,
+    protected Connection $database,
+    protected PagerManagerInterface $pagerManager,
+    protected TimeInterface $time,
+    protected AuditLogger $audit,
   ) {}
 
   /**
@@ -62,7 +63,7 @@ final class DuplicatesForm extends FormBase {
     }
     $total = (int) (clone $query)->countQuery()->execute()->fetchField();
     $page = $this->pagerManager->createPager($total, 50)->getCurrentPage();
-    $rows = $query->range($page * 50, 50)->execute()->fetchAll(\PDO::FETCH_ASSOC);
+    $rows = $query->range($page * 50, 50)->execute()->fetchAll(FetchAs::Associative);
     $nids = array_unique(array_merge(array_column($rows, 'nid'), array_column($rows, 'duplicate_nid')));
     $nodes = $nids ? $this->entityTypeManager->getStorage('node')->loadMultiple($nids) : [];
     $describe = function (int $nid) use ($nodes): array {
@@ -122,7 +123,7 @@ final class DuplicatesForm extends FormBase {
     }
     $action = $form_state->getTriggeringElement()['#name'];
     $storage = $this->entityTypeManager->getStorage('node');
-    foreach ($this->database->select('hrflow_job_duplicate', 'd')->fields('d')->condition('id', $ids, 'IN')->execute()->fetchAll(\PDO::FETCH_ASSOC) as $row) {
+    foreach ($this->database->select('hrflow_job_duplicate', 'd')->fields('d')->condition('id', $ids, 'IN')->execute()->fetchAll(FetchAs::Associative) as $row) {
       if ($action === 'confirm' && ($node = $storage->load($row['duplicate_nid']))) {
         /** @var \Drupal\node\NodeInterface $node */
         $node->set('field_job_status', JobStatus::Archived->value);

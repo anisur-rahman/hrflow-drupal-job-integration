@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\hrflow_job_import\Service;
 
+use Drupal\Core\Database\Statement\FetchAs;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Database\Connection;
 
@@ -88,7 +89,7 @@ final class QuarantineRepository {
   public function list(array $filters, int $limit, int $offset = 0): array {
     $query = $this->database->select(self::TABLE, 'q')->fields('q')->orderBy('id', 'DESC')->range($offset, $limit);
     $this->applyFilters($query, $filters);
-    return $query->execute()->fetchAll(\PDO::FETCH_ASSOC);
+    return $query->execute()->fetchAll(FetchAs::Associative);
   }
 
   /**

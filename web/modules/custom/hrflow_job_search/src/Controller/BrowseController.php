@@ -21,9 +21,9 @@ use Symfony\Component\HttpFoundation\Request;
 final class BrowseController extends ControllerBase {
 
   public function __construct(
-    private readonly Connection $database,
-    private readonly TimeInterface $time,
-    private readonly ConfigFactoryInterface $settings,
+    protected Connection $database,
+    protected TimeInterface $time,
+    protected ConfigFactoryInterface $settings,
   ) {}
 
   /**

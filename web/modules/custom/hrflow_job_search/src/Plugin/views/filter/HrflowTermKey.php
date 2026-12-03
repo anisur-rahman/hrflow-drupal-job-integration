@@ -31,7 +31,7 @@ final class HrflowTermKey extends FilterPluginBase {
   /**
    * Database.
    */
-  private Connection $database;
+  protected Connection $database;
 
   /**
    * {@inheritdoc}

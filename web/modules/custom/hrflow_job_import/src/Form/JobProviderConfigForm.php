@@ -22,10 +22,10 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class JobProviderConfigForm extends EntityForm {
 
   public function __construct(
-    private readonly JobProviderManager $providerManager,
-    private readonly UrlPolicy $urlPolicy,
-    private readonly CredentialResolver $credentials,
-    private readonly AuditLogger $audit,
+    protected JobProviderManager $providerManager,
+    protected UrlPolicy $urlPolicy,
+    protected CredentialResolver $credentials,
+    protected AuditLogger $audit,
   ) {}
 
   /**

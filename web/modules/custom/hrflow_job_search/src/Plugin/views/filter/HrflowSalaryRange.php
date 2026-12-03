@@ -34,7 +34,7 @@ final class HrflowSalaryRange extends FilterPluginBase {
   /**
    * Database.
    */
-  private Connection $database;
+  protected Connection $database;
 
   public const STEPS = [40000, 60000, 80000, 100000, 120000, 140000, 160000, 180000, 200000];
 

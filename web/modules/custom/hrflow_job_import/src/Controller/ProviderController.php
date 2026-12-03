@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
  */
 final class ProviderController extends ControllerBase {
 
-  public function __construct(private readonly AuditLogger $audit) {}
+  public function __construct(protected AuditLogger $audit) {}
 
   /**
    * {@inheritdoc}

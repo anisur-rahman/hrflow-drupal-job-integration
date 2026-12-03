@@ -18,7 +18,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  */
 final class AlertController extends ControllerBase {
 
-  public function __construct(private readonly AlertRepository $repository) {}
+  public function __construct(protected AlertRepository $repository) {}
 
   /**
    * {@inheritdoc}

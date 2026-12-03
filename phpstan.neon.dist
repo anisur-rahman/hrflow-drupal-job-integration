@@ -1,3 +1,5 @@
+includes:
+  - phpstan-baseline.neon
 # phpstan-drupal and deprecation rules are loaded by phpstan/extension-installer.
 parameters:
   level: 5

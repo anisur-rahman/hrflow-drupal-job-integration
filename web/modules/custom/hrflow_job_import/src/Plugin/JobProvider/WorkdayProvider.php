@@ -35,7 +35,7 @@ final class WorkdayProvider extends AbstractHttpJobProvider {
   /**
    * Career site base URL from the current page.
    */
-  private string $careerSiteUrl = '';
+  protected string $careerSiteUrl = '';
 
   /**
    * {@inheritdoc}

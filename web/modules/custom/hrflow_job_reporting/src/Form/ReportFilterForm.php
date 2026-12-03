@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
  */
 final class ReportFilterForm extends FormBase {
 
-  public function __construct(private readonly EntityTypeManagerInterface $entityTypeManager) {}
+  public function __construct(protected EntityTypeManagerInterface $entityTypeManager) {}
 
   /**
    * {@inheritdoc}

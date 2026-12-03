@@ -28,11 +28,11 @@ final class HrflowPostedWithin extends FilterPluginBase {
   /**
    * Database.
    */
-  private Connection $database;
+  protected Connection $database;
   /**
    * Time.
    */
-  private TimeInterface $time;
+  protected TimeInterface $time;
 
   /**
    * {@inheritdoc}
