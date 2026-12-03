@@ -1,0 +1,9 @@
+langcode: en
+status: true
+dependencies: {  }
+id: hrflow_demo
+label: 'HRFlow demonstrations'
+description: 'Migrate API demonstrations (isolated from the production sync pipeline).'
+source_type: 'JSON file'
+module: null
+shared_configuration: {  }

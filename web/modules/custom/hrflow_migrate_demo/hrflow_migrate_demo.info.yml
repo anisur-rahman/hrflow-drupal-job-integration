@@ -1,0 +1,13 @@
+name: 'HRFlow Migrate and Feeds demo'
+type: module
+description: 'Isolated demonstrations of JSON import with Migrate Plus and with Feeds. Imports into the separate, unpublished "Demo job" type so they can never duplicate production job listings.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - drupal:migrate
+  - drupal:link
+  - drupal:text
+  - migrate_plus:migrate_plus
+  - migrate_tools:migrate_tools
+  - feeds:feeds
+  - hrflow_job_core:hrflow_job_core

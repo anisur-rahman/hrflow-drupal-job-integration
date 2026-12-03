@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: 'Demo job (Migrate/Feeds)'
+type: demo_job
+description: 'Target for the Migrate API and Feeds demonstrations. Isolated from Job Listing so demos cannot create duplicate public jobs.'
+help: ''
+new_revision: false
+preview_mode: 0
+display_submitted: false
