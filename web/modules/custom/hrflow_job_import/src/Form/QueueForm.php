@@ -53,7 +53,10 @@ final class QueueForm extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    $leased = (int) $this->database->select('queue', 'q')->condition('name', JobRetryManager::QUEUE)->condition('expire', 0, '>')->countQuery()->execute()->fetchField();
+    // The core queue table is created lazily on first use.
+    $leased = $this->database->schema()->tableExists('queue')
+      ? (int) $this->database->select('queue', 'q')->condition('name', JobRetryManager::QUEUE)->condition('expire', 0, '>')->countQuery()->execute()->fetchField()
+      : 0;
     $nextRetry = $this->database->select('hrflow_job_retry', 'r')->fields('r', ['available_at'])->orderBy('available_at')->range(0, 1)->execute()->fetchField();
     $rows = [
       [$this->t('Items waiting in the import queue'), $this->syncManager->queueDepth()],

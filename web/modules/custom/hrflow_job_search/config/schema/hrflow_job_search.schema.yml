@@ -53,6 +53,9 @@ views.filter.hrflow_posted_within:
   mapping:
     value:
       type: string
+    date_field:
+      type: string
+      label: 'Date field'
 
 views.area.hrflow_active_filters:
   type: views_area

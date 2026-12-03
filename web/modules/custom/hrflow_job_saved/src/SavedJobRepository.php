@@ -30,7 +30,7 @@ final class SavedJobRepository {
    * Saves a job (idempotent).
    */
   public function save(int $uid, int $nid): void {
-    $this->database->merge('hrflow_saved_job')->keys(['uid' => $uid, 'nid' => $nid])->insertFields(['created' => $this->time->getCurrentTime()])->execute();
+    $this->database->merge('hrflow_saved_job')->keys(['uid' => $uid, 'nid' => $nid])->insertFields(['uid' => $uid, 'nid' => $nid, 'created' => $this->time->getCurrentTime()])->execute();
     $this->cacheTagsInvalidator->invalidateTags(['hrflow_saved_job:' . $uid]);
   }
 

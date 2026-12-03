@@ -1,0 +1,6 @@
+name: 'HRFlow Job Import test helpers'
+type: module
+description: 'Simulates a concurrent worker for kernel tests.'
+package: Testing
+core_version_requirement: ^11
+hidden: true

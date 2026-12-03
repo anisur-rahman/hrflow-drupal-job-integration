@@ -85,7 +85,7 @@ final class JobDeduplicator {
       [$a, $b] = [min($nid, (int) $candidate['nid']), max($nid, (int) $candidate['nid'])];
       $flagged += (int) $this->database->merge('hrflow_job_duplicate')
         ->keys(['nid' => $a, 'duplicate_nid' => $b, 'reason' => $reason])
-        ->insertFields(['score' => $score, 'status' => 'pending', 'created' => $this->time->getCurrentTime(), 'resolved' => 0, 'resolved_by' => 0])
+        ->insertFields(['nid' => $a, 'duplicate_nid' => $b, 'reason' => $reason, 'score' => $score, 'status' => 'pending', 'created' => $this->time->getCurrentTime(), 'resolved' => 0, 'resolved_by' => 0])
         ->execute() === \Drupal\Core\Database\Query\Merge::STATUS_INSERT;
     }
     return $flagged;

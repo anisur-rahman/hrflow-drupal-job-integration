@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * @file
+ * Test helper: simulates a second queue worker winning an insert race.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Database\Database;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_node_presave().
+ */
+function hrflow_job_import_test_node_presave(NodeInterface $node): void {
+  $externalId = \Drupal::state()->get('hrflow_test.race_external_id');
+  if ($externalId && $node->isNew() && $node->get('field_external_id')->value === $externalId) {
+    \Drupal::state()->delete('hrflow_test.race_external_id');
+    // A separate connection commits immediately, outside the importer's
+    // transaction, exactly like a concurrent worker would.
+    $info = Database::getConnectionInfo('default')['default'];
+    Database::addConnectionInfo('race', 'default', $info);
+    Database::getConnection('default', 'race')->insert('hrflow_job_identity')->fields([
+      'provider_id' => 'usajobs_federal', 'external_id' => $externalId, 'source' => 'usajobs', 'status' => 'active',
+    ])->execute();
+    Database::closeConnection('default', 'race');
+  }
+}
