@@ -1,0 +1,23 @@
+uuid: d3a0c699-5874-437f-a714-0f29462638d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_currency
+    - node.type.job_listing
+  module:
+    - options
+_core:
+  default_config_hash: i6D7jKOdFhNDzmpS3_8Mqg439q52AMiQ9fwnOa85Su8
+id: node.job_listing.field_currency
+field_name: field_currency
+entity_type: node
+bundle: job_listing
+label: Currency
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

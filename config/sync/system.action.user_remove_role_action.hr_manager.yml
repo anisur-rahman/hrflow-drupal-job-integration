@@ -1,0 +1,14 @@
+uuid: e94f738e-1c71-476a-b5ce-c24aaf807c68
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hr_manager
+  module:
+    - user
+id: user_remove_role_action.hr_manager
+label: 'Remove the HR manager role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hr_manager

@@ -1,0 +1,31 @@
+uuid: 3548ff8a-4f12-4f53-b49a-119f3389d7f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_country
+    - node.type.job_listing
+    - taxonomy.vocabulary.countries
+_core:
+  default_config_hash: 8N4Thz6ZcTdyz1t2ob2n31n9sQF9bU5tteaYsqbPlak
+id: node.job_listing.field_country
+field_name: field_country
+entity_type: node
+bundle: job_listing
+label: Country
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      countries: countries
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

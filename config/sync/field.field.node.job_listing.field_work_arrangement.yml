@@ -1,0 +1,31 @@
+uuid: 9ca44ae4-f716-4da6-b927-21f0d359ba03
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_work_arrangement
+    - node.type.job_listing
+    - taxonomy.vocabulary.work_arrangements
+_core:
+  default_config_hash: 8BuHxaRoqLpW8AtC4r6y_nfOc9NQxVIfqfzBRBtaBw0
+id: node.job_listing.field_work_arrangement
+field_name: field_work_arrangement
+entity_type: node
+bundle: job_listing
+label: 'Work arrangement'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      work_arrangements: work_arrangements
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

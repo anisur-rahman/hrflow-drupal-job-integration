@@ -1,0 +1,31 @@
+uuid: 29ae9549-02b5-47b6-b9ac-11fd2e9efdea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_security_clearance
+    - node.type.job_listing
+    - taxonomy.vocabulary.security_clearances
+_core:
+  default_config_hash: uNhFBB8Cv0Ga2BVqrezd_n3mEe4_c2o0LgiuUnnlYrc
+id: node.job_listing.field_security_clearance
+field_name: field_security_clearance
+entity_type: node
+bundle: job_listing
+label: 'Security clearance'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      security_clearances: security_clearances
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

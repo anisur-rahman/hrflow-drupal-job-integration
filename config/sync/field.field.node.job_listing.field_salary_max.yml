@@ -1,0 +1,25 @@
+uuid: 4d72580b-6d43-4e8b-b3e0-c530efb21a9e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_salary_max
+    - node.type.job_listing
+_core:
+  default_config_hash: EQ_H2jx6Ik6Dg8D51Q42EQw431cKSK6BwYKeqMBg_zk
+id: node.job_listing.field_salary_max
+field_name: field_salary_max
+entity_type: node
+bundle: job_listing
+label: 'Maximum salary'
+description: 'As published, in the posted currency and period.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

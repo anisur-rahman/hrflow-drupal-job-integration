@@ -1,0 +1,30 @@
+uuid: dd5db44d-9513-4a69-a16b-4150068b9cb8
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.job_listing
+  module:
+    - hrflow_job_core
+    - hrflow_job_dashboard
+    - hrflow_job_import
+    - hrflow_job_reporting
+    - node
+    - system
+_core:
+  default_config_hash: fvu9P6MtDJ4UP0kA08VsvZdnnJQTjfAUFh5Ew8RaE0A
+id: auditor
+label: Auditor
+weight: 7
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'access site reports'
+  - 'view hrflow job dashboard'
+  - 'view hrflow job errors'
+  - 'view hrflow job internals'
+  - 'view hrflow job reports'
+  - 'view hrflow job sync history'
+  - 'view job_listing revisions'
+  - 'view the administration theme'

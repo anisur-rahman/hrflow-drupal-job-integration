@@ -1,0 +1,14 @@
+uuid: b7859d5d-b519-4bc2-b836-43d6ff546843
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.integration_operator
+  module:
+    - user
+id: user_remove_role_action.integration_operator
+label: 'Remove the Integration operator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: integration_operator

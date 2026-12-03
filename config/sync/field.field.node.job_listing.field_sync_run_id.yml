@@ -1,0 +1,25 @@
+uuid: f9e50a7f-d985-4a7e-aa5d-a77e828350f7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sync_run_id
+    - node.type.job_listing
+_core:
+  default_config_hash: C1FsAFVFDYqXt1YRPegYoBHIeuPpev_FS2KF8s9sz58
+id: node.job_listing.field_sync_run_id
+field_name: field_sync_run_id
+entity_type: node
+bundle: job_listing
+label: 'Synchronization run ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,21 @@
+uuid: 8733872e-129b-4c4c-9240-65b3ccc08eab
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_external_id
+    - node.type.job_listing
+_core:
+  default_config_hash: mI1-WH6a2rWqfyTj-6Bvm1ZhRykTyj6zZAlrmuZ-AB8
+id: node.job_listing.field_external_id
+field_name: field_external_id
+entity_type: node
+bundle: job_listing
+label: 'External job ID'
+description: 'Identifier assigned by the source recruitment system.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

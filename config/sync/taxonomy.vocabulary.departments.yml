@@ -1,0 +1,11 @@
+uuid: b73d3239-a856-4247-ae3d-6f85c0807171
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sW9qR3u5BVs9wiATL2VYh0nGohSi46KzYj9PPEJkvr8
+name: Departments
+vid: departments
+description: 'Hiring departments, divisions and teams.'
+weight: 0
+new_revision: false

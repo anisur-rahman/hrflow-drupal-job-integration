@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
+langcode: en
+uuid: 39278c94-86b3-4847-b9bb-a219e28b136d
+name: 'HRFlow Career Connect'
+mail: noreply@hrflow.example.com
+slogan: 'Search jobs from many recruitment systems in one place'
+page:
+  403: ''
+  404: ''
+  front: /node/122
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

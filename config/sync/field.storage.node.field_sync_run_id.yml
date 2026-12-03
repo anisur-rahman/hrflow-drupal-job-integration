@@ -1,0 +1,22 @@
+uuid: 6132ead7-ad99-4db5-b3bf-0a84abb41bab
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: s8S8YLahTg7DLv8Wj8gVvEhh9m3aUlopT06zE1CYFvw
+id: node.field_sync_run_id
+field_name: field_sync_run_id
+entity_type: node
+type: integer
+settings:
+  unsigned: true
+  size: big
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

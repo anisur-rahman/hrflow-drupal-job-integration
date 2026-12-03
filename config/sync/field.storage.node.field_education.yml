@@ -1,0 +1,23 @@
+uuid: ade382cd-0441-4648-9eb2-cded17888138
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 7a7Anp4fXEYQ-hEzy3VFKFmK-w03znEGb-Rrk9oZS2U
+id: node.field_education
+field_name: field_education
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

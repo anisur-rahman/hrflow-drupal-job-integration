@@ -1,0 +1,22 @@
+uuid: da27c6e5-a274-4e96-a003-6fa27f6c072a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: i6IuVh0vEcNu3PtwbEZ-BbQIyU9u0UpFAqEK9e1CtJ0
+id: hrflow_uswds_messages
+theme: hrflow_uswds
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

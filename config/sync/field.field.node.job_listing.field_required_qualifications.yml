@@ -1,0 +1,26 @@
+uuid: a7b10cb3-1673-4d41-a44c-32f603d94f6a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_required_qualifications
+    - filter.format.job_restricted_html
+    - node.type.job_listing
+  module:
+    - text
+_core:
+  default_config_hash: ZCZcDw6PVZbCoWVU6L0JIOoLWLowVD30vUdkKCcPTZ8
+id: node.job_listing.field_required_qualifications
+field_name: field_required_qualifications
+entity_type: node
+bundle: job_listing
+label: 'Required qualifications'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - job_restricted_html
+field_type: text_long

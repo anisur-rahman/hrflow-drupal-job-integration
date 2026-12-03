@@ -1,0 +1,21 @@
+uuid: 9b533c93-ab03-471c-809e-887916ce06c4
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - node
+_core:
+  default_config_hash: Wy6Bi-qNh6_tGzY5FKhQVsnlbFno5_A83jJp23x6UA4
+id: node.field_apply_url
+field_name: field_apply_url
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

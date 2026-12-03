@@ -1,0 +1,11 @@
+uuid: aa76e4ec-f867-4dce-b4e2-c004f9bc2a0e
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: cPyWPpyrVG3q4nqBgRYr68rVmuCHROiV1iS2KtTgzfM
+name: 'Security Clearances'
+vid: security_clearances
+description: 'Required security clearance levels.'
+weight: 0
+new_revision: false

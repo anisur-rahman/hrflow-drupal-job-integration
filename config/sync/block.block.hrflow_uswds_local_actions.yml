@@ -1,0 +1,20 @@
+uuid: 67c1fef2-7635-477b-a342-9f9f89400678
+langcode: en
+status: true
+dependencies:
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: BTM3BGepHJFGI0e6UFQ3xYUdNJZyOTbGXBCwQDFtsaY
+id: hrflow_uswds_local_actions
+theme: hrflow_uswds
+region: content_top
+weight: 2
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

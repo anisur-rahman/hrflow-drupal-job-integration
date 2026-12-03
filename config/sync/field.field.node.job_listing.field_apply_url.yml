@@ -1,0 +1,25 @@
+uuid: ae431e9d-d0b8-4ae8-972f-5959d5eb90ef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_apply_url
+    - node.type.job_listing
+  module:
+    - link
+_core:
+  default_config_hash: eR93Y3sIFEsRrIf_6g7KJbRrjxDK97KIzk2i9p-q1eA
+id: node.job_listing.field_apply_url
+field_name: field_apply_url
+entity_type: node
+bundle: job_listing
+label: 'Original application URL'
+description: 'Validated HTTPS link to the original recruitment website.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

@@ -1,0 +1,10 @@
+uuid: 0f5bb23f-78e6-47c2-a1c3-c13e4c984981
+langcode: en
+status: true
+dependencies: {  }
+id: faq_item
+label: 'FAQ item'
+icon_uuid: null
+icon_default: null
+description: 'Question and answer rendered as an accessible accordion.'
+behavior_plugins: {  }

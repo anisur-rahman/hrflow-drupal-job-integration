@@ -1,0 +1,36 @@
+uuid: 12667d99-5111-474d-9158-7f254febe37f
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: PEl53WD-VKp5CvXsVl61dGLWst-3rfpqvkZYY_qyg18
+id: taleo_agencies
+label: 'Oracle Taleo (agency requisitions)'
+plugin: taleo
+description: 'Simulated Taleo requisition export (HTTP Basic).'
+base_url: 'http://mockapi:8000'
+endpoint: /api/jobs/taleo
+file_location: ''
+auth:
+  method: basic
+  header_name: ''
+  credential_ref: 'env:HRFLOW_TALEO_BASIC'
+  client_id_ref: ''
+  client_secret_ref: ''
+  token_url: ''
+  scope: ''
+  username: hrflow
+  host_key_fingerprint: ''
+timeout: 30
+rate_limit: 120
+pagination:
+  page_size: 5
+  max_pages: 100
+sync_interval: 15
+import_mode: full
+timezone: America/New_York
+grace_period_hours: 24
+contract_verified: false
+allowed_apply_domains: {  }
+field_mapping: {  }
+weight: 4

@@ -1,0 +1,22 @@
+uuid: 192c8165-7351-4831-9d53-60ee80b8f2eb
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: fGVfYZLz3jYpy_ERwu1e_aKJcJk3wencLKxA6dMGgoM
+id: node.field_salary_max
+field_name: field_salary_max
+entity_type: node
+type: decimal
+settings:
+  precision: 12
+  scale: 2
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

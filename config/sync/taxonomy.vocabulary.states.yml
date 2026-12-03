@@ -1,0 +1,11 @@
+uuid: ec3c3897-b759-41e5-8c16-1fce39aa963f
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Qby_8OUQr6WIwb8aPbGr0bdzPdTFh3362Vsba4EyXRQ
+name: States
+vid: states
+description: 'States, provinces and regions (USPS codes for the United States).'
+weight: 0
+new_revision: false

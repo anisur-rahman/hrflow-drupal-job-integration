@@ -1,0 +1,27 @@
+uuid: 41a7076b-8864-4d10-8555-c9af81143eb5
+langcode: en
+status: true
+dependencies:
+  module:
+    - hrflow_job_core
+    - hrflow_job_dashboard
+    - hrflow_job_import
+    - hrflow_job_reporting
+    - system
+_core:
+  default_config_hash: pCRxWI0kwLvEMpFovD5t774SlO8BDWuZ21LpPFBOHj8
+id: integration_operator
+label: 'Integration operator'
+weight: 5
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'manage hrflow job errors'
+  - 'run hrflow job sync'
+  - 'upload hrflow job files'
+  - 'view hrflow job dashboard'
+  - 'view hrflow job errors'
+  - 'view hrflow job internals'
+  - 'view hrflow job reports'
+  - 'view hrflow job sync history'
+  - 'view the administration theme'

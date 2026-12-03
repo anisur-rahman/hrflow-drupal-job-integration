@@ -1,0 +1,11 @@
+uuid: 3ff7240b-0f6f-4501-b2f2-ecbab0c44a7a
+langcode: en
+status: true
+dependencies: {  }
+name: 'Basic page'
+type: page
+description: 'Static content such as About, FAQ, Accessibility and Privacy pages, built from Paragraphs.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,23 @@
+uuid: c6ae0964-a173-4f7a-9dba-861cf9b92dde
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_last_sync
+    - node.type.job_listing
+  module:
+    - datetime
+_core:
+  default_config_hash: zzWGqZbEsiJ7QIRAzTlNFPZeYBlZ6K3RrLGWMWY9K8g
+id: node.job_listing.field_last_sync
+field_name: field_last_sync
+entity_type: node
+bundle: job_listing
+label: 'Last synchronized'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

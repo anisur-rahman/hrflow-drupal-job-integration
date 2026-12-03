@@ -1,0 +1,14 @@
+uuid: 9f3acdeb-9dfa-47e0-bad4-5866183df3b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.auditor
+  module:
+    - user
+id: user_add_role_action.auditor
+label: 'Add the Auditor role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: auditor

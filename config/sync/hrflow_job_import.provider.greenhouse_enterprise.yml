@@ -1,0 +1,36 @@
+uuid: 3ab640cc-faa2-4a6a-be0d-95ec2109c1cf
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: ESktsLAVpOMuSoEQ0Nz8j7MmbgrzAyfDiLJc1VB7bec
+id: greenhouse_enterprise
+label: 'Greenhouse (Enterprise Technology Group)'
+plugin: greenhouse
+description: 'Simulated Greenhouse job board feed (public, HTML-escaped content).'
+base_url: 'http://mockapi:8000'
+endpoint: /api/jobs/greenhouse
+file_location: ''
+auth:
+  method: none
+  header_name: ''
+  credential_ref: ''
+  client_id_ref: ''
+  client_secret_ref: ''
+  token_url: ''
+  scope: ''
+  username: ''
+  host_key_fingerprint: ''
+timeout: 30
+rate_limit: 120
+pagination:
+  page_size: 10
+  max_pages: 100
+sync_interval: 15
+import_mode: full
+timezone: America/New_York
+grace_period_hours: 24
+contract_verified: false
+allowed_apply_domains: {  }
+field_mapping: {  }
+weight: 2

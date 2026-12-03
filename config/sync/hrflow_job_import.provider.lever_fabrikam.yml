@@ -1,0 +1,36 @@
+uuid: 75d60c19-622f-451a-9d7b-e1962a825b95
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: u_IrVMEXRPPEJfPTKp4qRVI_372GEtWGZZNh_G3dbdA
+id: lever_fabrikam
+label: 'Lever (Fabrikam Cloud Labs)'
+plugin: lever
+description: 'Simulated Lever postings feed with skip/limit pagination.'
+base_url: 'http://mockapi:8000'
+endpoint: /api/jobs/lever
+file_location: ''
+auth:
+  method: none
+  header_name: ''
+  credential_ref: ''
+  client_id_ref: ''
+  client_secret_ref: ''
+  token_url: ''
+  scope: ''
+  username: ''
+  host_key_fingerprint: ''
+timeout: 30
+rate_limit: 120
+pagination:
+  page_size: 5
+  max_pages: 100
+sync_interval: 15
+import_mode: full
+timezone: UTC
+grace_period_hours: 24
+contract_verified: false
+allowed_apply_domains: {  }
+field_mapping: {  }
+weight: 3

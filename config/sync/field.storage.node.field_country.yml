@@ -1,0 +1,22 @@
+uuid: 2c571f48-9f0e-45b7-b7c8-dea35fdc4218
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: PyKi7FDyNNrLy1h1a5o4ElatoLPjDdykeD4OfFhPrD0
+id: node.field_country
+field_name: field_country
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

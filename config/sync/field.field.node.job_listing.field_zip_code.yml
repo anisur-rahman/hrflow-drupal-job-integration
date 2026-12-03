@@ -1,0 +1,21 @@
+uuid: d79fd745-bedc-4875-9358-55f15e959120
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_zip_code
+    - node.type.job_listing
+_core:
+  default_config_hash: OLh1wF21a4bEHusfvjR0LubsWSH_iMEDewTbk5u3Yiw
+id: node.job_listing.field_zip_code
+field_name: field_zip_code
+entity_type: node
+bundle: job_listing
+label: 'ZIP code'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

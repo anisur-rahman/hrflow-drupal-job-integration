@@ -1,0 +1,30 @@
+uuid: a23195b7-c634-4f96-a9a7-d55e516112fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+  module:
+    - contact
+    - file
+    - filter
+    - hrflow_job_alert
+    - hrflow_job_api
+    - hrflow_job_saved
+    - media
+    - system
+_core:
+  default_config_hash: wkW7P5A53YhGmsgamrmTbfwpZrqdnPYiJdoAZQtdmJg
+id: authenticated
+label: 'Authenticated user'
+weight: 1
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access hrflow job api'
+  - 'access site-wide contact form'
+  - 'delete own files'
+  - 'manage own hrflow job alerts'
+  - 'save hrflow jobs'
+  - 'use text format basic_html'
+  - 'view media'

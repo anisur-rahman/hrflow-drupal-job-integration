@@ -1,0 +1,23 @@
+uuid: fd4e0e58-5d44-4ff0-9e21-739e9fb0823b
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+_core:
+  default_config_hash: WCOxzmSiwvbJqek578v-Q0x5ydWECarAhfUXiEZSOOQ
+id: taxonomy_term.field_canonical_key
+field_name: field_canonical_key
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

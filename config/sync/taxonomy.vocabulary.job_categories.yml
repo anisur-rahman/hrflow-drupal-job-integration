@@ -1,0 +1,11 @@
+uuid: 769840ab-a74e-4a49-8417-0c96a7f541a9
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: RI_MzwSBjbMmJXTjKq6syfLiQu-6Ood0arj7mfkvPCg
+name: 'Job Categories'
+vid: job_categories
+description: 'Occupational categories used for browsing.'
+weight: 0
+new_revision: false

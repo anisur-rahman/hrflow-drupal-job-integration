@@ -1,0 +1,23 @@
+uuid: 24ce2037-97e6-40eb-ae81-28cb4e120c27
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_salary_period
+    - node.type.job_listing
+  module:
+    - options
+_core:
+  default_config_hash: LAAKs5XNGM825NOFI2V-8aOduAr3cydiXOYDVfhTe6w
+id: node.job_listing.field_salary_period
+field_name: field_salary_period
+entity_type: node
+bundle: job_listing
+label: 'Salary period'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

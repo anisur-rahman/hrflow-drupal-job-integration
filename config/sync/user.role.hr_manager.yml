@@ -1,0 +1,32 @@
+uuid: 74798fab-5ba8-41ae-8c6b-9cbe4e526670
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.job_restricted_html
+    - node.type.job_listing
+  module:
+    - filter
+    - hrflow_job_dashboard
+    - hrflow_job_import
+    - hrflow_job_reporting
+    - node
+    - system
+_core:
+  default_config_hash: T0MVs_YbBBStDM3_Hg9tlM7Iltjb_LsLyk8ctKEQA-Q
+id: hr_manager
+label: 'HR manager'
+weight: 4
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'edit any job_listing content'
+  - 'manage hrflow job duplicates'
+  - 'revert job_listing revisions'
+  - 'use text format job_restricted_html'
+  - 'view hrflow job dashboard'
+  - 'view hrflow job reports'
+  - 'view hrflow job sync history'
+  - 'view job_listing revisions'
+  - 'view the administration theme'

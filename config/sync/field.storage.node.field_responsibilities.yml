@@ -1,0 +1,21 @@
+uuid: b64cb22a-611d-4a13-aa50-653494bd6ea2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+_core:
+  default_config_hash: au3WS1taSJEzaVjg6_LMkz4xy0hWD8QnQRe40souv9w
+id: node.field_responsibilities
+field_name: field_responsibilities
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

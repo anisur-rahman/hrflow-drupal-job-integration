@@ -1,0 +1,25 @@
+uuid: dbb3c8f3-8353-4ed8-81aa-368304f91f5d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_salary_min
+    - node.type.job_listing
+_core:
+  default_config_hash: 0K5JIIkMO7gyDVULvWAPtXq-i88Sxd5pvRQBt-zMZtY
+id: node.job_listing.field_salary_min
+field_name: field_salary_min
+entity_type: node
+bundle: job_listing
+label: 'Minimum salary'
+description: 'As published, in the posted currency and period.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

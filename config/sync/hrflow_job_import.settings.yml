@@ -1,0 +1,47 @@
+_core:
+  default_config_hash: HzxBAk15JHuU7qN7oT6zYrDh_Enqp4swtg9Cdh9tfss
+batch_size: 50
+queue_time_limit: 120
+max_retries: 5
+backoff_base_seconds: 60
+backoff_max_seconds: 3600
+max_payload_bytes: 20971520
+max_upload_bytes: 52428800
+max_records_per_run: 200000
+http_timeout: 30
+http_max_attempts: 3
+max_retry_after_seconds: 120
+default_grace_period_hours: 24
+reconciliation_max_missing_ratio: 0.5
+reconciliation_min_records: 1
+invalid_ratio_abort_threshold: 0.5
+schedules:
+  fetch: 900
+  queue: 300
+  expire: 3600
+  reconcile: 21600
+  report: 86400
+  cleanup: 604800
+retention:
+  sync_runs_days: 180
+  audit_days: 365
+  quarantine_days: 90
+currencies:
+  USD: 1.0
+  CAD: 0.73
+  EUR: 1.08
+  GBP: 1.27
+  AUD: 0.66
+annualization:
+  hour: 2080
+  day: 260
+  week: 52
+  month: 12
+  year: 1
+notify_email: ''
+notify_on_failure: true
+allowed_apply_url_schemes:
+  - https
+blocked_apply_hosts:
+  - localhost
+  - metadata.google.internal

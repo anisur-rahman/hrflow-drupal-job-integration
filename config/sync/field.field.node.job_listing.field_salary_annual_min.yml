@@ -1,0 +1,25 @@
+uuid: 56888328-9174-472c-94a7-ace113911b4e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_salary_annual_min
+    - node.type.job_listing
+_core:
+  default_config_hash: ye1LwqgT5nrYkClj8kwIh8xOo7fQHiyD7tFNhm3jP5k
+id: node.job_listing.field_salary_annual_min
+field_name: field_salary_annual_min
+entity_type: node
+bundle: job_listing
+label: 'Normalized annual minimum (USD)'
+description: 'Calculated: minimum salary converted to an annual USD amount for comparisons.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

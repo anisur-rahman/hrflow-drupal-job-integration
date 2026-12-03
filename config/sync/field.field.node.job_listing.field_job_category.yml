@@ -1,0 +1,31 @@
+uuid: 4963b56e-95e0-44bf-811a-5aaaeacd09b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_job_category
+    - node.type.job_listing
+    - taxonomy.vocabulary.job_categories
+_core:
+  default_config_hash: 4Fwg2-ukuRjpUP0NNNj_NButsDEhGevctwAoT8SyL6U
+id: node.job_listing.field_job_category
+field_name: field_job_category
+entity_type: node
+bundle: job_listing
+label: 'Job category'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      job_categories: job_categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,14 @@
+uuid: 1ed729ab-2aae-41d2-871c-da3d962087c8
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+_core:
+  default_config_hash: zCj3O7Czvbm1LdpTvjbKAhZU0rjqplxnAgSH4-1biTg
+id: job_seeker
+label: 'Registered job seeker'
+weight: 3
+is_admin: false
+permissions:
+  - 'access content'

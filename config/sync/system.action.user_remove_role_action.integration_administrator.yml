@@ -1,0 +1,14 @@
+uuid: 3b31b5a0-22ab-41f4-811c-bdc2c589d978
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.integration_administrator
+  module:
+    - user
+id: user_remove_role_action.integration_administrator
+label: 'Remove the Integration administrator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: integration_administrator

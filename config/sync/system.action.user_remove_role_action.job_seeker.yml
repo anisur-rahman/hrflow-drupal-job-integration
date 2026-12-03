@@ -1,0 +1,14 @@
+uuid: 6d306502-800c-4ce7-bd68-e43d984c02f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.job_seeker
+  module:
+    - user
+id: user_remove_role_action.job_seeker
+label: 'Remove the Registered job seeker role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: job_seeker

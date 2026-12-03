@@ -1,0 +1,15 @@
+uuid: 8641aede-7d6a-4549-8cba-f9fcffe3635e
+langcode: en
+status: true
+dependencies:
+  module:
+    - search_api_db
+id: hrflow_database
+name: 'HRFlow database (development)'
+description: 'Database backend used when Solr is not available.'
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 3
+  matching: words
+  phrase: bigram

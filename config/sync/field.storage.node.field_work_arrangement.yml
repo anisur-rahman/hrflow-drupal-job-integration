@@ -1,0 +1,22 @@
+uuid: 8521993e-4582-44d0-841e-eedb356e2b01
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: mVKGpuSNMg-XCDrBC4IS_geeDB8YLgzhRMPTJ1i9TLg
+id: node.field_work_arrangement
+field_name: field_work_arrangement
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

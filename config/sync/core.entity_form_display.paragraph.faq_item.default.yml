@@ -1,0 +1,34 @@
+uuid: e950e3c4-0c2b-4e04-a3df-893b2ffd01ba
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.faq_item.field_heading
+    - field.field.paragraph.faq_item.field_text
+    - paragraphs.paragraphs_type.faq_item
+  module:
+    - text
+id: paragraph.faq_item.default
+targetEntityType: paragraph
+bundle: faq_item
+mode: default
+content:
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

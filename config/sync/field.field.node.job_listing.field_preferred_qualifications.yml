@@ -1,0 +1,26 @@
+uuid: 1530b46f-49c7-4bca-b2f1-8374a6cef526
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_preferred_qualifications
+    - filter.format.job_restricted_html
+    - node.type.job_listing
+  module:
+    - text
+_core:
+  default_config_hash: U7txKnmMg3yqPrkDWrRThfTgRucC_Wpjpe7PXQCynMY
+id: node.job_listing.field_preferred_qualifications
+field_name: field_preferred_qualifications
+entity_type: node
+bundle: job_listing
+label: 'Preferred qualifications'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - job_restricted_html
+field_type: text_long

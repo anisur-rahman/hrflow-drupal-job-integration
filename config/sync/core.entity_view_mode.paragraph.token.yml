@@ -1,0 +1,11 @@
+uuid: 023ecaef-c713-4bdd-ae50-93d1bfd1f54f
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.token
+label: Token
+description: null
+targetEntityType: paragraph
+cache: true

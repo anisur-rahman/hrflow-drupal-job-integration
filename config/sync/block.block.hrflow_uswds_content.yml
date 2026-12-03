@@ -1,0 +1,22 @@
+uuid: ee155826-db23-4d06-8d53-6f5f5537e713
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: rG615U_k-qaApigmAWz2QcVnrYQHzeg0VIR7QJfFFxY
+id: hrflow_uswds_content
+theme: hrflow_uswds
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

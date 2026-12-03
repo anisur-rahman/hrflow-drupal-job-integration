@@ -1,0 +1,22 @@
+uuid: b6d872b6-24fc-4518-9f34-0d2cc657da07
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: iP7afOLGwJ_YJ1QtbIePM2dFfKpwF-_RU4zxCX_QRQY
+id: node.field_salary_annual_max
+field_name: field_salary_annual_max
+entity_type: node
+type: decimal
+settings:
+  precision: 12
+  scale: 2
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

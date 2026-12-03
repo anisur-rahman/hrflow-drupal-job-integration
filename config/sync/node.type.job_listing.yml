@@ -1,0 +1,13 @@
+uuid: 664c943f-6a07-4053-8df9-2454dda009e0
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: y1fLkSkrDtKYrYKUjS3UdXYpsDhhaDF9YKMnHfVV6vA
+name: 'Job Listing'
+type: job_listing
+description: 'A job opening imported from a third-party recruitment system.'
+help: 'Job listings are normally created by the synchronization pipeline. Manual edits may be overwritten by the next import.'
+new_revision: true
+preview_mode: 0
+display_submitted: false

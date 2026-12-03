@@ -1,0 +1,46 @@
+uuid: 5ac5db59-78b8-44c2-91f0-eb5821fa6b48
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.resource_link.field_heading
+    - field.field.paragraph.resource_link.field_link
+    - field.field.paragraph.resource_link.field_text
+    - paragraphs.paragraphs_type.resource_link
+  module:
+    - link
+    - text
+id: paragraph.resource_link.default
+targetEntityType: paragraph
+bundle: resource_link
+mode: default
+content:
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

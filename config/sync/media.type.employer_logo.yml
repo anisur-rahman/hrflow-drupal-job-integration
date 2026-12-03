@@ -1,0 +1,16 @@
+uuid: 818ab8d8-b807-4dce-8493-07110aa2421f
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Y5t2Q5nFAfunVfD9g_r50FsT0bI-GB6VTkl47yTrHQc
+id: employer_logo
+label: 'Employer logo'
+description: 'Logo images for hiring organizations.'
+source: image
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_logo_image
+field_map:
+  name: name

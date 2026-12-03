@@ -1,0 +1,34 @@
+uuid: 151cee42-87e2-4ba1-8a2c-e6fdbcffeac6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.text_section.field_heading
+    - field.field.paragraph.text_section.field_text
+    - paragraphs.paragraphs_type.text_section
+  module:
+    - text
+id: paragraph.text_section.default
+targetEntityType: paragraph
+bundle: text_section
+mode: default
+content:
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,21 @@
+uuid: 4fc21cf0-09f2-49fd-8c2d-96dbae131fc9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_canonical_key
+    - taxonomy.vocabulary.experience_levels
+_core:
+  default_config_hash: FXFYcIwyqc3TLBkjsTvsjJufutdtQCXZcesAOXDi6yI
+id: taxonomy_term.experience_levels.field_canonical_key
+field_name: field_canonical_key
+entity_type: taxonomy_term
+bundle: experience_levels
+label: 'Canonical key'
+description: 'Machine key used to resolve provider values (for example full_time).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

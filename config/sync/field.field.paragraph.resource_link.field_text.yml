@@ -1,0 +1,22 @@
+uuid: cc6a797b-5a84-41df-b85a-22b756cae69b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.resource_link
+  module:
+    - text
+id: paragraph.resource_link.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: resource_link
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

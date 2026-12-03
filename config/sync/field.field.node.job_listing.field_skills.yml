@@ -1,0 +1,31 @@
+uuid: 03dfddcc-fe32-4a33-8eab-54fdebe1002a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_skills
+    - node.type.job_listing
+    - taxonomy.vocabulary.technical_skills
+_core:
+  default_config_hash: moGqGMXZQ8WcHAuvC43xVNioL4ZP7jafpVCWpFl8Rqo
+id: node.job_listing.field_skills
+field_name: field_skills
+entity_type: node
+bundle: job_listing
+label: 'Required technical skills'
+description: 'Required technical skills.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      technical_skills: technical_skills
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,23 @@
+uuid: 753b6c5c-aee8-4743-946e-7c253740c65d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.job_listing
+  module:
+    - node
+id: job_listing
+label: 'Job listing'
+type: 'canonical_entities:node'
+pattern: '/careers/job/[node:title]-[node:nid]'
+selection_criteria:
+  5d7239e9-9fa8-4bd8-bc9a-ecea38e4491d:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      job_listing: job_listing
+selection_logic: and
+weight: 0
+relationships: {  }

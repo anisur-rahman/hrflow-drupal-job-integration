@@ -1,0 +1,36 @@
+uuid: 03ba79df-e3cd-42dd-8166-5a89494746c2
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: zZlS1R7ksP2k_HdN0A8T2E1t7AXzMtqLSIYzuER11ko
+id: workday_hrflow
+label: 'Workday (HRFlow Technologies)'
+plugin: workday
+description: 'Simulated Workday-style job postings (OAuth 2.0 client credentials).'
+base_url: 'http://mockapi:8000'
+endpoint: /api/jobs/workday
+file_location: ''
+auth:
+  method: oauth2_client_credentials
+  header_name: ''
+  credential_ref: ''
+  client_id_ref: 'env:HRFLOW_OAUTH_CLIENT_ID'
+  client_secret_ref: 'env:HRFLOW_OAUTH_CLIENT_SECRET'
+  token_url: 'http://mockapi:8000/oauth/token'
+  scope: jobs.read
+  username: ''
+  host_key_fingerprint: ''
+timeout: 30
+rate_limit: 120
+pagination:
+  page_size: 5
+  max_pages: 100
+sync_interval: 15
+import_mode: full
+timezone: America/New_York
+grace_period_hours: 24
+contract_verified: false
+allowed_apply_domains: {  }
+field_mapping: {  }
+weight: 1

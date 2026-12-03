@@ -1,0 +1,10 @@
+uuid: dd030d10-4a8b-45a0-aa24-b93c249713fa
+langcode: en
+status: true
+dependencies: {  }
+id: text_section
+label: 'Text section'
+icon_uuid: null
+icon_default: null
+description: 'Heading and rich text.'
+behavior_plugins: {  }

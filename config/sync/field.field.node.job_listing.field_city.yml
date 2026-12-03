@@ -1,0 +1,21 @@
+uuid: 704b7076-bbd2-4e19-a37d-b3eb6bc79de6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_city
+    - node.type.job_listing
+_core:
+  default_config_hash: Bb7O9n55Nd0KF_o1MQBiB33N19eV-aZ6ugQrSHi1ghE
+id: node.job_listing.field_city
+field_name: field_city
+entity_type: node
+bundle: job_listing
+label: City
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

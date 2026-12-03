@@ -1,0 +1,39 @@
+uuid: ceb82f74-70c9-4194-ba89-ffa2b6b6c8ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.landing_page.field_summary
+    - node.type.landing_page
+  module:
+    - layout_builder
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: true
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
+          0d514338-7665-4a8c-925e-c3d6727b2bfd:
+            uuid: 0d514338-7665-4a8c-925e-c3d6727b2bfd
+            region: content
+            configuration:
+              id: 'extra_field_block:node:landing_page:links'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+id: node.landing_page.default
+targetEntityType: node
+bundle: landing_page
+mode: default
+content: {  }
+hidden:
+  field_summary: true
+  links: true

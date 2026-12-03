@@ -11,4 +11,7 @@ web_environment:
   - AWS_SECRET_ACCESS_KEY=mock-secret-key
   - AWS_REGION=us-east-1
   - HRFLOW_SFTP_PASSWORD=dev-sftp-password
+  # DDEV Solr add-on development credentials (not a secret outside local).
+  - HRFLOW_SEARCH_BACKEND=solr
+  - SOLR_PASSWORD=SolrRocks
 nodejs_version: "22"

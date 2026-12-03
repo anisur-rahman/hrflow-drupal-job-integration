@@ -1,0 +1,31 @@
+uuid: 09bb9898-9f1a-4cb2-9416-fae908030eda
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_experience_level
+    - node.type.job_listing
+    - taxonomy.vocabulary.experience_levels
+_core:
+  default_config_hash: BBWZd-NoNcNTty_oaY3vzqelJTmWWi15_qdeTRyYejE
+id: node.job_listing.field_experience_level
+field_name: field_experience_level
+entity_type: node
+bundle: job_listing
+label: 'Experience level'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      experience_levels: experience_levels
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,22 @@
+uuid: b4b2f888-e9d2-4032-88da-090f425a7ee4
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - node
+_core:
+  default_config_hash: SdUDqHYDGRK16IBPqQlVhwDC2_5BWOWE9qQkgAATo9k
+id: node.field_last_sync
+field_name: field_last_sync
+entity_type: node
+type: datetime
+settings:
+  datetime_type: datetime
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

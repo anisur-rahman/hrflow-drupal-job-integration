@@ -1,0 +1,32 @@
+uuid: 7e1ad101-3a88-4067-9ecb-791c5dbfbbda
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.faq_item.field_heading
+    - field.field.paragraph.faq_item.field_text
+    - paragraphs.paragraphs_type.faq_item
+  module:
+    - text
+id: paragraph.faq_item.default
+targetEntityType: paragraph
+bundle: faq_item
+mode: default
+content:
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

@@ -1,0 +1,14 @@
+uuid: ef963811-f43c-4bb2-ba62-57fefb031174
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.job_seeker
+  module:
+    - user
+id: user_add_role_action.job_seeker
+label: 'Add the Registered job seeker role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: job_seeker

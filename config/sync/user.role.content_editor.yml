@@ -1,0 +1,58 @@
+uuid: a2de3896-f069-4c8d-94ce-5007dd98003d
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.node.landing_page.default
+    - filter.format.basic_html
+    - filter.format.job_restricted_html
+    - node.type.job_listing
+    - node.type.landing_page
+    - node.type.page
+    - taxonomy.vocabulary.tags
+  module:
+    - contextual
+    - file
+    - filter
+    - layout_builder
+    - media
+    - navigation
+    - node
+    - path
+    - system
+    - taxonomy
+_core:
+  default_config_hash: og55Zu0F-q-X8zG0Ohrls49zws6IrmmosZS-30Es8vw
+id: content_editor
+label: 'Content editor'
+weight: 2
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'access media overview'
+  - 'access navigation'
+  - 'administer url aliases'
+  - 'configure editable landing_page node layout overrides'
+  - 'create landing_page content'
+  - 'create media'
+  - 'create page content'
+  - 'create terms in tags'
+  - 'create url aliases'
+  - 'delete own files'
+  - 'delete own page content'
+  - 'edit any job_listing content'
+  - 'edit any landing_page content'
+  - 'edit any page content'
+  - 'edit terms in tags'
+  - 'revert all revisions'
+  - 'update any media'
+  - 'use text format basic_html'
+  - 'use text format job_restricted_html'
+  - 'view all revisions'
+  - 'view job_listing revisions'
+  - 'view own unpublished content'
+  - 'view page revisions'
+  - 'view the administration theme'

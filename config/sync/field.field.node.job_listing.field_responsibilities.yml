@@ -1,0 +1,26 @@
+uuid: 9d29062b-aad8-4e5a-b84b-903526c601a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_responsibilities
+    - filter.format.job_restricted_html
+    - node.type.job_listing
+  module:
+    - text
+_core:
+  default_config_hash: x6uCaNLPkNNWktpOd_oUe-pAlspANezzoR2KmXpSSBo
+id: node.job_listing.field_responsibilities
+field_name: field_responsibilities
+entity_type: node
+bundle: job_listing
+label: Responsibilities
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - job_restricted_html
+field_type: text_long

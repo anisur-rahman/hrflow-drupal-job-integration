@@ -1,0 +1,50 @@
+uuid: 8b0cd51c-560d-45ca-8dbc-212d23c5cfca
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+_core:
+  default_config_hash: 2bjeUdhpZvgKxsB4upoi3ed8pz7S6ZEXwMM9fe6E9qs
+id: node.field_job_status
+field_name: field_job_status
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: imported
+      label: Imported
+    -
+      value: validated
+      label: Validated
+    -
+      value: published
+      label: Published
+    -
+      value: updated
+      label: Updated
+    -
+      value: closed
+      label: Closed
+    -
+      value: expired
+      label: Expired
+    -
+      value: archived
+      label: Archived
+    -
+      value: failed
+      label: Failed
+    -
+      value: quarantined
+      label: Quarantined
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

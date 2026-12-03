@@ -1,0 +1,22 @@
+uuid: 5934bc04-9b8a-461b-8578-4a42d8404870
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: Pw9s-Z4UXE3YzbFhAOEI_YXRlUlgpfBtzCdheReM3Mw
+id: hrflow_uswds_help
+theme: hrflow_uswds
+region: content_top
+weight: 3
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

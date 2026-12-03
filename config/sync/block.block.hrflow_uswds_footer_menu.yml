@@ -1,0 +1,27 @@
+uuid: 5ecec753-7bbd-4615-a8e6-b7dd94dfab5d
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: L0OZfExNUDZ3DzvnkR94RGIW4d0nAPIRfR0XTsQ7ND0
+id: hrflow_uswds_footer_menu
+theme: hrflow_uswds
+region: footer_primary
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: 'About this site'
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

@@ -1,0 +1,40 @@
+uuid: 86d7a2a8-8c50-488c-86e1-5b21bbfaf632
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_logo_image
+    - media.type.employer_logo
+  module:
+    - image
+_core:
+  default_config_hash: 4m_Uq9v_9sa1xV71j7DbUyBsw7mQQ5tLjTdrLPNltXg
+id: media.employer_logo.field_media_logo_image
+field_name: field_media_logo_image
+entity_type: media
+bundle: employer_logo
+label: Logo
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'logos/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png jpg jpeg webp'
+  max_filesize: '512 KB'
+  max_resolution: 1200x1200
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

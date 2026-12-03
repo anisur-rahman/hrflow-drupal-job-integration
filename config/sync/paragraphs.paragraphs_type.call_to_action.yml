@@ -1,0 +1,10 @@
+uuid: c2ec256d-43e8-4aa4-bfef-d7739f8ad2c1
+langcode: en
+status: true
+dependencies: {  }
+id: call_to_action
+label: 'Call to action'
+icon_uuid: null
+icon_default: null
+description: 'Highlighted message with a button.'
+behavior_plugins: {  }

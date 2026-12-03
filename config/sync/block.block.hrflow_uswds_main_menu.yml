@@ -1,0 +1,27 @@
+uuid: ada549b6-e811-4507-9319-ec9692e2e105
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - hrflow_uswds
+_core:
+  default_config_hash: 4rFkoRGEBeT2SI5n5aQrGkb-IrrjwzAw1avxa6d2Hl8
+id: hrflow_uswds_main_menu
+theme: hrflow_uswds
+region: primary_menu
+weight: 0
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: true
+visibility: {  }

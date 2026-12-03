@@ -1,0 +1,21 @@
+uuid: 8ca29fb2-a9b2-4955-bfe8-26c5d3341c66
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_provider_id
+    - node.type.job_listing
+_core:
+  default_config_hash: xsvgdSdV4M4rNLn0fVNznb51U7iXANV7iDri3OuEf0U
+id: node.job_listing.field_provider_id
+field_name: field_provider_id
+entity_type: node
+bundle: job_listing
+label: 'Provider feed'
+description: 'Machine name of the provider configuration (feed identity).'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

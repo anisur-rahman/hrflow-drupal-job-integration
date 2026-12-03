@@ -1,0 +1,21 @@
+uuid: c5344d71-3c12-4dfb-a549-4fc5bbdddf25
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_checksum
+    - node.type.job_listing
+_core:
+  default_config_hash: M5kdUsfmnJcWUyWgjcdRVilsJ3hvTIoF1jmLmqreJmg
+id: node.job_listing.field_checksum
+field_name: field_checksum
+entity_type: node
+bundle: job_listing
+label: 'Data checksum'
+description: 'SHA-256 of normalized business fields.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

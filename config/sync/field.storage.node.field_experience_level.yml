@@ -1,0 +1,22 @@
+uuid: 1dd080ae-958f-4b58-ac1e-5298388d17cd
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: 41j__iMe36kECaDolmiFxB6DJP4ch_fbdK2wrRBKdaQ
+id: node.field_experience_level
+field_name: field_experience_level
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

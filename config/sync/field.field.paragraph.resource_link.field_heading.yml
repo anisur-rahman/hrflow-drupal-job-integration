@@ -1,0 +1,19 @@
+uuid: ac041225-f271-48f7-bb47-cb122d60556a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.resource_link
+id: paragraph.resource_link.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: resource_link
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

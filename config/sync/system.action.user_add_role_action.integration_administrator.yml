@@ -1,0 +1,14 @@
+uuid: ac01721c-0ba3-475b-8d01-6a997a9bcc5e
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.integration_administrator
+  module:
+    - user
+id: user_add_role_action.integration_administrator
+label: 'Add the Integration administrator role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: integration_administrator

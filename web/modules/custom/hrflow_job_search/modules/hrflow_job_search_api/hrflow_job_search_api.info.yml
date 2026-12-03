@@ -1,0 +1,13 @@
+name: 'HRFlow Job Search API'
+type: module
+description: 'Search API index (database backend for development, Apache Solr for production), relevance-ranked job search View with Facets and Better Exposed Filters.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow_job_search:hrflow_job_search
+  - search_api:search_api
+  - search_api:search_api_db
+  - search_api_solr:search_api_solr
+  - facets:facets
+  - facets:facets_exposed_filters
+  - better_exposed_filters:better_exposed_filters

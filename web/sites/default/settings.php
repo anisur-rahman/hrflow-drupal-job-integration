@@ -74,6 +74,20 @@ if (getenv('REDIS_HOST') && !getenv('IS_DDEV_PROJECT') && extension_loaded('redi
   $settings['cache']['default'] = 'cache.backend.redis';
   $settings['container_yamls'][] = 'modules/contrib/redis/example.services.yml';
 }
+// Search backend: exported config uses the database server so a site
+// without Solr always works. HRFLOW_SEARCH_BACKEND=solr switches the index
+// to Solr; the password is injected here and never exported.
+if (getenv('HRFLOW_SEARCH_BACKEND') === 'solr') {
+  $config['search_api.server.hrflow_solr']['status'] = TRUE;
+  $config['search_api.index.hrflow_jobs']['server'] = 'hrflow_solr';
+}
+if (getenv('SOLR_HOST')) {
+  $config['search_api.server.hrflow_solr']['backend_config']['connector_config']['host'] = getenv('SOLR_HOST');
+}
+if (getenv('SOLR_PASSWORD')) {
+  $config['search_api.server.hrflow_solr']['backend_config']['connector_config']['password'] = getenv('SOLR_PASSWORD');
+}
+
 // Each multisite gets its own cache namespace so cached data never leaks.
 $settings['cache_prefix'] = 'hrflow_' . basename($site_path) . '_';
 

@@ -1,0 +1,367 @@
+uuid: 4ca13031-41d3-4fe1-b873-f71ee714d9cc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - field.storage.node.field_city
+    - field.storage.node.field_closing_date
+    - field.storage.node.field_country
+    - field.storage.node.field_department
+    - field.storage.node.field_employment_type
+    - field.storage.node.field_featured
+    - field.storage.node.field_job_category
+    - field.storage.node.field_job_source
+    - field.storage.node.field_locations
+    - field.storage.node.field_organization
+    - field.storage.node.field_posted_date
+    - field.storage.node.field_salary_annual_max
+    - field.storage.node.field_security_clearance
+    - field.storage.node.field_skills
+    - field.storage.node.field_state
+    - field.storage.node.field_work_arrangement
+    - search_api.server.hrflow_database
+  module:
+    - hrflow_job_search_api
+    - node
+    - search_api_solr
+    - taxonomy
+id: hrflow_jobs
+name: 'HRFlow job listings'
+description: 'Active job listings only. Closed, expired and unpublished jobs are excluded by the hrflow_active_job processor.'
+read_only: false
+field_settings:
+  body:
+    label: 'Job description'
+    datasource_id: 'entity:node'
+    property_path: body
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.body
+  category:
+    label: 'Job category'
+    datasource_id: 'entity:node'
+    property_path: 'field_job_category:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_job_category
+      module:
+        - taxonomy
+  city:
+    label: City
+    datasource_id: 'entity:node'
+    property_path: field_city
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_city
+  closing_date:
+    label: 'Closing date'
+    datasource_id: 'entity:node'
+    property_path: field_closing_date
+    type: date
+    dependencies:
+      config:
+        - field.storage.node.field_closing_date
+  country:
+    label: Country
+    datasource_id: 'entity:node'
+    property_path: 'field_country:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_country
+      module:
+        - taxonomy
+  department:
+    label: Department
+    datasource_id: 'entity:node'
+    property_path: 'field_department:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_department
+      module:
+        - taxonomy
+  employment_type:
+    label: 'Employment type'
+    datasource_id: 'entity:node'
+    property_path: 'field_employment_type:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_employment_type
+      module:
+        - taxonomy
+  featured:
+    label: Featured
+    datasource_id: 'entity:node'
+    property_path: field_featured
+    type: boolean
+    dependencies:
+      config:
+        - field.storage.node.field_featured
+  locations:
+    label: 'Locations (fulltext)'
+    datasource_id: 'entity:node'
+    property_path: field_locations
+    type: text
+    boost: 2.0
+    dependencies:
+      config:
+        - field.storage.node.field_locations
+  node_grants:
+    label: 'Node access information'
+    property_path: search_api_node_grants
+    type: string
+    indexed_locked: true
+    type_locked: true
+    hidden: true
+  organization:
+    label: Organization
+    datasource_id: 'entity:node'
+    property_path: 'field_organization:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_organization
+      module:
+        - taxonomy
+  organization_text:
+    label: 'Organization (fulltext)'
+    datasource_id: 'entity:node'
+    property_path: 'field_organization:entity:name'
+    type: text
+    boost: 3.0
+    dependencies:
+      config:
+        - field.storage.node.field_organization
+      module:
+        - taxonomy
+  posted_date:
+    label: 'Posted date'
+    datasource_id: 'entity:node'
+    property_path: field_posted_date
+    type: date
+    dependencies:
+      config:
+        - field.storage.node.field_posted_date
+  salary_annual_max:
+    label: 'Salary (annual USD, max)'
+    datasource_id: 'entity:node'
+    property_path: field_salary_annual_max
+    type: decimal
+    dependencies:
+      config:
+        - field.storage.node.field_salary_annual_max
+  security_clearance:
+    label: 'Security clearance'
+    datasource_id: 'entity:node'
+    property_path: 'field_security_clearance:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_security_clearance
+      module:
+        - taxonomy
+  skills:
+    label: 'Technical skills'
+    datasource_id: 'entity:node'
+    property_path: 'field_skills:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_skills
+      module:
+        - taxonomy
+  skills_text:
+    label: 'Technical skills (fulltext)'
+    datasource_id: 'entity:node'
+    property_path: 'field_skills:entity:name'
+    type: text
+    boost: 5.0
+    dependencies:
+      config:
+        - field.storage.node.field_skills
+      module:
+        - taxonomy
+  source:
+    label: 'Recruitment source'
+    datasource_id: 'entity:node'
+    property_path: 'field_job_source:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_job_source
+      module:
+        - taxonomy
+  state:
+    label: State
+    datasource_id: 'entity:node'
+    property_path: 'field_state:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_state
+      module:
+        - taxonomy
+  status:
+    label: Published
+    datasource_id: 'entity:node'
+    property_path: status
+    type: boolean
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
+  title:
+    label: 'Job title'
+    datasource_id: 'entity:node'
+    property_path: title
+    type: text
+    boost: 8.0
+    dependencies:
+      module:
+        - node
+  title_string:
+    label: 'Job title (sort)'
+    datasource_id: 'entity:node'
+    property_path: title
+    type: string
+    dependencies:
+      module:
+        - node
+  uid:
+    label: Author
+    datasource_id: 'entity:node'
+    property_path: uid
+    type: integer
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
+  work_arrangement:
+    label: 'Work arrangement'
+    datasource_id: 'entity:node'
+    property_path: 'field_work_arrangement:entity:name'
+    type: string
+    dependencies:
+      config:
+        - field.storage.node.field_work_arrangement
+      module:
+        - taxonomy
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: false
+      selected:
+        - job_listing
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  auto_aggregated_fulltext_field: {  }
+  content_access:
+    weights:
+      preprocess_query: -30
+  custom_value: {  }
+  entity_status: {  }
+  entity_type: {  }
+  hrflow_active_job: {  }
+  html_filter:
+    weights:
+      preprocess_index: -15
+      preprocess_query: -15
+    all_fields: false
+    fields:
+      - body
+    title: true
+    alt: true
+    tags:
+      b: 2.0
+      h3: 2.0
+      strong: 2.0
+  ignorecase:
+    weights:
+      preprocess_index: -20
+      preprocess_query: -20
+    all_fields: true
+    fields:
+      - body
+      - category
+      - city
+      - country
+      - department
+      - employment_type
+      - locations
+      - organization
+      - organization_text
+      - security_clearance
+      - skills
+      - skills_text
+      - source
+      - state
+      - title
+      - title_string
+      - work_arrangement
+  language_with_fallback: {  }
+  rendered_item: {  }
+  solr_date_range: {  }
+  stopwords:
+    weights:
+      preprocess_index: -5
+      preprocess_query: -2
+    all_fields: true
+    fields:
+      - body
+      - locations
+      - organization_text
+      - skills_text
+      - title
+    stopwords:
+      - a
+      - an
+      - and
+      - are
+      - as
+      - at
+      - be
+      - for
+      - in
+      - is
+      - of
+      - 'on'
+      - or
+      - the
+      - to
+      - with
+  tokenizer:
+    weights:
+      preprocess_index: -6
+      preprocess_query: -6
+    all_fields: true
+    fields:
+      - body
+      - locations
+      - organization_text
+      - skills_text
+      - title
+    spaces: ''
+    ignored: ._-
+    overlap_cjk: 1
+    minimum_word_size: '2'
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 200
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: hrflow_database

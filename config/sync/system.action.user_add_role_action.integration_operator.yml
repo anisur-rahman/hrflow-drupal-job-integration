@@ -1,0 +1,14 @@
+uuid: 96115a10-3582-4592-a43b-d404804c0de0
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.integration_operator
+  module:
+    - user
+id: user_add_role_action.integration_operator
+label: 'Add the Integration operator role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: integration_operator

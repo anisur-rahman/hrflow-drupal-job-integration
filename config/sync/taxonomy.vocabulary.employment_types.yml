@@ -1,0 +1,11 @@
+uuid: f28bb512-3736-4eae-ba87-0f24a2911243
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: eth4a0T8dL3tGZjWt1p_UJ1LMzQAHngfABiFmmefItI
+name: 'Employment Types'
+vid: employment_types
+description: 'Full time, part time, contract and similar.'
+weight: 0
+new_revision: false

@@ -1,0 +1,11 @@
+uuid: 7503a519-6b46-4035-8ca8-76410a2b89c3
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: MuSuSlNH9kyOW74yw4tP2AFMsb5oz-hroXxD6gvVy1M
+name: Countries
+vid: countries
+description: 'Countries in which jobs are located.'
+weight: 0
+new_revision: false

@@ -1,0 +1,14 @@
+uuid: 13de054f-e52a-451b-8988-8fbb9ce7521d
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.auditor
+  module:
+    - user
+id: user_remove_role_action.auditor
+label: 'Remove the Auditor role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: auditor

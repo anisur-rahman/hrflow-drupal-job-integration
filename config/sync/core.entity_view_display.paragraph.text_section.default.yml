@@ -1,0 +1,32 @@
+uuid: f6c846a7-91c8-443a-a667-04186436ca88
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.text_section.field_heading
+    - field.field.paragraph.text_section.field_text
+    - paragraphs.paragraphs_type.text_section
+  module:
+    - text
+id: paragraph.text_section.default
+targetEntityType: paragraph
+bundle: text_section
+mode: default
+content:
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

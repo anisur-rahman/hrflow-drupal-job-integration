@@ -1,0 +1,23 @@
+uuid: eed10177-12ea-44a6-b646-c1382017cb9d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_source_updated
+    - node.type.job_listing
+  module:
+    - datetime
+_core:
+  default_config_hash: VcPUG9OZYHH331pVhMrfb0cbHlqekrAzQ-2zQa2NlOQ
+id: node.job_listing.field_source_updated
+field_name: field_source_updated
+entity_type: node
+bundle: job_listing
+label: 'Source updated'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

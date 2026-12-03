@@ -1,0 +1,11 @@
+uuid: e35557d5-70ba-4259-ae1d-921fb9cfb562
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 3BtUsFRXHTnRLSWepAgaZEJOeTxR2Diwr0jTRsAx3MU
+name: 'Job Sources'
+vid: job_sources
+description: 'Recruitment systems that supply job listings.'
+weight: 0
+new_revision: false

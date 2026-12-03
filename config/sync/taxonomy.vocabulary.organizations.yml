@@ -1,0 +1,11 @@
+uuid: 24ffa168-a63f-479f-930e-baa177d95d70
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: MXRlDFvBct922TnOvs2rIepvu9KeRY9O2ChpP-HGT5k
+name: Organizations
+vid: organizations
+description: 'Hiring agencies and employers.'
+weight: 0
+new_revision: false

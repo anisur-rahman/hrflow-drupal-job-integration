@@ -1,0 +1,23 @@
+uuid: f6cfdc7f-0377-4cc9-b4bc-8bdfd8aac886
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_job_status
+    - node.type.job_listing
+  module:
+    - options
+_core:
+  default_config_hash: wGxQPG8dLJ9OtEooXQ_ukD3zWKT9rN5nEjU5ZygAJO0
+id: node.job_listing.field_job_status
+field_name: field_job_status
+entity_type: node
+bundle: job_listing
+label: 'Job status'
+description: 'Lifecycle status managed by the synchronization pipeline.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

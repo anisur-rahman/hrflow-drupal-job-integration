@@ -1,0 +1,11 @@
+uuid: fdb887e8-64b3-44ac-be71-0ee2e01feaef
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: KB0Iy69M3RyfesYbSADi5emHukdvrcurfx_nXGd-L5I
+name: 'Experience Levels'
+vid: experience_levels
+description: 'Career level such as entry, mid or senior.'
+weight: 0
+new_revision: false

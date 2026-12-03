@@ -1,0 +1,21 @@
+uuid: 87ade182-63e1-4772-92ff-074e762023bf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_synonyms
+    - taxonomy.vocabulary.organizations
+_core:
+  default_config_hash: PSX_3ZKoHeKeWGWjuWznQW_WzwnHs2QyH43qhmd41N0
+id: taxonomy_term.organizations.field_synonyms
+field_name: field_synonyms
+entity_type: taxonomy_term
+bundle: organizations
+label: Synonyms
+description: 'Alternate provider spellings that resolve to this term.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

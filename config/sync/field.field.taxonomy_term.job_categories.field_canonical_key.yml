@@ -1,0 +1,21 @@
+uuid: 1a85827f-5679-42f8-8408-a9d25a0aa608
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_canonical_key
+    - taxonomy.vocabulary.job_categories
+_core:
+  default_config_hash: QsX_0DLQ9evda8zNTnb6_oIDtQbl_UODyOs_1Edq9to
+id: taxonomy_term.job_categories.field_canonical_key
+field_name: field_canonical_key
+entity_type: taxonomy_term
+bundle: job_categories
+label: 'Canonical key'
+description: 'Machine key used to resolve provider values (for example full_time).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

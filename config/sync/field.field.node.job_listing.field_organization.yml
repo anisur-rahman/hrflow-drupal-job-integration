@@ -1,0 +1,31 @@
+uuid: 145f0814-5bbe-4eed-946d-ea8a91548287
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_organization
+    - node.type.job_listing
+    - taxonomy.vocabulary.organizations
+_core:
+  default_config_hash: mAxnq3n3cA8k6qIwW3Z3lFhWpoVirOJrn9FWLc588FE
+id: node.job_listing.field_organization
+field_name: field_organization
+entity_type: node
+bundle: job_listing
+label: Organization
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      organizations: organizations
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

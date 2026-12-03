@@ -1,0 +1,11 @@
+uuid: 304aa8e1-e7d4-41a7-9e42-aa628b1c2018
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1xpb_B1v5UyYrgpkJC7ztOVIBVp4F3wwJ2exFI4HGYo
+name: 'Work Arrangements'
+vid: work_arrangements
+description: 'Remote, hybrid or onsite.'
+weight: 0
+new_revision: false

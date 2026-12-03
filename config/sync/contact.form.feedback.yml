@@ -1,0 +1,12 @@
+uuid: 47a41519-3f95-4d8e-80da-ccdf0864ff70
+langcode: en
+status: true
+dependencies: {  }
+id: feedback
+label: 'Contact HRFlow Career Connect'
+recipients:
+  - support@hrflow.example.com
+reply: ''
+weight: 0
+message: 'Thank you. We usually reply within two business days.'
+redirect: null

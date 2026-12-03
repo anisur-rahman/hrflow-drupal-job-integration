@@ -1,0 +1,22 @@
+uuid: a4e991b3-d3a6-453a-b325-5c7f589f90db
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: lQ9_jsIk-zp61iSS5rXbAIibKcn89p7HCcvVTMgdY_Y
+id: node.field_security_clearance
+field_name: field_security_clearance
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

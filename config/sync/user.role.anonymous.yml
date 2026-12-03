@@ -1,0 +1,24 @@
+uuid: df60c176-8391-48b6-b30f-0a87c17160f7
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.restricted_html
+  module:
+    - contact
+    - filter
+    - hrflow_job_api
+    - media
+    - system
+_core:
+  default_config_hash: Tus1ZTNXKIOnrennR1hnTbc7wUPBXHTUm5UdCpEhJSk
+id: anonymous
+label: 'Anonymous user'
+weight: 0
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access hrflow job api'
+  - 'access site-wide contact form'
+  - 'use text format restricted_html'
+  - 'view media'

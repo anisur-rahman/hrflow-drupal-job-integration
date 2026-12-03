@@ -1,0 +1,22 @@
+uuid: 658162d7-2315-4f19-a8fc-727b50b14863
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: sMMPsFit3DThtCHmtlfFewhuOhL5LgaJlZOU-j2w0ek
+id: node.field_job_source
+field_name: field_job_source
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

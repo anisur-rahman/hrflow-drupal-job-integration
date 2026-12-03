@@ -1,0 +1,22 @@
+uuid: 6085a373-e63d-4b3e-a0b9-7715508b630f
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - node
+_core:
+  default_config_hash: xDIvC-uSHb_iYlCH-LfQksf-wBa6aGZHEeAd5mWbqjc
+id: node.field_closing_date
+field_name: field_closing_date
+entity_type: node
+type: datetime
+settings:
+  datetime_type: datetime
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

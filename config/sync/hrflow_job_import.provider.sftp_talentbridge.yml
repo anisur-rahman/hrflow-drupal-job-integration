@@ -1,0 +1,36 @@
+uuid: 67441268-8b8f-4a02-8a66-e8d83f39069c
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Ce06IH1cOe5MwWnNfjaWQ6qFC_g0lnKQk6WAljtex2s
+id: sftp_talentbridge
+label: 'TalentBridge agency (SFTP JSON)'
+plugin: sftp_json
+description: 'Agency JSON drop. Locally simulated by files in the private inbox; set an SFTP host to fetch remotely.'
+base_url: ''
+endpoint: ''
+file_location: 'private://hrflow/inbox/sftp_talentbridge/*.json'
+auth:
+  method: none
+  header_name: ''
+  credential_ref: ''
+  client_id_ref: ''
+  client_secret_ref: ''
+  token_url: ''
+  scope: ''
+  username: ''
+  host_key_fingerprint: ''
+timeout: 30
+rate_limit: 120
+pagination:
+  page_size: 0
+  max_pages: 100
+sync_interval: 15
+import_mode: full
+timezone: America/Chicago
+grace_period_hours: 24
+contract_verified: false
+allowed_apply_domains: {  }
+field_mapping: {  }
+weight: 6

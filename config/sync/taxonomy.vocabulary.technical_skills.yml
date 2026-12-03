@@ -1,0 +1,11 @@
+uuid: 2af49c28-5d00-4515-b89a-fdb806d590ff
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 5o1LI4ZI4xl7foTKSXCCmDZVcO4re1lMP6J44Ezc8YE
+name: 'Technical Skills'
+vid: technical_skills
+description: 'Skills and technologies requested by employers.'
+weight: 0
+new_revision: false

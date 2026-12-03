@@ -1,0 +1,23 @@
+uuid: 75eb4aae-3764-43e5-a5d8-287dff692419
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: sGKzTYBG0l3Boend7jomZCfKzA-9uFTrJNXNpT0ELuQ
+id: node.field_city
+field_name: field_city
+entity_type: node
+type: string
+settings:
+  max_length: 128
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

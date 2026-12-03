@@ -1,0 +1,23 @@
+uuid: 4786c152-378f-4e4e-a85a-f11d17b40a68
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 0YKjRxj0DI0u5isUWVYpjYz6EcPjiKU3FTVklSG0GGY
+id: node.field_checksum
+field_name: field_checksum
+entity_type: node
+type: string
+settings:
+  max_length: 64
+  case_sensitive: true
+  is_ascii: true
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,10 @@
+uuid: e697b3df-d20c-4c92-9812-95ac9c4416e4
+langcode: en
+status: true
+dependencies: {  }
+id: resource_link
+label: 'Resource link'
+icon_uuid: null
+icon_default: null
+description: 'Link to a career resource with a short description.'
+behavior_plugins: {  }

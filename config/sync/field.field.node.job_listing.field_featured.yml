@@ -1,0 +1,25 @@
+uuid: 9d85f6fc-851d-40b6-9d31-8b5f855da566
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured
+    - node.type.job_listing
+_core:
+  default_config_hash: 3zOUsjBkvMsgL8bDU7Smxv_6-0z1c6DoU6S4TyeJF9g
+id: node.job_listing.field_featured
+field_name: field_featured
+entity_type: node
+bundle: job_listing
+label: 'Featured job'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Featured
+  off_label: 'Not featured'
+field_type: boolean

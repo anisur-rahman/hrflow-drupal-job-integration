@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Creates the Search API servers, index and search View.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_job_search_api_install(bool $is_syncing): void {
+  if (!$is_syncing) {
+    \Drupal::service('hrflow_job_search_api.installer')->install();
+  }
+}
