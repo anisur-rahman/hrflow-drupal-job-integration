@@ -1,0 +1,10 @@
+name: 'HRFlow Job API'
+type: module
+description: 'Public read-only JSON API (/api/v1) for active jobs, statistics and taxonomies, with OpenAPI documentation.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow_job_core:hrflow_job_core
+  - hrflow_job_search:hrflow_job_search
+  - drupal:node
+  - drupal:taxonomy

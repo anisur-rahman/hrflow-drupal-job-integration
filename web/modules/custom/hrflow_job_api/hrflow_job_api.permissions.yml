@@ -1,0 +1,3 @@
+access hrflow job api:
+  title: 'Use the public job API'
+  description: 'Read active job listings through /api/v1. Granted to anonymous users by default.'

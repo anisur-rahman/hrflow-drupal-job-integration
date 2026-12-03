@@ -1,0 +1,364 @@
+openapi: 3.0.3
+info:
+  title: HRFlow Career Connect API
+  version: 1.0.0
+  description: Read-only JSON API for active job listings aggregated by HRFlow Career Connect. All data in the demonstration
+    is fictional. Only published, open jobs are returned; provider credentials, import records and unpublished content are
+    never exposed.
+  license:
+    name: GPL-2.0-or-later
+servers:
+- url: https://hrflow-career-connect.ddev.site
+  description: Local DDEV
+paths:
+  /api/v1/jobs:
+    get:
+      summary: Search active jobs
+      operationId: listJobs
+      parameters:
+      - name: keyword
+        in: query
+        schema:
+          type: string
+          maxLength: 100
+        description: Matches title, description, skills and organization.
+      - name: department
+        in: query
+        schema:
+          type: string
+        description: Department name or term ID.
+      - name: organization
+        in: query
+        schema:
+          type: string
+        description: Organization name or term ID.
+      - name: category
+        in: query
+        schema:
+          type: string
+        description: Job category name or term ID.
+      - name: location
+        in: query
+        schema:
+          type: string
+        description: State code (VA) or city.
+      - name: remote
+        in: query
+        schema:
+          type: string
+          enum:
+          - '1'
+          - 'true'
+        description: Only remote jobs.
+      - name: work_arrangement
+        in: query
+        schema:
+          type: string
+          enum:
+          - remote
+          - hybrid
+          - onsite
+      - name: salary_min
+        in: query
+        schema:
+          type: number
+          minimum: 0
+        description: Minimum annual salary in USD equivalent (hourly and foreign-currency pay is normalized).
+      - name: sort
+        in: query
+        schema:
+          type: string
+          enum:
+          - newest
+          - oldest
+          - salary
+          - closing
+          default: newest
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: per_page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Paged list of jobs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/JobSummary'
+                  meta:
+                    $ref: '#/components/schemas/PageMeta'
+                  links:
+                    type: object
+                    properties:
+                      self:
+                        type: string
+                      next:
+                        type: string
+                      prev:
+                        type: string
+        '400':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+  /api/v1/jobs/{id}:
+    get:
+      summary: Get one active job
+      operationId: getJob
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Job details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Job'
+        '404':
+          $ref: '#/components/responses/Error'
+  /api/v1/jobs/stats:
+    get:
+      summary: Active job statistics
+      operationId: jobStats
+      responses:
+        '200':
+          description: Counts by source, work arrangement, employment type and category.
+  /api/v1/departments:
+    get:
+      summary: Departments with active job counts
+      operationId: listDepartments
+      responses:
+        '200':
+          description: List of departments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TermList'
+  /api/v1/organizations:
+    get:
+      summary: Organizations with active job counts
+      operationId: listOrganizations
+      responses:
+        '200':
+          description: List of organizations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TermList'
+  /api/v1/locations:
+    get:
+      summary: States and regions with active job counts
+      operationId: listLocations
+      responses:
+        '200':
+          description: List of locations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TermList'
+  /api/v1/jobs/export:
+    get:
+      summary: Views REST export of active jobs (serialized entities, 50 per page; requires _format=json)
+      operationId: exportJobs
+      parameters:
+      - name: _format
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - json
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Array of job entities with public fields only.
+components:
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  code:
+                    type: string
+                    example: invalid_parameter
+                  message:
+                    type: string
+  schemas:
+    PageMeta:
+      type: object
+      properties:
+        total:
+          type: integer
+        page:
+          type: integer
+        per_page:
+          type: integer
+        total_pages:
+          type: integer
+        sort:
+          type: string
+    Salary:
+      type: object
+      nullable: true
+      properties:
+        min:
+          type: number
+          nullable: true
+        max:
+          type: number
+          nullable: true
+        currency:
+          type: string
+          example: USD
+        period:
+          type: string
+          enum:
+          - hour
+          - day
+          - week
+          - month
+          - year
+    JobSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        url:
+          type: string
+          format: uri
+        external_id:
+          type: string
+        source:
+          type: string
+        organization:
+          type: string
+          nullable: true
+        department:
+          type: string
+          nullable: true
+        location:
+          type: object
+          properties:
+            city:
+              type: string
+              nullable: true
+            state:
+              type: string
+              nullable: true
+            country:
+              type: string
+              nullable: true
+            all:
+              type: array
+              items:
+                type: string
+        work_arrangement:
+          type: string
+          nullable: true
+        employment_type:
+          type: string
+          nullable: true
+        security_clearance:
+          type: string
+          nullable: true
+        salary:
+          $ref: '#/components/schemas/Salary'
+        posted_date:
+          type: string
+          format: date
+          nullable: true
+        closing_at:
+          type: string
+          format: date-time
+          nullable: true
+        featured:
+          type: boolean
+        apply_url:
+          type: string
+          format: uri
+    Job:
+      allOf:
+      - $ref: '#/components/schemas/JobSummary'
+      - type: object
+        properties:
+          categories:
+            type: array
+            items:
+              type: string
+          skills:
+            type: array
+            items:
+              type: string
+          experience_level:
+            type: string
+            nullable: true
+          education:
+            type: string
+            nullable: true
+          description_html:
+            type: string
+            nullable: true
+          responsibilities_html:
+            type: string
+            nullable: true
+          required_qualifications_html:
+            type: string
+            nullable: true
+          preferred_qualifications_html:
+            type: string
+            nullable: true
+          status:
+            type: string
+          updated:
+            type: string
+            format: date-time
+    TermList:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              name:
+                type: string
+              slug:
+                type: string
+              jobs:
+                type: integer

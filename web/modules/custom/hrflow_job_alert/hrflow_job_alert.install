@@ -1,0 +1,41 @@
+<?php
+
+/**
+ * @file
+ * Schema for job alerts.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function hrflow_job_alert_schema(): array {
+  return [
+    'hrflow_job_alert' => [
+      'description' => 'Job alert subscriptions. Stores search criteria and the delivery address only.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'uid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'label' => ['type' => 'varchar', 'length' => 128, 'not null' => TRUE, 'default' => ''],
+        'criteria' => ['type' => 'text', 'not null' => TRUE, 'description' => 'JSON: keywords, category, state, work_arrangement, salary_min.'],
+        'frequency' => ['type' => 'varchar', 'length' => 16, 'not null' => TRUE, 'default' => 'daily'],
+        'status' => ['type' => 'varchar', 'length' => 16, 'not null' => TRUE, 'default' => 'active'],
+        'token' => ['type' => 'varchar_ascii', 'length' => 64, 'not null' => TRUE],
+        'last_sent' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+        'created' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'indexes' => ['uid' => ['uid'], 'status_frequency' => ['status', 'frequency']],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_job_alert_install(bool $is_syncing): void {
+  if (!$is_syncing) {
+    user_role_grant_permissions('authenticated', ['manage own hrflow job alerts']);
+  }
+}

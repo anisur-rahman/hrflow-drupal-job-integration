@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for HRFlow Job API.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function hrflow_job_api_install(bool $is_syncing): void {
+  if (!$is_syncing) {
+    user_role_grant_permissions('anonymous', ['access hrflow job api']);
+    user_role_grant_permissions('authenticated', ['access hrflow job api']);
+  }
+}

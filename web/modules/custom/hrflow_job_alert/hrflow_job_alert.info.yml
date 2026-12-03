@@ -1,0 +1,9 @@
+name: 'HRFlow Job Alerts'
+type: module
+description: 'Saved search subscriptions with daily or weekly email alerts and one-click unsubscribe.'
+package: HRFlow
+core_version_requirement: ^11
+dependencies:
+  - hrflow_job_core:hrflow_job_core
+  - drupal:node
+  - drupal:user

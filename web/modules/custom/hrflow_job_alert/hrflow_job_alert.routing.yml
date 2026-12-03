@@ -1,0 +1,35 @@
+hrflow_job_alert.page:
+  path: '/careers/job-alerts'
+  defaults:
+    _controller: '\Drupal\hrflow_job_alert\Controller\AlertController::page'
+    _title: 'Job alerts'
+  requirements:
+    _permission: 'access content'
+
+hrflow_job_alert.toggle:
+  path: '/careers/job-alerts/{id}/toggle'
+  defaults:
+    _controller: '\Drupal\hrflow_job_alert\Controller\AlertController::toggle'
+  requirements:
+    _permission: 'manage own hrflow job alerts'
+    _csrf_token: 'TRUE'
+    id: '\d+'
+
+hrflow_job_alert.delete:
+  path: '/careers/job-alerts/{id}/delete'
+  defaults:
+    _controller: '\Drupal\hrflow_job_alert\Controller\AlertController::delete'
+  requirements:
+    _permission: 'manage own hrflow job alerts'
+    _csrf_token: 'TRUE'
+    id: '\d+'
+
+hrflow_job_alert.unsubscribe:
+  path: '/careers/job-alerts/unsubscribe/{id}/{token}'
+  defaults:
+    _form: '\Drupal\hrflow_job_alert\Form\UnsubscribeForm'
+    _title: 'Unsubscribe from job alert'
+  requirements:
+    _access: 'TRUE'
+    id: '\d+'
+    token: '[A-Za-z0-9_-]{20,64}'

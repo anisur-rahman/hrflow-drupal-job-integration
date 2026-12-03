@@ -1,0 +1,9 @@
+services:
+  hrflow_job_api.serializer:
+    class: Drupal\hrflow_job_api\JobSerializer
+    arguments: ['@date.formatter']
+  hrflow_job_api.rate_limit_subscriber:
+    class: Drupal\hrflow_job_api\EventSubscriber\ApiRateLimitSubscriber
+    arguments: ['@flood']
+    tags:
+      - { name: event_subscriber }

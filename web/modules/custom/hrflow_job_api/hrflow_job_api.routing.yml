@@ -1,0 +1,63 @@
+hrflow_job_api.jobs:
+  path: '/api/v1/jobs'
+  defaults:
+    _controller: '\Drupal\hrflow_job_api\Controller\JobApiController::jobs'
+  methods: [GET]
+  requirements:
+    _permission: 'access hrflow job api'
+
+hrflow_job_api.job:
+  path: '/api/v1/jobs/{id}'
+  defaults:
+    _controller: '\Drupal\hrflow_job_api\Controller\JobApiController::job'
+  methods: [GET]
+  requirements:
+    _permission: 'access hrflow job api'
+    id: '\d+'
+hrflow_job_api.stats:
+  path: '/api/v1/jobs/stats'
+  defaults:
+    _controller: '\Drupal\hrflow_job_api\Controller\JobApiController::stats'
+  methods: [GET]
+  requirements:
+    _permission: 'access hrflow job api'
+
+hrflow_job_api.departments:
+  path: '/api/v1/departments'
+  defaults:
+    _controller: '\Drupal\hrflow_job_api\Controller\JobApiController::departments'
+  methods: [GET]
+  requirements:
+    _permission: 'access hrflow job api'
+
+hrflow_job_api.organizations:
+  path: '/api/v1/organizations'
+  defaults:
+    _controller: '\Drupal\hrflow_job_api\Controller\JobApiController::organizations'
+  methods: [GET]
+  requirements:
+    _permission: 'access hrflow job api'
+
+hrflow_job_api.locations:
+  path: '/api/v1/locations'
+  defaults:
+    _controller: '\Drupal\hrflow_job_api\Controller\JobApiController::locations'
+  methods: [GET]
+  requirements:
+    _permission: 'access hrflow job api'
+
+hrflow_job_api.openapi:
+  path: '/api/v1/openapi.json'
+  defaults:
+    _controller: '\Drupal\hrflow_job_api\Controller\JobApiController::openapi'
+  methods: [GET]
+  requirements:
+    _permission: 'access hrflow job api'
+
+hrflow_job_api.docs:
+  path: '/api/docs'
+  defaults:
+    _controller: '\Drupal\hrflow_job_api\Controller\JobApiController::docs'
+    _title: 'API documentation'
+  requirements:
+    _permission: 'access content'
